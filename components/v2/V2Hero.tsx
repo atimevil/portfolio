@@ -122,7 +122,17 @@ export default function V2Hero({ line, hint, skills }: { line: string; hint: [st
         py[i] += vy[i]
       }
       draw()
-      raf = requestAnimationFrame(tick)
+      // 눌러 둔 동안이거나 아직 움직이는 입자가 있을 때만 다음 프레임을 건다. 다 가라앉으면 멈춘다.
+      let moving = down
+      if (!moving) {
+        for (let i = 0; i < n; i++) {
+          if (Math.abs(vx[i]) > 0.02 || Math.abs(vy[i]) > 0.02 || Math.abs(hx[i] - px[i]) > 0.05 || Math.abs(hy[i] - py[i]) > 0.05) {
+            moving = true
+            break
+          }
+        }
+      }
+      if (moving) raf = requestAnimationFrame(tick)
     }
     const kick = () => {
       if (!raf && !reduced) raf = requestAnimationFrame(tick)
@@ -144,6 +154,7 @@ export default function V2Hero({ line, hint, skills }: { line: string; hint: [st
     }
     const onUp = () => {
       pointer.down = false
+      kick()
     }
 
     build()
@@ -162,12 +173,7 @@ export default function V2Hero({ line, hint, skills }: { line: string; hint: [st
       canvas.addEventListener('pointerup', onUp)
       canvas.addEventListener('pointercancel', onUp)
       canvas.addEventListener('lostpointercapture', onUp)
-      // 입자가 돌아오는 동안에도 계속 그린다
-      const idle = window.setInterval(() => {
-        if (!pointer.down && n) kick()
-      }, 400)
       return () => {
-        window.clearInterval(idle)
         cancelAnimationFrame(raf)
         ro.disconnect()
         io.disconnect()

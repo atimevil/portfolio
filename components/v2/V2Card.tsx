@@ -2,11 +2,12 @@ import Link from 'next/link'
 import type { PortfolioItem } from '@/types'
 import { projectSlug } from '@/lib/items'
 import { PROJECT_LOGOS } from '@/lib/projectLogos'
-import { splitTitle } from '@/lib/projectCard'
+import { splitTitle, outcome } from '@/lib/projectCard'
 
 /** 레퍼런스식 프로젝트 카드: 위가 커버, 아래에 이름·한 줄·기술 칩, 맨 아래 "자세히 보기". */
 export default function V2Card({ project }: { project: PortfolioItem }) {
   const { name, line } = splitTitle(project, 'ko')
+  const { highlight, role } = outcome(project, 'ko')
   const skills = project.skills ?? []
   const logo = PROJECT_LOGOS[projectSlug(project)]
   return (
@@ -30,6 +31,12 @@ export default function V2Card({ project }: { project: PortfolioItem }) {
       <div className="flex flex-1 flex-col gap-1.5 p-4">
         <h3 className="font-semibold leading-snug text-[#f8fafc]">{name}</h3>
         {line && <p className="text-xs leading-relaxed text-[#9ca3af]">{line}</p>}
+        {(highlight || role) && (
+          <p className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 text-xs">
+            {highlight && <span className="font-semibold text-[#e5e7eb]">{highlight}</span>}
+            {role && <span className="text-[#9ca3af]">{role}</span>}
+          </p>
+        )}
         <ul className="mt-auto flex flex-wrap gap-1.5 pt-3">
           {skills.slice(0, 4).map((s) => (
             <li key={s} className="rounded-md bg-[rgba(55,65,81,0.5)] px-2 py-0.5 text-[11px] text-[#d1d5db]">

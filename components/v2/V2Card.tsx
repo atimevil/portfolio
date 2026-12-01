@@ -1,29 +1,24 @@
-import fs from 'fs'
-import path from 'path'
 import Link from 'next/link'
 import type { PortfolioItem } from '@/types'
 import { projectSlug } from '@/lib/items'
-import { readFigure } from '@/lib/figure'
+import { PROJECT_LOGOS } from '@/lib/projectLogos'
 import { splitTitle } from '@/lib/projectCard'
 
 /** 레퍼런스식 프로젝트 카드: 위가 커버, 아래에 이름·한 줄·기술 칩, 맨 아래 "자세히 보기". */
 export default function V2Card({ project }: { project: PortfolioItem }) {
   const { name, line } = splitTitle(project, 'ko')
-  const figure = readFigure(project.thumbnail, 'ko')
   const skills = project.skills ?? []
-  // 실제 서비스를 띄워 찍은 화면: public/projects/<slug>.jpg 가 있으면 커버로 쓴다
-  const shot = `/projects/${projectSlug(project)}.jpg`
-  const hasShot = fs.existsSync(path.join(process.cwd(), 'public', shot))
+  const logo = PROJECT_LOGOS[projectSlug(project)]
   return (
     <Link
       href={`/work/${projectSlug(project)}`}
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-[rgba(55,65,81,0.25)] bg-[rgba(107,114,128,0.15)] transition-colors hover:border-[rgba(156,163,175,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
     >
       <div className="aspect-[16/10] w-full overflow-hidden bg-[rgba(17,17,20,0.6)]" aria-hidden="true">
-        {hasShot ? (
-          <img src={shot} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
-        ) : figure ? (
-          <div className="fig fig-fill h-full w-full p-3 [--color-bg-secondary:transparent]" dangerouslySetInnerHTML={{ __html: figure }} />
+        {logo ? (
+          <div className="flex h-full w-full items-center justify-center p-8" style={{ background: logo.bg }}>
+            <img src={`/projects/logos/${logo.file}`} alt="" loading="lazy" className="max-h-full max-w-[72%] object-contain" />
+          </div>
         ) : (
           <div className="flex h-full flex-col justify-end gap-0.5 p-4 font-mono text-xs leading-relaxed text-[#6b7280]">
             {skills.slice(0, 4).map((s) => (

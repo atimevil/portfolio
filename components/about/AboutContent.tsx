@@ -1,11 +1,10 @@
-import Link from 'next/link'
 import { getSettings } from '@/lib/settings'
-import { getOrderedProjects, getTimeline, projectSlug } from '@/lib/items'
-import { splitTitle, outcome } from '@/lib/projectCard'
+import { getOrderedProjects, getTimeline } from '@/lib/items'
+import ProjectCard from '@/components/work/ProjectCard'
 import ProfileHeader from '@/components/layout/ProfileHeader'
 import AwardsGantt from '@/components/about/AwardsGantt'
 import OpenTargetDetails from '@/components/about/OpenTargetDetails'
-import { t, localized, type Locale } from '@/lib/i18n'
+import { t, type Locale } from '@/lib/i18n'
 
 /**
  * 소개(/about · /en/about).
@@ -16,7 +15,6 @@ import { t, localized, type Locale } from '@/lib/i18n'
  */
 export default function AboutContent({ locale = 'ko' }: { locale?: Locale }) {
   const { profile } = getSettings()
-  const workBase = locale === 'en' ? '/en/work' : '/work'
 
   // 상세의 이전/다음도 같은 함수를 쓴다 — 목록 순서와 어긋나면 안 된다.
   const projects = getOrderedProjects()
@@ -36,43 +34,11 @@ export default function AboutContent({ locale = 'ko' }: { locale?: Locale }) {
             {t(locale, 'projects')}
           </h2>
           <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => {
-              const { name, line } = splitTitle(project, locale)
-              const { highlight, role } = outcome(project, locale)
-              const skills = project.skills ?? []
-              return (
-                <li key={project.id}>
-                  <Link
-                    href={`${workBase}/${projectSlug(project)}`}
-                    className="group flex h-full flex-col tile transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    <div className="flex flex-1 flex-col p-5">
-                      <div className="flex items-baseline justify-between gap-3">
-                        <h3 className="font-semibold leading-snug tracking-tight text-text-primary transition-colors group-hover:text-accent-hover">
-                          {name}
-                        </h3>
-                        {project.year && (
-                          <span className="shrink-0 font-mono text-xs text-text-secondary">{project.year}</span>
-                        )}
-                      </div>
-                      {line && <p className="mt-1 text-sm text-text-secondary">{line}</p>}
-                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-text-muted">
-                        {localized(project, 'result', locale).trim() || localized(project, 'description', locale)}
-                      </p>
-                      {/* 결과·역할을 적은 작업은 그 두 줄을, 아니면 기술 스택을 아래에 둔다 */}
-                      {highlight || role ? (
-                        <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 pt-4">
-                          {highlight && <span className="text-sm font-semibold text-text-primary">{highlight}</span>}
-                          {role && <span className="text-xs text-text-secondary">{role}</span>}
-                        </p>
-                      ) : (
-                        skills.length > 0 && <p className="mt-auto pt-4 text-xs text-text-secondary">{skills.slice(0, 4).join(' · ')}</p>
-                      )}
-                    </div>
-                  </Link>
-                </li>
-              )
-            })}
+            {projects.map((project) => (
+              <li key={project.id}>
+                <ProjectCard project={project} locale={locale} />
+              </li>
+            ))}
           </ul>
         </section>
       )}

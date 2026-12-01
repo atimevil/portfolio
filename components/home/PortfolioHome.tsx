@@ -140,7 +140,7 @@ export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
         ))}
 
         {/* 대표로 고르지 않은 작업은 개수 한 줄로 묶어 소개의 전체 목록으로 보낸다. 큰 숫자는 무엇을 가리키는지 안 보여서 문장으로 쓴다 */}
-        <Link href={`${aboutHref}#projects`} className={`${tileLink} group flex flex-col justify-between gap-4 p-6 ${moreSpan}`}>
+        <Link href={workBase} className={`${tileLink} group flex flex-col justify-between gap-4 p-6 ${moreSpan}`}>
           <span className="font-mono text-xs text-text-muted">{t(locale, 'more')}</span>
           <span className="font-semibold leading-snug text-text-primary transition-colors group-hover:text-accent-hover">
             {moreCount === 0

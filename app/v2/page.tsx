@@ -11,8 +11,24 @@ export const metadata = { title: 'foxibu', robots: { index: false, follow: false
 
 const font = { fontFamily: "Pretendard, 'Pretendard Variable', 'Apple SD Gothic Neo', system-ui, sans-serif" }
 
-// 설명에 섞인 마크다운 링크 [글](주소)는 글자만 남긴다
-const plain = (t: string) => t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+// 설명에 섞인 마크다운 링크 [글](주소)는 링크로, 나머지는 글자로 보여 준다
+function Rich({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g)
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part)
+        return m && /^https?:\/\//.test(m[2]) ? (
+          <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer" className="underline decoration-[#6b7280] underline-offset-2 hover:text-[#e5e7eb]">
+            {m[1]}
+          </a>
+        ) : (
+          <span key={i}>{m ? m[1] : part}</span>
+        )
+      })}
+    </>
+  )
+}
 
 function Heading({ children, sub }: { children: React.ReactNode; sub: string }) {
   return (
@@ -94,7 +110,7 @@ export default function V2Page() {
                 <div>
                   <p className="font-semibold">{a.title}</p>
                   <p className="mt-0.5 font-mono text-xs text-[#9ca3af]">{a.year}</p>
-                  {a.description && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#9ca3af]">{plain(a.description)}</p>}
+                  {a.description && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#9ca3af]"><Rich text={a.description} /></p>}
                 </div>
               </li>
             ))}

@@ -251,6 +251,14 @@ code {
 
 /* 좁은 화면은 옆에 글을 둘 자리가 없어서 가운데로 풀고, 작은 이미지는 키운다 */
 @media (max-width: 767px) {
+  /* 열이 많은 표는 페이지를 옆으로 밀지 않고 표 안에서만 가로로 넘긴다 */
+  .prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .prose :is(img, .image-view)[data-align] {
     float: none;
     display: block;

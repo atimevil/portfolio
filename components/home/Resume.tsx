@@ -15,7 +15,7 @@ const UI = {
     back: 'Home', pdf: 'Save as PDF', role: 'AI agents and LLM services, fourth-year computer engineering student', intro: 'I build services with LLMs and AI agents, and host them on my own server.', blog: 'Blog (Korean)', main: 'Selected projects', other: 'More projects', awards: 'Awards', research: 'Research', problem: 'Goal', did: 'Work', result: 'Result', all: 'All awards and activities' },
 }
 
-const MAIN: { slug: string; name: Text; when: Text; problem: Text; did: Text; result: Text; image: string; cert?: boolean }[] = [
+const MAIN: { slug: string; name: Text; when: Text; problem: Text; did: Text; result: Text; image: string }[] = [
   {
     slug: 'ai-pilot',
     name: same('Check-Six'),
@@ -39,10 +39,9 @@ const MAIN: { slug: string; name: Text; when: Text; problem: Text; did: Text; re
     name: { ko: '자이카 자율주행', en: 'Xycar Autonomous Driving' },
     when: { ko: '2026.11, 3인 팀 팀장', en: '2026.11, lead of a team of three' },
     problem: { ko: '신호등과 장애물이 있는 트랙을 모형차가 스스로 완주하게 하기', en: 'Get a model car around a track with traffic lights and obstacles, unaided' },
-    did: { ko: '1~3바퀴는 영상 처리로, 4~5바퀴는 직접 학습시킨 E2E 모델로 주행', en: 'Image processing for laps 1–3, an end-to-end model we trained for laps 4–5' },
+    did: { ko: '1~3바퀴는 영상 처리로, 4~5바퀴는 직접 학습시킨 AI 모델(E2E)로 주행', en: 'Image processing for laps 1–3, an end-to-end model we trained for laps 4–5' },
     result: { ko: '5바퀴를 146초에 완주, 2위(금상)', en: 'Five laps in 146 seconds, second place (Gold Award)' },
-    image: '/home/cert-meta.webp',
-    cert: true,
+    image: '/home/shot-xycar.webp',
   },
 ]
 
@@ -126,7 +125,7 @@ export default function Resume({ locale }: { locale: Locale }) {
         <h2>{ui.main}</h2>
         {MAIN.map((p) => (
           <article key={p.slug} className={s.project}>
-            <img src={p.image} alt="" className={p.cert ? s.cert : undefined} />
+            <img src={p.image} alt="" />
             <div>
               <h3>
                 <Link href={`${base}/work/${p.slug}`}>{p.name[locale]}</Link> <span>{p.when[locale]}</span>

@@ -100,37 +100,39 @@ export default function NavBar({ isAdmin = false, navVisibility, locale = 'ko' }
     <Link
       href={otherLocaleHref}
       hrefLang={isEn ? 'ko' : 'en'}
-      className="inline-flex min-h-[26px] items-center rounded border border-border px-2 py-1 text-xs font-medium text-text-secondary transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="inline-flex min-h-[26px] items-center rounded text-sm text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
-      {isEn ? 'KO' : 'EN'}
+      {isEn ? '한국어' : 'English'}
     </Link>
   )
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-bg-translucent backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full bg-bg">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-surface focus:px-3 focus:py-2 focus:text-sm focus:text-text-primary focus:ring-2 focus:ring-accent"
       >
         {isEn ? 'Skip to content' : '본문으로 건너뛰기'}
       </a>
-      <nav aria-label={isEn ? 'Main' : '주 메뉴'} className="max-w-6xl mx-auto flex items-center justify-between h-14 px-4 md:px-8">
+      <nav aria-label={isEn ? 'Main' : '주 메뉴'} className="flex h-12 items-center justify-between gap-7 px-4">
         <Link
           href={isEn ? '/en' : '/'}
-          className="inline-flex h-11 items-center gap-2 rounded-sm font-semibold text-[15px] tracking-tight text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="inline-flex h-11 items-center gap-2 rounded-sm font-semibold text-base tracking-tight text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <img src="/icon.svg" alt="" width={28} height={28} className="rounded-md dark:invert" />
           <span>fo<span className="text-accent">xi</span>bu</span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden flex-1 items-center gap-6 md:flex">
           {links.map((link) => (
             <Link key={link.href} href={link.href} className={linkClass(link.href)}>
               {linkLabel(link)}
             </Link>
           ))}
-          {localeToggle}
-          <ThemeToggle locale={locale} />
+          <span className="ml-auto inline-flex items-center gap-4">
+            {localeToggle}
+            <ThemeToggle locale={locale} />
+          </span>
         </div>
 
         {/* ☰/✕는 텍스트 글리프라 폰트에 따라 깨진다 → 인라인 SVG.

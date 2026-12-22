@@ -16,7 +16,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   if (settings.devMode && !session) redirect('/coming-soon')
 
   return (
-    <div className="min-h-screen bg-bg flex flex-col">
+    <div className="site-shell">
       <NavBar isAdmin={!!session} navVisibility={settings.navVisibility} />
       {children}
       <Footer email={settings.profile.email} github={settings.profile.github} name={settings.profile.name} />

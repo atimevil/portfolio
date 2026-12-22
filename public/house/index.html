@@ -686,7 +686,7 @@ if (META.warn && META.warn.length) {  // 빌드에서 빠진 공고·급감이 �
   const w = document.createElement('span');
   w.className = 'badge';
   w.style.cssText = 'background:#b45309;border-color:#fcd34d';
-  w.textContent = `⚠ 데이터 확인 필요 ${META.warn.length}`;
+  w.textContent = "⚠ 빠진 공고가 있을 수 있어요";
   w.title = META.warn.join('\n');
   document.querySelector('.badges').prepend(w);
 }

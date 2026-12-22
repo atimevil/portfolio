@@ -83,8 +83,7 @@ const CATEGORY_EN: Record<string, string> = {
   알고리즘: 'Algorithms',
   자료구조: 'Data Structures',
   보안: 'Security',
-  'Backend/Java': 'Backend / Java',
-  Github: 'GitHub',
+  트러블슈팅: 'Troubleshooting',
 }
 
 export function categoryLabel(locale: Locale, name: string): string {

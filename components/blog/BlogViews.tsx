@@ -102,7 +102,8 @@ export default function BlogViews({ posts, locale = 'ko' }: { posts: BlogPost[];
 
   return (
     <div>
-      <div className="-mt-1 mb-4 flex justify-end">
+      {/* 넓은 화면에서는 위쪽 검색창과 같은 줄에 놓는다 */}
+      <div className="mb-4 flex justify-end md:-mt-[3.3rem]">
         <div role="group" aria-label={locale === 'en' ? 'View' : '보기 방식'} className="flex shrink-0 gap-1 rounded-lg border border-border p-1">
           {TABS.map((tab) => (
             <button

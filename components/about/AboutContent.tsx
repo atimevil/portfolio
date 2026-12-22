@@ -5,6 +5,8 @@ import { splitTitle, outcome } from '@/lib/projectCard'
 import ProfileHeader from '@/components/layout/ProfileHeader'
 import AwardsGantt from '@/components/about/AwardsGantt'
 import OpenTargetDetails from '@/components/about/OpenTargetDetails'
+import ProjectThumb from '@/components/about/ProjectThumb'
+import { desktopApp } from '@/lib/desktop'
 import { t, localized, type Locale } from '@/lib/i18n'
 
 /**
@@ -24,28 +26,32 @@ export default function AboutContent({ locale = 'ko' }: { locale?: Locale }) {
 
   return (
     <main id="main" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
-      <header className="mb-6">
-        <h1 className="page-title">{t(locale, 'about')}</h1>
+      <header className="win-bar">
+        <h1>{t(locale, 'about')}</h1>
       </header>
 
       <ProfileHeader profile={profile} locale={locale} headingLevel={2} />
 
       {projects.length > 0 && (
         <section id="projects" className="scroll-mt-24">
-          <h2 className="mb-1 text-xs font-bold uppercase tracking-wider text-text-muted">
+          <h2 className="text-xl font-bold tracking-tight text-text-primary">
             {t(locale, 'projects')}
           </h2>
           <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => {
+            {projects.map((project, i) => {
               const { name, line } = splitTitle(project, locale)
               const { highlight, role } = outcome(project, locale)
               const skills = project.skills ?? []
+              // 결과와 역할은 등록한 값을 쓰고, 쉬운 소개와 그림은 홈 창과 같은 것을 쓴다(홈에 없는 새 작업은 등록한 내용)
+              const app = desktopApp(projectSlug(project))
+              const summary = highlight || app?.headline[locale] || line
               return (
                 <li key={project.id}>
                   <Link
                     href={`${workBase}/${projectSlug(project)}`}
-                    className="group flex h-full flex-col tile transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="group flex h-full flex-col overflow-hidden tile transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
+                    <ProjectThumb app={app} thumbnail={project.thumbnail} name={name} locale={locale} eager={i < 3} />
                     <div className="flex flex-1 flex-col p-5">
                       <div className="flex items-baseline justify-between gap-3">
                         <h3 className="font-semibold leading-snug tracking-tight text-text-primary transition-colors group-hover:text-accent-hover">
@@ -55,18 +61,13 @@ export default function AboutContent({ locale = 'ko' }: { locale?: Locale }) {
                           <span className="shrink-0 font-mono text-xs text-text-secondary">{project.year}</span>
                         )}
                       </div>
-                      {line && <p className="mt-1 text-sm text-text-secondary">{line}</p>}
-                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-text-muted">
-                        {localized(project, 'result', locale).trim() || localized(project, 'description', locale)}
+                      {summary && <p className="mt-1 text-sm font-medium text-text-primary">{summary}</p>}
+                      <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                        {app ? app.say[locale] : localized(project, 'result', locale).trim() || localized(project, 'description', locale)}
                       </p>
-                      {/* 결과·역할을 적은 작업은 그 두 줄을, 아니면 기술 스택을 아래에 둔다 */}
-                      {highlight || role ? (
-                        <p className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 pt-4">
-                          {highlight && <span className="text-sm font-semibold text-text-primary">{highlight}</span>}
-                          {role && <span className="text-xs text-text-secondary">{role}</span>}
-                        </p>
-                      ) : (
-                        skills.length > 0 && <p className="mt-auto pt-4 text-xs text-text-secondary">{skills.slice(0, 4).join(' · ')}</p>
+                      {/* 맨 아래 줄은 역할, 적지 않은 작업은 기술 스택 */}
+                      {(role || skills.length > 0) && (
+                        <p className="mt-auto pt-4 text-xs text-text-muted">{role || skills.slice(0, 4).join(' · ')}</p>
                       )}
                     </div>
                   </Link>

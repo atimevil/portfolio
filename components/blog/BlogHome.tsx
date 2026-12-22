@@ -4,6 +4,7 @@ import Pagination from '@/components/blog/Pagination'
 import { CategoryFilter, PageSizeSelect } from '@/components/blog/BlogFilters'
 import SearchBox from '@/components/blog/SearchBox'
 import { getAllPosts, stripMarkdown } from '@/lib/blog'
+import { mergedCategory } from '@/lib/blogCategory'
 import { t, categoryLabel, blogBase, type Locale } from '@/lib/i18n'
 
 export const DEFAULT_PER_PAGE = 10
@@ -31,7 +32,7 @@ export default async function BlogHome({
   locale?: Locale
 }) {
   const tag = searchParams.tag?.trim()
-  const category = searchParams.category?.trim()
+  const category = mergedCategory(searchParams.category?.trim())
   const q = searchParams.q?.trim()
   const filtering = Boolean(tag || category || q)
   const base = blogBase(locale)
@@ -39,7 +40,7 @@ export default async function BlogHome({
   const perPageParsed = Number(searchParams.perPage)
   const perPage = ALLOWED_PER_PAGE.includes(perPageParsed) ? perPageParsed : DEFAULT_PER_PAGE
 
-  const allPosts = await getAllPosts()
+  const allPosts = (await getAllPosts()).map((p) => ({ ...p, category: mergedCategory(p.category) }))
 
   // 카테고리 목록은 현재 필터와 무관하게 전체 글 기준으로 집계 (필터바가 항상 안정적으로 보이도록)
   const categoryCounts = new Map<string, number>()
@@ -84,10 +85,10 @@ export default async function BlogHome({
 
   return (
     <main id="main" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
-      <header className="mb-6">
+      <header className="win-bar">
         {filtering ? (
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="page-title">{filterHeading}</h1>
+          <div className="flex flex-1 flex-wrap items-center gap-3">
+            <h1>{filterHeading}</h1>
             <span className="text-sm text-text-muted">
               {posts.length}
               {t(locale, 'count')}
@@ -97,8 +98,8 @@ export default async function BlogHome({
             </Link>
           </div>
         ) : (
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h1 className="page-title">{t(locale, 'writing')}</h1>
+          <div className="flex flex-1 flex-wrap items-baseline justify-between gap-2">
+            <h1>{t(locale, 'writing')}</h1>
             {/* 글 본문은 번역하지 않으므로 영문 방문자에게 한국어 글임을 미리 알린다 */}
             <span className="text-sm text-text-muted">
               {locale === 'en' ? t(locale, 'postsInKorean') : `${allPosts.length}${t(locale, 'count')}`}
@@ -124,7 +125,6 @@ export default async function BlogHome({
               extraParams={{ category, tag, perPage: extraParams.perPage }}
               locale={locale}
             />
-            <PageSizeSelect perPage={perPage} extraParams={{ category, tag, q }} locale={locale} />
           </div>
         </div>
 
@@ -136,6 +136,9 @@ export default async function BlogHome({
           // 목록은 본문을 안 쓴다. 그대로 넘기면 클라이언트 컴포넌트라 글 10개 본문이 페이지에 실려 간다
           <BlogViews posts={pagePosts.map((p) => ({ ...p, content: '' }))} locale={locale} />
         )}
+        <div className="mt-6 flex justify-end">
+          <PageSizeSelect perPage={perPage} extraParams={{ category, tag, q }} locale={locale} />
+        </div>
         <Pagination currentPage={currentPage} totalPages={totalPages} basePath={base} extraParams={extraParams} />
       </section>
     </main>

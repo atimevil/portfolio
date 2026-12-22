@@ -22,7 +22,7 @@ export default async function NotFound() {
   const about = en ? '/en/about' : '/about'
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg">
+    <div className="site-shell">
       <NavBar navVisibility={navVisibility} locale={locale} />
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-24 outline-none md:px-8">
         <p className="font-mono text-sm text-text-muted">404</p>

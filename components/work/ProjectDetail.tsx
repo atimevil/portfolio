@@ -8,6 +8,7 @@ import { readFigure } from '@/lib/figure'
 import { parseVideo, formatClock } from '@/lib/projectVideo'
 import YouTubeClip from '@/components/work/YouTubeClip'
 import LoopVideo from '@/components/work/LoopVideo'
+import { desktopApp } from '@/lib/desktop'
 import { splitTitle, outcome } from '@/lib/projectCard'
 import { t, localized, type Locale } from '@/lib/i18n'
 
@@ -24,6 +25,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
   const links = projectLinks(project, locale)
   const metrics = parseMetrics(applyGithubStats(localized(project, 'metrics', locale), project.github))
   const figure = readFigure(project.thumbnail, locale)
+  const app = desktopApp(projectSlug(project))
   const video = parseVideo(project.video)
   const loop = parseVideo(project.loop)
   const loopSrc = loop?.kind === 'file' ? loop.src : null
@@ -56,7 +58,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
   return (
     <main id="main" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
       {/* 홈에서 왔든 소개에서 왔든 돌아갈 곳을 둘 다 보여준다(← 소개 하나로는 홈에서 온 방문자가 막혔다) */}
-      <nav aria-label={t(locale, 'projects')} className="flex flex-wrap items-center gap-2 text-sm text-text-secondary">
+      <nav aria-label={t(locale, 'projects')} className="win-bar !justify-start !gap-2">
         <Link href={homeHref} className="min-h-[24px] inline-flex items-center transition-colors hover:text-accent">
           {t(locale, 'home')}
         </Link>
@@ -66,7 +68,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
         </Link>
       </nav>
 
-      <header className="mt-4 mb-7 border-b border-border pb-6">
+      <header className="mb-7 border-b border-border pb-6">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h1 className="page-title">{name}</h1>
           {project.year && (
@@ -91,6 +93,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
           업로드한 이미지 등 그 외 썸네일은 그대로 <img>로 건다. */}
       {figure ? (
         <div
+          tabIndex={0}
           className="fig mb-8 overflow-hidden rounded-2xl border border-border bg-bg"
           dangerouslySetInnerHTML={{ __html: figure }}
         />
@@ -98,7 +101,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
         <img
           src={project.thumbnail}
           alt={title}
-          className="mb-8 w-full rounded-2xl border border-border bg-bg object-contain"
+          className="mb-8 max-h-[30rem] w-full rounded-2xl border border-border bg-bg object-cover object-top"
         />
       ) : null}
 
@@ -107,7 +110,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
         <figure className="mb-8">
           {/* 반복 파일을 못 받으면 같은 장면의 유튜브로 바꾼다 — 아래 구간·유튜브 링크 설명이 빈 칸 밑에 남지 않게 */}
           {loopSrc ? (
-            <LoopVideo src={loopSrc} title={`${title} — ${t(locale, 'video')}`} labels={{ pause: t(locale, 'pause'), play: t(locale, 'play') }} fallback={clip} />
+            <LoopVideo src={loopSrc} title={`${title} — ${t(locale, 'video')}`} labels={{ pause: t(locale, 'pause'), play: t(locale, 'play') }} fallback={clip} poster={app?.video?.poster} />
           ) : (
             clip
           )}
@@ -160,15 +163,16 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
       {/* dl 대신 제목(h2) + 본문 — 제목 목록으로 문제·기여·결과 사이를 건너뛸 수 있다. */}
       {columns.length > 0 && (
         <div
-          className="mb-8 grid gap-x-8 gap-y-5 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
-          style={{ ['--cols' as string]: String(columns.length) }}
+          className="mb-8 grid grid-cols-1 gap-x-8 gap-y-5 lg:grid-cols-[var(--cols)]"
+          // 직접 한 일이 가장 길어서 그 칸을 넓게 준다
+          style={{ ['--cols' as string]: columns.map(([key]) => (key === 'csContribution' ? 'minmax(0,1.8fr)' : 'minmax(0,1fr)')).join(' ') }}
         >
           {columns.map(([key, body]) => (
-            <section key={key}>
-              <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-text-muted">
+            <section key={key} className="min-w-0">
+              <h2 className="mb-2 text-base font-bold text-text-primary">
                 {t(locale, key)}
               </h2>
-              <div className="text-[15px] leading-relaxed text-text-secondary">{body}</div>
+              <div className="text-base leading-relaxed text-text-secondary">{body}</div>
             </section>
           ))}
         </div>
@@ -188,7 +192,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
       {/* 포스터는 세로로 아주 길어서(약 1:3) 윗부분만 4:5로 보이고, 누르면 원본이 새 탭에서 열린다 */}
       {project.poster && (
         <section className="mb-8">
-          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wider text-text-muted">{t(locale, 'poster')}</h2>
+          <h2 className="mb-2 text-base font-bold text-text-primary">{t(locale, 'poster')}</h2>
           <a
             href={project.poster}
             target="_blank"

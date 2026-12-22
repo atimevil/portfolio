@@ -16,7 +16,6 @@
 .page h2 { margin: 56px 0 4px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
 .project { display: grid; grid-template-columns: 264px 1fr; gap: 28px; padding: 26px 0; border-bottom: 1px solid #dfe2e8; }
 .project img { width: 264px; aspect-ratio: 16 / 10; border-radius: 6px; outline: 1px solid #0001; object-fit: cover; object-position: top; }
-.project .cert { padding: 10px; background: #eef0f3; object-fit: contain; }
 .project h3 { font-size: 19px; font-weight: 700; }
 .project h3 span { margin-left: 6px; color: #434955; font-size: 16px; font-weight: 400; }
 .project dl { display: grid; grid-template-columns: max-content 1fr; gap: 5px 14px; margin-top: 10px; font-size: 17px; }

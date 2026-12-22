@@ -50,7 +50,7 @@ export default function AwardsGantt({ items, locale = 'ko', showHeading = true }
     // 홈 등에서 #awards · #r-<id>로 바로 들어온다. 고정 헤더에 가리지 않게 scroll-mt.
     <section id={showHeading ? 'awards' : undefined} className={showHeading ? 'mt-12 scroll-mt-24' : undefined}>
       {showHeading && (
-        <h2 className="text-xs font-bold uppercase tracking-wider text-text-muted mb-5">{t(locale, 'awards')}</h2>
+        <h2 className="mb-3 text-xl font-bold tracking-tight text-text-primary">{t(locale, 'awards')}</h2>
       )}
       <ul className="flex flex-col divide-y divide-border">
         {items.map((it) => {
@@ -58,13 +58,13 @@ export default function AwardsGantt({ items, locale = 'ko', showHeading = true }
           const title = localized(it, 'title', locale).trim()
           const desc = localized(it, 'description', locale).trim()
           return (
-            <li key={it.id} id={`r-${it.id}`} className="target-flash -mx-2 flex scroll-mt-24 items-baseline gap-4 rounded-md px-2 py-3">
+            <li key={it.id} id={`r-${it.id}`} className="target-flash -mx-2 flex scroll-mt-24 flex-col gap-1 rounded-md px-2 py-3 sm:flex-row sm:items-baseline sm:gap-4">
               <span className="w-28 shrink-0 whitespace-nowrap font-mono text-xs text-text-muted">{it.year.trim()}</span>
-              <div className="min-w-0 flex-1">
+              <div className="w-full min-w-0 flex-1">
                 {desc ? (
                   <details className="group">
                     <summary className="flex items-baseline justify-between gap-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                      <span className="text-sm leading-snug text-text-primary">
+                      <span className="text-[0.95rem] leading-snug text-text-primary">
                         {isAward && <span className="text-accent">★ </span>}
                         {title}
                       </span>
@@ -72,12 +72,12 @@ export default function AwardsGantt({ items, locale = 'ko', showHeading = true }
                         {t(locale, 'details')} <span className="inline-block transition-transform group-open:rotate-45">＋</span>
                       </span>
                     </summary>
-                    <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-text-secondary">
+                    <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-text-secondary">
                       {renderWithLinks(desc)}
                     </p>
                   </details>
                 ) : (
-                  <span className="text-sm leading-snug text-text-primary">
+                  <span className="text-[0.95rem] leading-snug text-text-primary">
                     {isAward && <span className="text-accent">★ </span>}
                     {title}
                   </span>

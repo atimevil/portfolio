@@ -20,9 +20,12 @@ export default function LoopVideo({
   title,
   className = 'rounded-2xl border border-border bg-bg-secondary',
   fallback = null,
+  poster,
 }: {
   src: string
   fallback?: ReactNode
+  /** 영상이 준비되기 전에 보일 그림 — 없으면 빈 칸이 잠깐 보인다 */
+  poster?: string
   labels: { pause: string; play: string }
   title?: string
   className?: string
@@ -49,6 +52,7 @@ export default function LoopVideo({
       <video
         ref={ref}
         src={src}
+        poster={poster}
         autoPlay={!reduced}
         muted
         loop
@@ -66,7 +70,7 @@ export default function LoopVideo({
         onError={() => {
           if (!shown) setFailed(true)
         }}
-        className={`h-full w-full object-cover transition-opacity duration-700 ${shown ? 'opacity-100' : 'opacity-0'}`}
+        className={`h-full w-full object-cover transition-opacity duration-700 ${shown || poster ? 'opacity-100' : 'opacity-0'}`}
       />
       {/* z-20: 홈 타일에서는 타일 전체를 덮는 링크(z-10) 위로 올라와야 눌린다 */}
       <ClipPauseButton paused={paused} onToggle={toggle} labels={labels} className="absolute bottom-3 right-3 z-20" />

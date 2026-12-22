@@ -179,7 +179,7 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
           className="block h-auto w-full bg-surface"
         />
         {(image.description || month) && (
-          <span className="flex items-baseline justify-between gap-3 pt-2.5">
+          <span className="flex flex-col gap-1 pt-2.5 md:flex-row md:items-baseline md:justify-between md:gap-3">
             <span className="line-clamp-2 text-[13px] leading-snug text-text-primary">{image.description}</span>
             {month && <span className="shrink-0 font-mono text-[11px] text-text-muted">{month}</span>}
           </span>

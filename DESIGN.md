@@ -1,14 +1,14 @@
 ---
 name: foxibu
-description: Monochrome portfolio where the work itself (video, figures, records) carries all the color.
+description: A desktop of windows over the 3D campus wallpaper; inside the windows everything is neutral so the work carries the color.
 colors:
   night-ground: "#0a0a0a"
   night-tile: "#111111"
   night-surface: "#1a1a1a"
   night-rule: "#262626"
   night-ink: "#ededed"
-  night-ink-secondary: "#a1a1a1"
-  night-ink-muted: "#8f8f8f"
+  night-ink-secondary: "#b8b8b8"
+  night-ink-muted: "#a0a0a0"
   night-ink-max: "#ffffff"
   night-polaroid: "#1c1c1c"
   night-tape: "rgba(214, 204, 172, 0.30)"
@@ -17,10 +17,12 @@ colors:
   paper-surface: "#f5f5f5"
   paper-rule: "#ebebeb"
   sumi-ink: "#171717"
-  sumi-ink-secondary: "#4d4d4d"
-  sumi-ink-muted: "#6b6b6b"
+  sumi-ink-secondary: "#3f3f3f"
+  sumi-ink-muted: "#595959"
   sumi-ink-max: "#000000"
   paper-tape: "rgba(226, 216, 186, 0.78)"
+  bar-light: "#f1eeec"
+  bar-dark: "#1f1d1e"
   code-slate: "#1e293b"
   admin-danger: "#ef4444"
 typography:
@@ -153,9 +155,13 @@ components:
     rounded: "{rounded.md}"
     padding: "6px 36px 6px 12px"
   nav-bar:
-    backgroundColor: "rgba(10, 10, 10, 0.80)"
-    textColor: "{colors.night-ink-secondary}"
-    height: "56px"
+    backgroundColor: "{colors.paper-ground}"
+    textColor: "{colors.sumi-ink-secondary}"
+    height: "48px"
+  win-bar:
+    backgroundColor: "{colors.bar-light}"
+    textColor: "{colors.sumi-ink}"
+    height: "46px"
 ---
 
 # Design System: foxibu
@@ -166,13 +172,14 @@ components:
 
 A board of evidence set out in a quiet vitrine, labeled like a lab notebook. Each tile holds one checkable result: a project with its outcome and role, a named award, a looping competition clip. The interface itself is a neutral case of graded grays so the work (video, architecture figures, numbers) is the only thing with color or motion. Dates, years, and small labels are set in a monospace face, the way a notebook records when something was tried.
 
-Density is low and calm. The home page fits one screen instead of a scroll of sections; detail pages are a single readable column with figures framed in the same rounded tile language. Dark is the default world; light is the same system inverted, opted into by the visitor. Everything is flat and bordered rather than lifted. The one deliberate exception is the gallery, which keeps warm paper, masking tape, and tilted polaroids because it is a personal scrapbook, not part of the pitch. Entering the gallery fades the whole page (header included) to a kraft-paper ground in both themes over 0.6s, and leaving fades back; without its own ground the polaroids sank into black (dark) or white (light).
+Density is low and calm. Every page sits in a window on the same campus wallpaper: the home page is a desktop of windows, and each other page is one window with a title bar. Light is the default because the home windows are white; dark is the same system inverted, kept only for visitors who choose it with the switch. Everything is flat and bordered rather than lifted. The one deliberate exception is the gallery, which keeps warm paper, masking tape, and tilted polaroids because it is a personal scrapbook, not part of the pitch. Entering the gallery fades the whole page (header included) to a kraft-paper ground in both themes over 0.6s, and leaving fades back; without its own ground the polaroids sank into black (dark) or white (light).
 
 Components are calm and precise: thin rules, no shadows at rest, hover darkens a border or a word instead of moving anything.
 
 **Key Characteristics:**
 - Achromatic gray ramp (Vercel-style steps); the accent is the ink color itself.
-- Dark by default; light only when the visitor chooses it.
+- Light by default; dark only when the visitor chooses it.
+- One window per page over `bg-snow.webp`, with a title bar (`.win-bar`).
 - Rounded bordered tiles (16px) on a 2-column / 4-column bento grid.
 - IBM Plex Sans KR at two weights; IBM Plex Mono for years, dates, and labels.
 - Color and motion come only from the work: muted looping clips, figures, photos.
@@ -180,7 +187,7 @@ Components are calm and precise: thin rules, no shadows at rest, hover darkens a
 
 ## Colors
 
-A strictly achromatic ramp in two mirrored sets (night for the default dark theme, paper/sumi for light); the only hues on the site belong to content, the gallery's tape, and the code-block slate.
+A strictly achromatic ramp in two mirrored sets (paper/sumi for the default light theme, night for dark); the only hues on the site belong to content, the gallery's tape, and the code-block slate.
 
 ### Primary
 - **Night Ink / Sumi Ink** (`night-ink`, `sumi-ink`): body text, headings, and also the accent. Active nav links, primary pills, filter selection, blockquote and callout rules all use the ink color, so emphasis comes from weight, an arrow (↗, →), or inversion, never from a hue. Hover goes one step further to pure white (`night-ink-max`) or pure black (`sumi-ink-max`).
@@ -191,7 +198,8 @@ A strictly achromatic ramp in two mirrored sets (night for the default dark them
 - **Night Surface / Paper Surface** (`night-surface`, `paper-surface`): wells inside tiles, tag backgrounds, prose code containers, the dark-theme lead tile.
 - **Night Rule / Paper Rule** (`night-rule`, `paper-rule`): every 1px border and divider.
 - **Secondary Ink** (`night-ink-secondary`, `sumi-ink-secondary`): supporting lines, roles, nav links at rest.
-- **Muted Ink** (`night-ink-muted`, `sumi-ink-muted`): mono labels, years, captions. The light value (#6b6b6b) is the palest gray that still clears 4.5:1 for 11–12px text on the tile face.
+- **Muted Ink** (`night-ink-muted`, `sumi-ink-muted`): mono labels, years, captions. The light value (#595959) clears 6.5:1 on the tile face, so small labels stay readable.
+- **Title Bar** (`bar-light`, `bar-dark`): the window title bar, the same warm gray as the home windows (`--color-bar`; the gallery uses its own paper tone).
 
 ### Exceptions
 - **Polaroid and Tape** (`paper-tape`, `night-tape`, `night-polaroid`): warm masking-tape and photo-border tones, used only in the gallery.
@@ -232,13 +240,13 @@ A strictly achromatic ramp in two mirrored sets (night for the default dark them
 
 The home page is a desktop (`components/home/DesktopHome.tsx`, copy in `lib/desktop.ts`). Left: a profile card and a grid of icons (certificates, then every project without its own window). Right: a stack of windows where only the front one is open; the ones behind show a title bar with name and result. The window count stays fixed because every icon opens in the same slot. A front window can hold the real site in an iframe, loaded only when it comes to the front. Windows are white with near-black text in both themes, since they sit on a picture; body text is 17–18px and nothing is written directly on the wallpaper. Below 861px it becomes one column: profile, work, icons, slot, with pictures and a button instead of iframes. Projects added in the admin but missing from `lib/desktop.ts` get an icon made from their registered text. `/resume` is a one-page resume that prints to a single A4 sheet. Both pages carry their own menu, so the shared header and footer are hidden (`.bare-page`).
 
-Content pages use the same container: max-width 72rem (`max-w-6xl`), side gutters 16px (32px from 768px), vertical padding 32–56px. Detail pages are a single column: breadcrumb, a header closed by a 1px rule, then figures and video at full content width, with reading text capped near 68ch. The sticky header is 56px; skip-link targets get a 4rem scroll margin.
+Content pages are wrapped in `.site-shell`, which paints the wallpaper and turns `main` into a window: max-width 72rem (`max-w-6xl`; posts 52rem), 12px corners, 10px from the screen edge (24px from 768px), a `.win-bar` title bar at the top. These pages use a 17.5px root size. Detail pages are a single column: breadcrumb, a header closed by a 1px rule, then figures and video at full content width, with reading text capped near 68ch. The sticky header is 48px; skip-link targets get a 4rem scroll margin.
 
 Breakpoints are Tailwind defaults (640 / 768 / 1024 / 1280). Layout must hold at 320–360px (Galaxy) with no horizontal scroll.
 
 ## Elevation & Depth
 
-Flat by default. Depth is tonal: ground → tile (one gray step) → surface (another step), separated by 1px rules. The sticky header uses an 80% translucent ground with a medium backdrop blur. Shadows appear only on things that float above the page (modal, dropdown/search menus, the theme toggle knob) and on gallery polaroids.
+Flat by default. Depth is tonal: ground → tile (one gray step) → surface (another step), separated by 1px rules. The sticky header is opaque so the wallpaper never shows through it. The page window has one shadow (`0 14px 40px #0a0f2055`), the same as the home windows. Other shadows appear only on things that float above the page (modal, dropdown/search menus, the theme toggle knob) and on gallery polaroids.
 
 ### Shadow Vocabulary
 - **Polaroid** (`box-shadow: 0 1px 2px rgba(60,45,20,0.12), 0 10px 26px rgba(60,45,20,0.16)`): gallery photo cards only, a warm shadow for the kraft-paper ground.
@@ -275,18 +283,15 @@ Calm and precise; color inversion carries the emphasis.
 - **Background:** tile gray; inner wells use surface gray.
 - **Shadow Strategy:** none (see The Flat Tile Rule).
 - **Border:** 1px rule; linked tiles turn the border to ink on hover and show a 2px ink focus ring.
-- **Internal Padding:** 24px; profile and lead tiles 32px (40px at ≥1024px).
-- **Anatomy:** mono label (year or section) at top, title, supporting line, then a bottom row with the outcome (600) and role (13px secondary).
-
-### Lead Project Tile (signature)
-The one inverted tile. In light it is solid sumi ink with white text; in dark it is the surface gray (a full inversion would glare). Mono "latest" + year at top, project name as headline, then either a 16:9 muted looping video framed at 12px or a YouTube segment looping behind the tile, with a pause control that sits outside the link. A hairline divider (current color at 20% opacity) separates the outcome and role line. The whole tile is the link via a stretched `::after`.
+- **Internal Padding:** 20–24px.
+- **Project card (/about):** 16:9 picture (`ProjectThumb`: screenshot, else icon; diagrams are unreadable at card size), name with mono year, the result line (600), one or two plain sentences, then role or stack. Result and role come from the registered item; the sentences and pictures come from `lib/desktop.ts`, shared with the home windows.
 
 ### Inputs / Fields
 - **Style:** 1px rule border, ground background, 6px corners, 12px text, muted placeholder, an inline submit icon button on the right.
 - **Focus:** border turns ink; no glow.
 
 ### Navigation
-Sticky 56px bar with a translucent ground, blur, and a bottom rule. Wordmark "foxibu" at 15px/600 beside the icon (inverted in dark). Links are 14px secondary ink; hover to primary; the active link is 600 in ink. A small bordered KO/EN toggle and the theme switch sit at the right. Below 768px the links collapse into a menu with 44px rows.
+Sticky 48px bar, opaque and full width like the home menu. Wordmark "foxibu" beside the icon (inverted in dark), then the links on the left; hover to primary; the active link is 600 in ink. The language link ("English" / "한국어") and the theme switch sit at the right. Below 768px the links collapse into a menu with 44px rows.
 
 ### Prose
 Headings in ink, links underlined at 40% ink with a 3px offset (solid on hover), inline code on the accent-soft wash, blockquotes and callouts with a 3px ink left rule, toggles as bordered `<details>` with a rotating ▸.
@@ -295,7 +300,7 @@ Headings in ink, links underlined at 40% ink with a 3px offset (solid on hover),
 
 ### Do:
 - **Do** take every color from the gray ramp tokens; let videos, figures, and photos supply hue.
-- **Do** keep dark as the default and test both themes, including Samsung Internet's forced dark.
+- **Do** keep light as the default and test both themes, including Samsung Internet's forced dark.
 - **Do** mark interactive emphasis with inversion, an arrow (↗ / →), 600 weight, or an ink border.
 - **Do** set years, dates, and tile labels in IBM Plex Mono at 12px muted.
 - **Do** build new tiles with the 16px corner, 1px rule border, and 24px padding.

@@ -70,14 +70,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             __html: `
               try {
                 const theme = localStorage.getItem('theme')
-                if (theme === 'light') {
-                  // 명시적으로 라이트를 선택한 경우만 라이트
-                } else {
-                  document.documentElement.classList.add('dark')
-                }
-              } catch (_) {
-                document.documentElement.classList.add('dark')
-              }
+                // 홈이 밝은 창이라 처음엔 밝게 보여 준다. 스위치로 어둡게 고른 사람만 어둡게
+                if (theme === 'dark') document.documentElement.classList.add('dark')
+              } catch (_) {}
             `,
           }}
         />

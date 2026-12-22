@@ -60,7 +60,12 @@ export default async function BlogPostPage(props: Props) {
   const htmlRendered = post.contentFormat === 'html' ? await renderBlogHtml(post.content, glossaryFor(post.slug)) : null
 
   return (
-    <main id="main" tabIndex={-1} className="flex-1 max-w-3xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
+    <main id="main" tabIndex={-1} className="flex-1 max-w-[52rem] mx-auto w-full px-4 md:px-8 py-8 outline-none">
+      <nav aria-label="글 목록" className="win-bar">
+        <Link href="/blog" className="hover:text-text-primary hover:underline">
+          ← 글 목록
+        </Link>
+      </nav>
       <article className="min-w-0">
         {!isDraft && <ViewIncrementer slug={slug} />}
         <header className="mb-8 pb-6 border-b border-border">

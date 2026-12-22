@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { blogBase } from '@/lib/i18n'
+import { mergedCategory } from '@/lib/blogCategory'
 
 interface TagBadgesProps {
   tags?: string[]
@@ -8,7 +9,8 @@ interface TagBadgesProps {
 }
 
 // 글의 카테고리/태그를 배지로 표시한다. 클릭하면 홈(/)에서 해당 분류로 필터된다.
-export default function TagBadges({ tags, category, className = '' }: TagBadgesProps) {
+export default function TagBadges({ tags, category: rawCategory, className = '' }: TagBadgesProps) {
+  const category = mergedCategory(rawCategory)
   if (!category && !(tags && tags.length)) return null
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>

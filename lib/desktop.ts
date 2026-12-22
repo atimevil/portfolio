@@ -123,7 +123,7 @@ export const DESKTOP_ICONS: DesktopApp[] = [
       ko: '모형차가 스스로 트랙을 달립니다. 1~3바퀴는 영상 처리로, 4~5바퀴는 직접 학습시킨 AI 모델로 달려 5바퀴를 146초에 완주했습니다.',
       en: 'A model car drives itself around a track: image processing for laps 1–3, an AI model we trained for laps 4–5. Five laps in 146 seconds.',
     },
-    image: { src: '/home/cert-meta.webp', alt: { ko: '금상 상장', en: 'Gold Award certificate' } },
+    image: { src: '/home/shot-xycar.webp', alt: { ko: '출발선에서 자이카 카메라가 본 신호등과 트랙', en: 'The traffic light and track seen by the car’s camera at the start line' } },
     icon: { src: '/home/i-xycar.jpg', fit: 'cover' },
   },
   {
@@ -341,3 +341,6 @@ export const WALLPAPERS: { src: string; name: Text; dim?: boolean }[] = [
   { src: '/home/bg-night.webp', name: { ko: '봄밤', en: 'Night' } },
   { src: '/home/bg-autumn.webp', name: { ko: '가을', en: 'Autumn' } },
 ]
+
+/** 작업 주소로 홈에 쓰는 짧은 문구와 그림을 찾는다. 소개 카드와 작업 페이지가 같은 말을 쓰게 하려고 둔다. */
+export const desktopApp = (slug: string) => [...DESKTOP_WINDOWS, ...DESKTOP_ICONS].find((a) => a.slug === slug)

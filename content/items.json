@@ -4,11 +4,11 @@
     "type": "project",
     "order": 0,
     "year": "2026.11.05~06",
-    "title": "자이카 자율주행 — 영상 처리 3바퀴 + E2E AI 2바퀴",
+    "title": "자이카 자율주행 — 영상 처리 3바퀴, AI 모델 2바퀴",
     "description": "2026 METAmobility 자율주행 자동차 경진대회에 3인 팀 팀장으로 나가 자이카(라즈베리파이 4B, ROS2)의 주행 코드를 설계하고 Claude Code와 함께 구현했다. 1~3바퀴는 영상 처리, 4~5바퀴는 donkeycar로 학습한 E2E 모델로 달려 감점 포함 146초에 5바퀴를 완주했고, 2위로 금상을 받았다.",
     "problem": "1박 2일 동안 받은 차로 신호등 출발, 빨간 컵 라바콘 통로, AR박스 정차와 따라가기, 차선 주행, 결승 게이트까지 한 번에 달려 주행 시간과 감점을 합친 기록으로 순위를 정한다. 4~5바퀴는 AI 모델로 주행해야 했고, 대회 당일 규칙이 바뀌어 4바퀴째부터는 차선 위에 장애물 차가 여러 번 나올 수 있어 볼 때마다 피해야 했다.",
     "contribution": "판단 코드(구간 상태 흐름, 영상 처리, 조향)를 ROS와 분리해 차 없이 도는 테스트 29개와 주행 기록 재계산으로 값을 정했다. 라바콘은 컵이 차선 위에 놓인 점을 이용해 차선 PID로 지나가고 초음파는 감속에만 썼다. AprilTag 거리 구간별 조향으로 AR박스를 스쳐 지나가고, 조향 크기로 속도를 정해 직선에서만 크게 가속하고 코너에 들어서면 바로 감속하게 했다. 4~5바퀴는 직접 몰며 모은 주행 사진 약 1만 2천 장으로 donkeycar에서 학습한 E2E 모델(tflite)이 카메라 화면에서 조향을 내고, 속도는 고정한 채 장애물 감시·회피는 영상 처리 구간과 같은 코드가 이어서 맡게 했다. 장애물이 보이는데도 부딪힌 원인이 앞·뒤 보드를 타임아웃 없이 번갈아 읽는 공식 초음파 노드라는 것을 찾아, 보드마다 따로 읽고 멈추면 USB를 다시 연결하는 노드로 바꿨다. 컵·게이트 기둥·코너의 옆 물체를 장애물로 잘못 보는 문제는 빨강 비율, 게이트 태그, 조향 크기 조건으로 걸렀다.",
-    "result": "본선에서 1~3바퀴 영상 처리, 4~5바퀴 E2E 모델로 감점 포함 146초에 5바퀴를 완주해 2위, 금상을 받았다.",
+    "result": "본선에서 1~3바퀴는 영상 처리로, 4~5바퀴는 AI 모델(E2E)로 달려 감점 포함 146초에 5바퀴를 완주했다. 2위로 금상을 받았다.",
     "metrics": "146초 | 5바퀴 (감점 포함)\n3 + 2 | 영상 처리 + AI 바퀴\n2위 | 금상",
     "skills": [
       "ROS2",
@@ -22,7 +22,7 @@
       "Claude Code"
     ],
     "slug": "xycar-autonomous",
-    "title_en": "Xycar autonomous driving: three vision laps and two end-to-end AI laps",
+    "title_en": "Xycar autonomous driving: Three vision laps, two AI laps",
     "description_en": "Led a three-person team at the 2026 METAmobility Autonomous Vehicle Competition, designing the driving code for a Xycar (Raspberry Pi 4B, ROS2) and building it with Claude Code. Laps 1–3 ran on image processing and laps 4–5 on an end-to-end model trained with donkeycar, finishing five laps in 146 seconds including penalties for second place and a Gold Award.",
     "problem_en": "Over two days, teams take a car they are handed on site through a traffic-light start, a corridor of red cups, stopping at and weaving past AR boxes, lane driving, and the finish gate in one run, ranked by driving time plus penalties. Laps 4–5 had to be driven by an AI model, and a race-day rule change meant obstacle cars could appear on the lane several times from lap 4, each of which had to be avoided.",
     "contribution_en": "I kept the decision code (mission state flow, image processing, steering) separate from ROS, so values were set with 29 tests that run without the car and by recomputing recorded runs. The cup corridor is driven with lane PID because the cups sit on the lane lines, and ultrasonic sensors only slow the car down. AprilTag distance bands steer the car past AR boxes, and speed is set by steering size, so the car accelerates hard only on straights and slows at once entering a corner. For laps 4–5, an end-to-end model trained with donkeycar on about 12,000 images collected while driving the car by hand (TFLite) steers from the camera image at a fixed speed, while the same obstacle detection and avoidance code from the vision laps keeps running. When the car hit obstacles it had already seen, I traced it to the official ultrasonic node reading the front and rear boards in turn with no timeout, and replaced it with a node that reads each board separately and reconnects a stalled board over USB. False obstacles from cups, gate posts, and objects beside corners were filtered by red-pixel share, gate tags, and steering size.",
@@ -33,7 +33,8 @@
     "highlight_en": "METAmobility 2026 Gold Award",
     "role_en": "Team of three · Lead",
     "visible": true,
-    "featured": false
+    "featured": false,
+    "thumbnail": "/home/shot-xycar.webp"
   },
   {
     "id": "p15",
@@ -44,8 +45,8 @@
     "description": "2026 SUMTECH 해커톤에서 5인 팀(12팀 '지환이와 친구들')으로 만든 서비스. \"누구에게나 처음은 있었다.\" 공모전·경진대회에 처음 나가는 사람 3~5명이 익명으로 10분 대화하고, 서로 '계속 함께할래요'를 고른 사람끼리 팀이 된다. 팀원들이 정리한 문제정의를 바탕으로 이틀 동안 개발을 전담했다. SUMTECH 2026 우수상.",
     "problem": "팀으로 대회에 나가 본 적 없는 사람은 모집글에 아무도 응하지 않거나, 경험이 없다는 이유로 거절당하거나, 지원 자체를 접어 대회를 놓친다. 팀원들이 겪은 사례 6건 중 5건이 이렇게 끝났다. 링커리어 팀원 모집글 33개를 모두 열어 보니 29개는 연락 방법이 오픈채팅 링크 하나였고, 팀이 되기 전에 같이 해 보는 단계를 둔 글은 0개였다. 서로를 알아볼 방법 없이 바로 팀을 정해야 하는 구조다.",
     "contribution": "5인 팀에서 개발을 전담했다. 대기열, 진행 봇 '가치해'가 이끄는 익명 대화방, 20초 비공개 서로 고르기, 팀 확정, 팀 채팅까지 서비스 전체를 Next.js와 Prisma로 구현했다. 오래 기다린 사람을 먼저 묶고 이미 만난 사람끼리는 다시 묶지 않는 대화방 배정, 모두가 서로 고른 가장 큰 묶음부터 팀으로 만드는 규칙, 노쇼와 이탈을 반영하는 '열정온도'를 코드로 옮기고 단위 테스트를 붙였다. 진행 봇 질문은 대회 공고를 읽어 Claude로 미리 만들어 두고, 대화 중에는 AI를 부르지 않게 했다.",
-    "result": "이틀(2026.10.29~30) 동안 커밋 86개로 서비스를 완성해 SUMTECH 2026 우수상을 받았다.",
-    "metrics": "2일 | 개발 기간\n10분 | 익명 대화 뒤 서로 고르기\n86 | 커밋",
+    "result": "이틀(2026.10.29~30) 만에 서비스를 완성해 SUMTECH 2026 우수상을 받았다. 지금도 운영하고 있다.",
+    "metrics": "2일 | 개발 기간\n10분 | 익명 대화 뒤 서로 고르기",
     "skills": [
       "Next.js",
       "TypeScript",
@@ -60,14 +61,16 @@
     "description_en": "Built with a five-person team (Team 12) at the 2026 SUMTECH Hackathon. \"Everyone has a first time.\" Three to five people entering their first contest talk anonymously for ten minutes, and those who pick each other become a team. Working from the problem definition my teammates wrote, I was the sole developer over two days. Excellence Award at SUMTECH 2026.",
     "problem_en": "People who have never entered a contest as a team often get no replies to recruiting posts, get turned down for lack of experience, or give up before applying, and miss the contest. Five of the six cases our team members had been through ended this way. Of 33 recruiting posts we opened on Linkareer, 29 offered only an open-chat link as the way to get in touch, and none had any step for working together before forming a team. Teams are decided before people have any way to get to know each other.",
     "contribution_en": "I was the sole developer on a five-person team and built the whole service in Next.js and Prisma: the queue, anonymous chat rooms led by the facilitator bot 'Gachihae', 20-second private mutual picks, team confirmation, and team chat. I turned the rules into code with unit tests: room assignment that seats the longest-waiting people first and never regroups people who have already met, team formation that starts from the largest group where everyone picked everyone, and a 'passion temperature' score that accounts for no-shows and dropouts. The bot's questions are generated ahead of time with Claude from each contest notice, so no AI is called during a chat.",
-    "result_en": "Finished the service in two days (Oct 29–30, 2026) with 86 commits and won the Excellence Award at SUMTECH 2026.",
-    "metrics_en": "2 days | Build time\n10 min | Anonymous chat, then mutual picks\n86 | Commits",
+    "result_en": "Finished the service in two days (Oct 29–30, 2026) and won the Excellence Award at SUMTECH 2026. It is still running.",
+    "metrics_en": "2 days | Build time\n10 min | Anonymous chat, then mutual picks",
     "highlight": "SUMTECH 2026 우수상",
     "role": "5인 팀 · 개발 전담",
     "highlight_en": "SUMTECH 2026 Excellence Award",
-    "role_en": "Team of five · sole developer",
+    "role_en": "Team of five · Sole developer",
     "visible": true,
-    "featured": false
+    "featured": false,
+    "thumbnail": "/home/shot-loop.webp",
+    "link": "/loop"
   },
   {
     "id": "p16",
@@ -89,7 +92,7 @@
     "highlight": "AI Pilot 2026 장려상",
     "role": "2인 팀 · 팀장",
     "highlight_en": "AI Pilot 2026 Honorable Mention",
-    "role_en": "Team of 2 · Lead",
+    "role_en": "Team of two · Lead",
     "skills": [
       "Behavior Tree",
       "Reinforcement Learning",
@@ -100,14 +103,14 @@
     "featured": true,
     "video": "https://www.youtube.com/watch?v=xQcRlXqf7-I&t=3441&end=3633",
     "loop": "/videos/check-six.mp4",
-    "poster": "/uploads/gallery/1791370567721-v3.jpg"
+    "poster": "/uploads/gallery/1791370567721-v3-m.jpg"
   },
   {
     "id": "p1",
     "type": "project",
     "order": 0,
     "year": "2026.01~02",
-    "title": "UCSD Qualcomm Institute — FinBERT vs LLM 감성분류 연구",
+    "title": "FinBERT vs LLM — UCSD Qualcomm Institute 감성분류 연구",
     "description": "UC 샌디에이고 퀄컴연구소 37일 AI 연구 집중형 프로그램(교내 선발 5명, 부기수장). 강의·면담·중간 발표·최종 해커톤 발표가 모두 영어로 진행됐다. 두 학교에서 모인 5인 팀에서 BERT·FinBERT 베이스라인을 작성해 돌렸다. 데이터 파이프라인도 맡아 Yelp 리뷰 65만 건을 Gemini 품질 필터로 617,611건까지 정제하고 OpenAI 배치·Gemini API로 라벨링했다. FPB만 학습한 FinBERT가 평점 3 이상 리뷰의 90~96%를 중립으로 분류한 반면 제로샷 Gemini는 1점 리뷰의 98.7%를 부정, 5점 리뷰의 97.6%를 긍정으로 분류해 부정적 전이(negative transfer)를 실증했다. 프로그램 종료 후에도 지도교수와 연구를 이어가 KCC 2026에 게재했다(6인 중 2저자). 후속으로 FinBERT·Gemini 합의 124,381건을 풀로 삼은 준지도 자기학습으로 금융 테스트셋 Macro-F1을 0.84~0.85에서 0.87로 올렸다. 이 후속 연구는 미출판 상태다(최종 해커톤 발표만).",
     "skills": [
       "Python",
@@ -126,7 +129,7 @@
     "paper": "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12929843",
     "slug": "finbert-vs-llm",
     "measure": true,
-    "title_en": "UCSD Qualcomm Institute: FinBERT vs. LLM sentiment classification research",
+    "title_en": "FinBERT vs LLM: Sentiment classification research at UCSD Qualcomm Institute",
     "description_en": "A 37-day AI research intensive at UC San Diego's Qualcomm Institute. I was one of five students selected from my university and served as deputy leader of cohort 16. Lectures, office hours, progress presentations, and the closing hackathon presentation were all in English. Our five-person team came from two universities. I wrote and ran the BERT and FinBERT baselines and owned the data pipeline, which filtered 650K Yelp reviews down to 617,611 with a Gemini quality filter and labeled them through the OpenAI Batch API and the Gemini API. FinBERT, trained only on FPB, classified 90 to 96% of reviews rated 3 or higher as neutral. Zero-shot Gemini labeled 98.7% of 1-star reviews negative and 97.6% of 5-star reviews positive. The gap showed negative transfer. I kept working with the advisor after the program, and the paper was published at KCC 2026 (second author of six). A follow-up used semi-supervised self-training on 124,381 reviews where FinBERT and Gemini agreed, and raised financial test-set Macro-F1 to 0.87, up from 0.84 and 0.85. The follow-up is unpublished and was only presented at the final hackathon.",
     "problem_en": "It was not known what happens when FinBERT, trained only on a financial corpus (FPB), is applied as-is to general reviews.",
     "contribution_en": "Wrote and ran the BERT and FinBERT baselines. Also owned the data pipeline that filtered 650K Yelp reviews with a Gemini quality filter.",
@@ -171,7 +174,7 @@
     "highlight": "MABC 2026 결선",
     "role": "2인 팀 · 개발 전담",
     "highlight_en": "MABC 2026 finalist",
-    "role_en": "Team of two · sole developer"
+    "role_en": "Team of two · Sole developer"
   },
   {
     "id": "p2",
@@ -192,7 +195,7 @@
     "github": "https://github.com/chosuninsight/chosuninsight",
     "problem": "학사 정보는 정형·비정형·실시간이 섞여 있어 단일 검색 방식으로는 답이 나오지 않았다.",
     "contribution": "산학 5인 팀에서 RAG 엔진 개발과 고도화를 담당했다. 질문 의도에 따른 3-way 라우팅과 수집·색인 파이프라인도 맡았다.",
-    "result": "학번·시행연도·최신 여부 메타데이터로 옛 졸업 규정이 먼저 검색되던 문제를 해결했다. 조선대 도메인으로 제한한 웹 검색(Jina, site:chosun.ac.kr)을 별도 경로로 두었다. QA 테스트 35건 통과가 6건(17%)에서 31건(89%)으로 늘었고 2026.05.22 서비스를 공개했고, 지금은 운영하지 않는다.",
+    "result": "학번·시행연도·최신 여부 메타데이터로 옛 졸업 규정이 먼저 검색되던 문제를 해결했다. 조선대 도메인으로 제한한 웹 검색(Jina, site:chosun.ac.kr)을 별도 경로로 두었다. QA 테스트 35건 통과가 6건(17%)에서 31건(89%)으로 늘었다. 2026.05.22에 공개했고 지금은 운영하지 않는다.",
     "thumbnail": "/figures/chosuninsight-rag.svg",
     "slug": "chosun-insight",
     "title_en": "ChosunInsight: Hybrid RAG chatbot",
@@ -258,18 +261,20 @@
     "description_en": "Final project for Whitehat School cohort 3, a seven-month national cybersecurity training program (I was the sole developer on the team). A single FastMCP server fronts Kali Linux penetration-testing tools and Perplexity AI search, so an LLM picks and calls tools instead of following a fixed script. After the presentation I extended it into CTF-Solver.",
     "problem": "보안 도구를 LLM으로 다루려면 도구마다 호출 방식이 달라 매번 스크립트를 새로 짜야 했다.",
     "problem_en": "Driving security tools with an LLM meant a new script each time, since every tool had its own way of being called.",
-    "contribution": "Kali 도구(nmap·gobuster·sqlmap·metasploit·hydra 등)를 엔드포인트로 노출하는 Flask 서버와 Perplexity 검색 서버를 만들었다. 그 둘을 FastMCP 서버 하나로 감쌌다. @mcp.tool 데코레이터로 각 도구를 등록해 LLM이 함수처럼 골라 호출하게 했다.",
+    "contribution": "Kali 도구(nmap, gobuster, sqlmap, metasploit, hydra 등)를 엔드포인트로 노출하는 Flask 서버와 Perplexity 검색 서버를 만들었다. 그 둘을 FastMCP 서버 하나로 감쌌다. @mcp.tool 데코레이터로 각 도구를 등록해 LLM이 함수처럼 골라 호출하게 했다.",
     "contribution_en": "Built a Flask server that exposes Kali tools (nmap, gobuster, sqlmap, metasploit, hydra, and more) as endpoints and a Perplexity search server, then wrapped both behind a single FastMCP server. The @mcp.tool decorator registers each tool so an LLM can pick and call it like a function.",
     "result": "LLM이 정해진 스크립트 대신 상황에 맞는 도구를 골라 호출한다. trivy SBOM 분석·Perplexity PoC 검색 도구를 더해 드림핵 웹 CTF 10문제 중 5문제에서 플래그를 얻었다. 화이트햇 스쿨 3기 최종 프로젝트였고 발표 이후 CTF-Solver로 이어서 확장했다.",
     "result_en": "The LLM picks and calls the right tool for the situation instead of following a fixed script. With trivy SBOM analysis and Perplexity PoC search tools added, it captured flags on 5 of 10 Dreamhack web CTF problems. It was the Whitehat School cohort 3 final project, and I extended it into CTF-Solver after the presentation.",
-    "visible": true
+    "visible": true,
+    "role": "팀 프로젝트 · 개발 전담",
+    "role_en": "Team project · Sole developer"
   },
   {
     "id": "p5",
     "type": "project",
     "order": 5,
     "year": "2025.04",
-    "title": "딥보이스 탐지 서비스 — 정보보안 공모전 우수상 (2025.04)",
+    "title": "딥보이스 탐지 서비스 — 통화 녹음에서 합성 음성 찾기",
     "description": "통화 음성의 합성 여부를 판별하는 서비스에서 모델 서버 백엔드를 맡았다. 팀원이 만든 탐지 모델(ReDimNet)과 받아쓰기(Whisper)를 Flask 서버로 감싸 프론트에 붙였고, 겹치는 요청을 처리하는 방식을 큐에서 Lock 순차 처리로 바꿨다. 「미래와소프트웨어」 정보보안 공모전 우수상.",
     "skills": [
       "Python",
@@ -279,7 +284,7 @@
     ],
     "thumbnail": "/figures/deepvoice-redesign.svg",
     "slug": "deepvoice-detector",
-    "title_en": "Deepfake voice detection service (Excellence Award, information security contest, 2025.04)",
+    "title_en": "Deepvoice Detector: Finds synthetic speech in call recordings",
     "description_en": "I built the model-server backend for a service that detects synthesized call audio. I wrapped my teammates' detection model (ReDimNet) and transcription (Whisper) in a Flask server for the frontend, and changed how overlapping requests are handled from a queue to running them one at a time under a lock. Excellence Award at the Future & Software information security contest.",
     "problem": "팀원이 만든 탐지 모델과 받아쓰기는 명령줄에서만 실행됐다. 웹에서 음성을 올려 결과를 받으려면 서버가 필요했고, 무거운 추론 요청이 겹칠 때를 다뤄야 했다.",
     "problem_en": "My teammates' detection model and transcription only ran from the command line. Uploading audio from the web and getting a result back needed a server, and heavy inference requests could overlap.",
@@ -287,7 +292,11 @@
     "contribution_en": "Built an upload API (/analyze) in Flask with file-type and 16 MB limits, filename sanitizing, CORS for the frontend, and a conversion from the raw model score to a 0–1 verdict. I first handled overlapping requests with a queue and a worker thread, but that only sent back an acknowledgement, so the frontend never got the result. I switched to a global lock that runs inference one request at a time and returns the score and transcript in the response.",
     "result": "프론트에서 음성을 올리면 구간별 합성 점수와 받아쓰기가 함께 돌아오는 서비스를 완성했다. 「미래와소프트웨어」 정보보안 공모전 우수상.",
     "result_en": "Finished a service where uploading audio from the frontend returns per-segment spoof scores together with a transcript. Excellence Award at the Future & Software information security contest.",
-    "visible": true
+    "visible": true,
+    "highlight": "정보보안 공모전 우수상",
+    "highlight_en": "Excellence Award, security software contest",
+    "role": "백엔드 담당",
+    "role_en": "Backend developer"
   },
   {
     "id": "p6",
@@ -320,7 +329,7 @@
     "type": "project",
     "order": 7,
     "year": "2026.03",
-    "title": "iPod Classic ithmb Converter",
+    "title": "iPod 사진 변환기 — iPod Classic에 남은 사진 되살리기",
     "description": "iPod Classic 사진 복원 Python GUI 툴. 기존 ithmb 변환기가 유료여서 무료 대안으로 직접 만들었다. Real-ESRGAN AI 업스케일링 지원.",
     "skills": [
       "Python",
@@ -330,7 +339,7 @@
     "github": "https://github.com/atimevil/Ithmb-Converter",
     "thumbnail": "/figures/ipod-pipeline.svg",
     "slug": "ithmb-converter",
-    "title_en": "iPod Classic ithmb Converter",
+    "title_en": "iPod Photo Converter: Rescues photos left on an iPod Classic",
     "description_en": "A Python GUI tool that restores photos stored on an iPod Classic. The existing ithmb converters cost money, so I made a free one. It can upscale images with Real-ESRGAN.",
     "problem": "iPod Classic은 사진을 JPEG가 아니라 Photo Database 바이너리와 .ithmb 포맷으로 저장한다. 픽셀이 리틀엔디언 RGB565로 인코딩돼 있어 그냥은 열 수 없고 기존 변환 툴은 오래됐거나 GUI·화질 개선이 없었다.",
     "problem_en": "The iPod Classic stores photos not as JPEG but as a Photo Database binary and the .ithmb format, with pixels encoded in little-endian RGB565, so they cannot be opened directly. Existing converters were old or lacked a GUI and any quality improvement.",
@@ -345,7 +354,7 @@
     "type": "project",
     "order": 8,
     "year": "2024.07~08",
-    "title": "PALLOW — 지역 및 MBTI 기반 친구 추천 웹사이트",
+    "title": "PALLOW — 지역과 MBTI로 친구를 추천하는 서비스",
     "description": "지역 기반 모임·친구 추천 서비스. 5인 팀 프로젝트 리더를 맡았다. 인증·프로필 백엔드, 친구 추천, 배포 자동화를 담당했다.",
     "skills": [
       "Java",
@@ -367,7 +376,9 @@
     "contribution_en": "Rewrote JWT authentication as a Spring Security filter and implemented refresh-token reissue. Moved email sending onto a dedicated @Async thread pool. For recommendations, only same-region candidates are sent to a Flask server, which filters them by relationship type and MBTI, one-hot encodes nine attributes, and ranks them with TruncatedSVD and cosine similarity. Deployed to AWS EC2 through a GitHub Actions pipeline (Gradle build, Docker Hub push, container swap).",
     "result": "지역·MBTI·관심사 기반으로 친구를 추천하고 모임 생성·참여, 실시간 채팅, 관심사 커뮤니티를 제공한다. 추천 연산을 떼어내 메인 서버 응답을 막지 않게 했다.",
     "result_en": "Recommends friends by region, MBTI, and interests, with meetup creation and joining, real-time chat, and interest communities. Splitting out the recommendation work keeps it from blocking main-server responses.",
-    "visible": true
+    "visible": true,
+    "role": "5인 팀 · 팀장",
+    "role_en": "Team of five · Lead"
   },
   {
     "id": "a1",
@@ -488,8 +499,8 @@
     "type": "project",
     "year": "2026.09",
     "slug": "wallflow",
-    "title": "Wallflow — macOS 라이브 배경화면 엔진",
-    "title_en": "Wallflow: Live wallpaper engine for macOS",
+    "title": "Wallflow — 맥에서 쓰는 움직이는 배경화면",
+    "title_en": "Wallflow: Live wallpapers for macOS",
     "description": "Wallpaper Engine 창작마당(Steam Workshop)의 배경화면을 macOS에서 네이티브로 재생하는 엔진. Swift 6 + Metal + AppKit으로 쓰고 외부 의존성이 없다. 창작마당에서 고르고 받는 것부터 씬 스크립트를 돌리는 것까지 한 앱 안에서 한다.",
     "description_en": "A native engine that plays Wallpaper Engine workshop backgrounds on macOS. Written in Swift 6, Metal, and AppKit with no external dependencies. Browsing and downloading from the workshop through running the scene script all happen in one app.",
     "problem": "Wallpaper Engine은 윈도우 전용이라 맥에서는 받아 둔 배경화면을 쓸 수 없다. 씬은 독자 포맷(.pkg)이고 셰이더는 GLSL이라 맥에서 그대로 돌지 않는다.",
@@ -513,16 +524,16 @@
     "type": "project",
     "year": "2025.05~06",
     "slug": "dreamhack-mcp",
-    "title": "Dreamhack MCP — 워게임 자동화 서버",
-    "title_en": "Dreamhack MCP: Wargame automation server",
+    "title": "Dreamhack MCP — 해킹 문제 준비 자동화",
+    "title_en": "Dreamhack MCP: Automated setup for hacking challenges",
     "description": "Dreamhack 워게임 플랫폼을 LLM이 다루도록 fastmcp로 만든 MCP 서버. 문제 목록 조회, 챌린지 파일 다운로드·압축 해제, 로컬 배포·중지를 도구로 노출한다. Smithery 레지스트리에 공개했다.",
     "description_en": "An MCP server, built with fastmcp, that lets an LLM drive the Dreamhack wargame platform. It exposes fetching problem lists, downloading and unzipping challenge files, and deploying or stopping them locally as tools. Published to the Smithery registry.",
     "problem": "Dreamhack 문제를 풀 때 목록 확인·파일 다운로드·로컬 배포를 매번 손으로 반복해야 했다.",
     "problem_en": "Solving Dreamhack problems meant repeating the same manual steps each time: checking the list, downloading files, and deploying locally.",
     "contribution": "로그인, 난이도별 웹 문제 조회, 챌린지 파일 다운로드와 자동 압축 해제, Docker 또는 app.py 실행으로 배포, 배포 중지를 fastmcp 도구로 등록했다.",
     "contribution_en": "Registered login, fetching web problems by difficulty, downloading challenge files with automatic unzip, deploying via Docker or app.py, and stopping deployments as fastmcp tools.",
-    "result": "LLM이 문제를 받아 로컬에 띄우는 과정을 도구 호출로 처리한다. 이틀 동안 49번 고쳐 Smithery에 배포했다.",
-    "result_en": "The LLM handles fetching a problem and bringing it up locally through tool calls. I iterated through 49 commits in two days and deployed it to Smithery.",
+    "result": "LLM이 문제를 받아 내 컴퓨터에서 실행하는 과정을 도구 호출로 처리한다. Smithery에 공개했다.",
+    "result_en": "The LLM fetches a challenge and starts it locally through tool calls. Published on Smithery.",
     "skills": [
       "Python",
       "MCP",
@@ -532,15 +543,16 @@
     "github": "https://github.com/atimevil/dreamhack_mcp",
     "order": 11,
     "visible": true,
-    "featured": false
+    "featured": false,
+    "thumbnail": "/figures/dreamhack-mcp.svg"
   },
   {
     "id": "p12",
     "type": "project",
     "year": "2026.06",
     "slug": "online-go",
-    "title": "온라인 바둑 — 실시간 대국",
-    "title_en": "Online Go: Real-time matches",
+    "title": "온라인 바둑 — 둘이서 실시간으로 두는 바둑",
+    "title_en": "Online Go: Play Go with a friend in real time",
     "description": "웹 브라우저에서 두 명이 실시간으로 두는 바둑 게임. Next.js 15와 Supabase Realtime으로 만들고, KataGo로 형세를 판단한다. Docker Compose로 Oracle Cloud ARM에 배포했다.",
     "description_en": "A Go game two people play in real time in the browser. Built with Next.js 15 and Supabase Realtime, with KataGo for position analysis. Deployed to Oracle Cloud ARM with Docker Compose.",
     "problem": "실시간 대국은 두 사람의 돌·시간·채팅이 지연 없이 맞아야 하고, 계가와 형세 판단까지 자동으로 되어야 한다.",
@@ -584,15 +596,16 @@
     "github": "https://github.com/atimevil/dari",
     "order": 9,
     "visible": true,
-    "featured": false
+    "featured": false,
+    "thumbnail": "/home/shot-dari.webp"
   },
   {
     "id": "p14",
     "type": "project",
     "year": "2026.07.30~31",
     "slug": "ansmartfarm",
-    "title": "안스마트팜 — AI 스마트팜 사전 설계",
-    "title_en": "An-SmartFarm: AI smart-farm pre-design service",
+    "title": "안스마트팜 — 스마트팜 배치와 비용 계산",
+    "title_en": "AN SmartFarm: Smart-farm layout and cost planner",
     "description": "지도에 부지를 그리고 작물·예산·자동화 수준을 고르면, 실제 단가 자료로 배치안과 구축비·운영수지·보조사업 시나리오를 내고 그 위에 LLM이 설명 리포트를 실시간으로 쓴다. 호남 IS 해커톤 출품작(팀 조대조).",
     "description_en": "You draw a plot on a map and pick the crop, budget, and automation level; it produces a layout, construction cost, operating balance, and subsidy scenarios from real price data, and an LLM writes an explanation report over that in real time. Entry for the Honam IS Hackathon (Team Jodaejo).",
     "problem": "스마트팜을 지으려면 온실 단가·장비·작물 소득·부지 시세·보조사업이 흩어져 있어 사전에 비용과 수지를 가늠하기 어렵다. LLM에 맡기면 금액을 지어내는 환각이 문제다.",
@@ -609,7 +622,13 @@
     ],
     "order": 13,
     "visible": true,
-    "featured": false
+    "featured": false,
+    "thumbnail": "/home/shot-farm.webp",
+    "link": "/farm",
+    "highlight": "호남 IS 해커톤 장려상",
+    "highlight_en": "Honam IS Hackathon Honorable Mention",
+    "role": "5인 팀",
+    "role_en": "Team of five"
   },
   {
     "type": "award",

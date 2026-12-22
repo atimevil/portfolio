@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AN SmartFarm — 스마트팜 사전 설계</title>
+  <meta name="description" content="부지·예산·작물·구조를 입력하면 실제 단가 자료로 배치안과 구축비를 산출하는 스마트팜 사전 설계 서비스">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+  <section id="landing" aria-labelledby="landing-title">
+  <div class="landing-hero">
+    <nav class="landing-nav">
+      <button class="landing-brand" id="landingBrandBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 21c-4.5-2.2-7-5.4-7-9.3C5 7.2 8 4.4 12 3c4 1.4 7 4.2 7 8.7 0 3.9-2.5 7.1-7 9.3Z" fill="#22c55e" stroke="#15803d" stroke-width="1.4"/>
+          <path d="M12 8v9M12 12c0-2 1.6-3.4 3.4-3.7M12 14c0-2-1.6-3.4-3.4-3.7" stroke="#14532d" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        AN SmartFarm
+      </button>
+
+      <div class="landing-pill-nav">
+        <button class="btn-pill-primary" id="landingTryBtn" type="button">지금 설계하기</button>
+      </div>
+    </nav>
+
+    <div class="landing-copy">
+      <span class="landing-badge">실제 단가 자료 기반 사전 설계</span>
+      <h1 id="landing-title" class="landing-title">
+        내 땅 위에<br>
+        <span class="landing-title-accent">스마트팜을 그리다</span>
+      </h1>
+      <p class="landing-sub">부지·작물·예산·자동화 수준만 입력하면 실제 단가 자료로<br class="landing-sub-break">배치안과 구축비를 자동으로 계산해드려요.</p>
+      <div class="landing-cta-actions">
+        <button class="btn-cta-primary" id="landingStartBtn" type="button">설계 시작하기 →</button>
+      </div>
+    </div>
+
+    <div class="landing-cta-block">
+      <div class="landing-cta-label">AN SmartFarm 사전 설계</div>
+      <p class="landing-cta-desc">지도에서 부지를 그리고 예산을 입력하면, 작물·구조·비용까지 한 번에 이어지는 설계안을 받아보세요.</p>
+    </div>
+  </div>
+
+    <section class="landing-section" id="landing-features" aria-labelledby="landing-features-title">
+      <div class="landing-section-inner">
+        <p class="landing-eyebrow">서비스 소개</p>
+        <h2 id="landing-features-title" class="landing-section-title">설계에 필요한 걸 한 번에 이어드려요</h2>
+        <div class="landing-feature-grid">
+          <article class="landing-feature-card">
+            <div class="landing-feature-icon">📍</div>
+            <h3>부지만 그리면 끝</h3>
+            <p>실지도 위에 경계점을 찍으면 면적이 자동 계산되고, 지역별 지가 자료와 곧바로 연결돼요.</p>
+          </article>
+          <article class="landing-feature-card">
+            <div class="landing-feature-icon">🌱</div>
+            <h3>작물·예산 맞춤 설계</h3>
+            <p>실제 소득 통계 기반 추천 작물과 예산, 자동화 수준을 고르면 최적 배치안이 산출돼요.</p>
+          </article>
+          <article class="landing-feature-card">
+            <div class="landing-feature-icon">📊</div>
+            <h3>비용까지 한눈에</h3>
+            <p>온실·설비·관수 항목별 구축비와 공간 활용률, 예산 대비 판정까지 리포트로 바로 확인해요.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section muted" id="landing-how" aria-labelledby="landing-how-title">
+      <div class="landing-section-inner">
+        <p class="landing-eyebrow">진행 방식</p>
+        <h2 id="landing-how-title" class="landing-section-title">네 단계면 설계안이 나와요</h2>
+        <ol class="landing-steps">
+          <li><span class="landing-steps-num">1</span><div><h3>부지·예산</h3><p>지도에서 경계점을 찍고 총 예산을 입력해요.</p></div></li>
+          <li><span class="landing-steps-num">2</span><div><h3>작물 선택</h3><p>직접 고르거나 소득 통계 기반 추천에서 선택해요.</p></div></li>
+          <li><span class="landing-steps-num">3</span><div><h3>온실 구조</h3><p>구조·자동화 수준과 부가 시설을 구성해요.</p></div></li>
+          <li><span class="landing-steps-num">4</span><div><h3>설계 결과</h3><p>배치도와 구축비, 리포트를 바로 받아봐요.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="landing-section" id="landing-data" aria-labelledby="landing-data-title">
+      <div class="landing-section-inner">
+        <p class="landing-eyebrow">데이터 근거</p>
+        <h2 id="landing-data-title" class="landing-section-title">추정치가 아니라 실제 자료로 계산해요</h2>
+        <p class="landing-section-desc">농식품부 사업시행지침, 농촌진흥청 농산물소득조사 등 공공데이터 단가를 기준으로 구축비와 소득을 산출합니다. 자료가 없는 값은 추정하지 않고 "자료 없음"으로 표시해요.</p>
+        <div class="landing-final-cta">
+          <button class="btn-cta-primary dark" id="landingFinalBtn" type="button">지금 바로 설계 시작하기 →</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <header class="app-header hidden" id="appHeader">
+    <button class="brand" id="headerBrandBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 21c-4.5-2.2-7-5.4-7-9.3C5 7.2 8 4.4 12 3c4 1.4 7 4.2 7 8.7 0 3.9-2.5 7.1-7 9.3Z" fill="#22c55e" stroke="#15803d" stroke-width="1.4"/>
+        <path d="M12 8v9M12 12c0-2 1.6-3.4 3.4-3.7M12 14c0-2-1.6-3.4-3.4-3.7" stroke="#14532d" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      AN SmartFarm
+    </button>
+    <nav class="stepper" aria-label="설계 단계">
+      <button class="step-item active" data-step="1" type="button"><span class="step-num">1</span>부지·예산</button>
+      <button class="step-item" data-step="2" type="button" disabled><span class="step-num">2</span>작물</button>
+      <button class="step-item" data-step="3" type="button" disabled><span class="step-num">3</span>구조</button>
+      <button class="step-item" data-step="4" type="button" disabled><span class="step-num">4</span>설계 결과</button>
+    </nav>
+  </header>
+
+  <main class="hidden">
+    <!-- ① 부지(지도) + 예산 -->
+    <section class="step-panel active" id="step-1" aria-labelledby="step1-title">
+      <h1 class="step-heading" id="step1-title">내 땅 위에 핀을 찍어 부지를 그려주세요</h1>
+      <p class="step-sub">지도를 클릭하면 경계점이 추가됩니다. 3개 이상 찍으면 면적이 자동 계산되고, 찍은 핀은 끌어서 옮길 수 있습니다.</p>
+
+      <div class="site-layout">
+        <div class="card map-card">
+          <div class="map-toolbar">
+            <div class="region-cards" role="group" aria-label="지역 선택">
+              <button class="region-card selected" type="button" data-region="gwangju-jeonnam" aria-pressed="true">
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <circle cx="24" cy="8" r="3.5" fill="#fde68a" stroke="#a16207" stroke-width="1.4"/>
+                  <path d="M3 20h26M3 20l4-5h18l4 5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M7 20l2 8M13 20l1 8M19 20l-1 8M25 20l-2 8M4.5 24h23" stroke="#15803d" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                <span class="region-text"><b>광주·전남</b><small>나주·무안·해남 평야</small></span>
+              </button>
+              <button class="region-card" type="button" data-region="jeju" aria-pressed="false">
+                <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                  <path d="M4 22c3-7 8-11 12-11s9 4 12 11Z" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5" stroke-linejoin="round"/>
+                  <path d="M13 13.5 16 11l3 2.5" stroke="#14532d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M2.5 26c2 1.6 4 1.6 6 0s4-1.6 6 0 4 1.6 6 0 4-1.6 6 0" stroke="#1d4ed8" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span class="region-text"><b>제주</b><small>한라산 자락 재배지</small></span>
+              </button>
+            </div>
+            <span class="map-hint" id="mapHint">지도를 클릭해 첫 경계점을 찍어보세요</span>
+            <button class="btn btn-ghost btn-sm" id="undoPointBtn" type="button" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 14 4 9l5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              한 점 취소
+            </button>
+            <button class="btn btn-ghost btn-sm" id="clearPointsBtn" type="button" disabled>모두 지우기</button>
+            <button class="btn btn-ghost btn-sm" id="fitMapBtn" type="button" disabled>부지에 맞춤</button>
+          </div>
+          <div id="siteMap" role="application" aria-label="부지 경계 입력 지도"></div>
+        </div>
+
+        <div class="card">
+          <dl class="map-stats">
+            <div class="stat-tile">
+              <dt>경계점</dt>
+              <dd id="pointCountStat">0점</dd>
+            </div>
+            <div class="stat-tile">
+              <dt>부지 면적</dt>
+              <dd id="areaStat">—</dd>
+            </div>
+          </dl>
+
+          <label class="field-label" for="budgetInput">총 예산</label>
+          <div class="budget-input-wrap">
+            <input id="budgetInput" type="text" inputmode="numeric" autocomplete="off" placeholder="30,000">
+            <span class="budget-unit">만원</span>
+          </div>
+          <p class="budget-preview" id="budgetPreview"></p>
+          <div class="budget-chips" role="group" aria-label="예산 빠른 선택">
+            <button class="chip" type="button" data-budget-manwon="10000">1억</button>
+            <button class="chip" type="button" data-budget-manwon="30000">3억</button>
+            <button class="chip" type="button" data-budget-manwon="50000">5억</button>
+            <button class="chip" type="button" data-budget-manwon="100000">10억</button>
+          </div>
+          <p class="field-help">토지 매입비를 제외한 온실 구축 + ICT 장비 예산입니다.</p>
+          <p class="inline-error" id="step1Error" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="step-nav">
+        <span></span>
+        <button class="btn btn-primary" id="toStep2Btn" type="button" disabled>다음: 작물 선택</button>
+      </div>
+    </section>
+
+    <!-- ② 작물 (다음 단계에서 구현) -->
+    <section class="step-panel" id="step-2" aria-labelledby="step2-title">
+      <h1 class="step-heading" id="step2-title">어떤 작물을 기르실 건가요?</h1>
+      <p class="step-sub">직접 고르거나, 실제 소득 통계 기반 추천에서 선택하세요.</p>
+      <div id="step2Body"></div>
+      <div class="step-nav">
+        <button class="btn btn-ghost" data-goto-step="1" type="button">이전</button>
+        <button class="btn btn-primary" id="toStep3Btn" type="button" disabled>다음: 온실 구조</button>
+      </div>
+    </section>
+
+    <!-- ③ 구조 — 원스크린 워크벤치 (내용은 main.js가 채운다) -->
+    <section class="step-panel" id="step-3" aria-label="온실 구조와 시설 구성">
+      <div id="step3Body"></div>
+    </section>
+
+    <!-- ④ 결과 -->
+    <section class="step-panel" id="step-4" aria-labelledby="step4-title">
+      <h1 class="step-heading" id="step4-title">설계 결과</h1>
+      <p class="step-sub" id="resultCaption">부지와 조건으로 생성한 배치안입니다.</p>
+      <div id="step4Body"></div>
+      <div class="step-nav">
+        <button class="btn btn-ghost" data-goto-step="3" type="button">이전: 조건 수정</button>
+        <span></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

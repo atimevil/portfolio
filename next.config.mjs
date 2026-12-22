@@ -16,6 +16,9 @@ const nextConfig = {
   // 프로젝트 상세는 /work/<slug>만 있다. 주소 끝을 지워 /work로 오면 404 대신 프로젝트 목록이 있는 소개로 보낸다.
   async redirects() {
     return [
+      // 홈 창에 띄우는 정적 페이지. 안에서 상대 주소를 쓰므로 rewrite가 아니라 파일 주소로 보낸다.
+      { source: '/campus', destination: '/campus/index.html', permanent: false },
+      { source: '/farm', destination: '/farm/index.html', permanent: false },
       { source: '/work', destination: '/about', permanent: false },
       { source: '/en/work', destination: '/en/about', permanent: false },
     ]
@@ -34,6 +37,15 @@ const nextConfig = {
           // 기본 CSP: 다른 사이트의 iframe 삽입·플러그인·<base> 바꿔치기·외부로 폼 전송 금지.
           // 페이지 응답에는 proxy.ts가 같은 내용에 nonce 기반 script-src를 더한 CSP를 붙인다(lib/csp.ts).
           { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" },
+        ],
+      },
+      // 홈 바탕화면의 창 안에 띄우는 정적 페이지. 이 사이트 안에서만 iframe을 허용한다(다른 사이트는 여전히 막힌다).
+      // 같은 헤더는 뒤에 적은 값이 이긴다.
+      {
+        source: '/:app(house|campus|farm)/:path*',
+        headers: [
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
         ],
       },
       {

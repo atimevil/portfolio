@@ -1,0 +1,260 @@
+{
+  "version": "2026-07-22",
+  "profiles": [
+    {
+      "id": "korean-rigid-panel",
+      "name": "표준 경질판 스마트온실",
+      "summary": "국내 표준설계도 계열의 경질판 온실을 기준으로, 보급형 구조에 ICT 센서와 양액 라인을 결합한 균형형 프로필입니다.",
+      "costGreenhouseType": "파이프비닐온실",
+      "roof": {
+        "style": "multi_gable",
+        "bayTargetM": 6.4,
+        "sideHeightM": 3.0,
+        "roofRiseM": 1.25,
+        "glazing": "rigid_panel",
+        "opacity": 0.46,
+        "frameMetalness": 0.36,
+        "ridgeVent": true,
+        "gutter": true
+      },
+      "layout": {
+        "utilityStripM": 5.2,
+        "sidePathM": 1.0,
+        "headerPathM": 1.4,
+        "bedWidthMultiplier": 1.0,
+        "aisleWidthMultiplier": 1.0,
+        "serviceRoomRatio": 0.28,
+        "storageRatio": 0.2,
+        "nutrientTankRatio": 0.16
+      },
+      "bed": {
+        "levels": 1,
+        "channelRows": 2,
+        "support": "bench"
+      },
+      "features": {
+        "shadeCurtain": true,
+        "circulationFans": true,
+        "trellis": false,
+        "climateUnit": false,
+        "weatherStation": true
+      },
+      "sources": [
+        {
+          "title": "농사로 시설설계도: 농가보급형 경질판 온실 설계도서",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentSub.ps?cntntsNo=89212&menuId=PS00076&pageIndex=1&pageSize=10&sKidofcomdtySeCode=&sText=&sType=sCntntsSjorDtl"
+        },
+        {
+          "title": "농사로 온실 설계 지원 프로그램 GHModeler",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psx/psxc/vinyHousInfo.ps?menuId=PS03995"
+        }
+      ]
+    },
+    {
+      "id": "venlo-glass-premium",
+      "name": "프리미엄 Venlo 유리온실",
+      "summary": "다연동 Venlo 계열 유리온실을 기준으로 낮은 유리 지붕, 금속 프레임, 지붕 환기창, 차광 커튼을 강조한 고급형 프로필입니다.",
+      "costGreenhouseType": "철골유리온실",
+      "roof": {
+        "style": "venlo",
+        "bayTargetM": 8.0,
+        "sideHeightM": 4.4,
+        "roofRiseM": 0.95,
+        "glazing": "diffused_glass",
+        "opacity": 0.34,
+        "frameMetalness": 0.62,
+        "ridgeVent": true,
+        "gutter": true
+      },
+      "layout": {
+        "utilityStripM": 6.2,
+        "sidePathM": 1.2,
+        "headerPathM": 1.8,
+        "bedWidthMultiplier": 0.95,
+        "aisleWidthMultiplier": 1.1,
+        "serviceRoomRatio": 0.3,
+        "storageRatio": 0.18,
+        "nutrientTankRatio": 0.16
+      },
+      "bed": {
+        "levels": 1,
+        "channelRows": 2,
+        "support": "bench"
+      },
+      "features": {
+        "shadeCurtain": true,
+        "circulationFans": true,
+        "trellis": true,
+        "climateUnit": true,
+        "weatherStation": true
+      },
+      "sources": [
+        {
+          "title": "Purdue CEA greenhouse construction: Venlo-style tall greenhouse",
+          "url": "https://www.purdue.edu/hla/sites/cea/wp-content/uploads/sites/15/2021/01/Greenhouse-Construction.pdf"
+        },
+        {
+          "title": "INSONGREEN Venlo greenhouse specification",
+          "url": "https://www.insongreen.com/venlo-greenhouse/"
+        },
+        {
+          "title": "GrowSpan Traditional Venlo Greenhouses",
+          "url": "https://www.growspan.com/structures/commercial-series/traditional-venlo-greenhouses/"
+        }
+      ]
+    },
+    {
+      "id": "nft-leafy-production",
+      "name": "NFT 엽채류 양액재배형",
+      "summary": "NFT/DFT 양액재배시설 자료를 바탕으로 양액 채널, 회수 라인, 저장 탱크 접근성을 우선한 엽채류 생산 프로필입니다.",
+      "costGreenhouseType": "파이프비닐온실",
+      "roof": {
+        "style": "multi_gable",
+        "bayTargetM": 6.0,
+        "sideHeightM": 3.1,
+        "roofRiseM": 1.15,
+        "glazing": "rigid_panel",
+        "opacity": 0.44,
+        "frameMetalness": 0.4,
+        "ridgeVent": true,
+        "gutter": true
+      },
+      "layout": {
+        "utilityStripM": 5.8,
+        "sidePathM": 1.1,
+        "headerPathM": 1.2,
+        "bedWidthMultiplier": 0.82,
+        "aisleWidthMultiplier": 0.92,
+        "serviceRoomRatio": 0.3,
+        "storageRatio": 0.14,
+        "nutrientTankRatio": 0.22
+      },
+      "bed": {
+        "levels": 1,
+        "channelRows": 3,
+        "support": "nft_channel"
+      },
+      "features": {
+        "shadeCurtain": false,
+        "circulationFans": true,
+        "trellis": false,
+        "climateUnit": false,
+        "weatherStation": false,
+        "returnPipe": true
+      },
+      "sources": [
+        {
+          "title": "농사로 시설설계도: NFT, DFT 엽채류전용 이동식 양액재배시설",
+          "url": "https://www.nongsaro.go.kr/portal/ps/psz/psza/contentMain.ps?menuId=PS00076"
+        },
+        {
+          "title": "Virginia Tech Nutrient Film Technique Systems",
+          "url": "https://www.pubs.ext.vt.edu/content/dam/pubs_ext_vt_edu/spes/spes-463/SPES-463.pdf"
+        }
+      ]
+    },
+    {
+      "id": "high-wire-vegetable",
+      "name": "고선식 과채류 온실",
+      "summary": "토마토·파프리카처럼 키가 큰 과채류를 위한 높은 측고, 넓은 작업 통로, 지지 와이어와 환경 제어 설비를 반영한 프로필입니다.",
+      "costGreenhouseType": "철골유리온실",
+      "roof": {
+        "style": "venlo",
+        "bayTargetM": 8.0,
+        "sideHeightM": 4.8,
+        "roofRiseM": 1.05,
+        "glazing": "glass",
+        "opacity": 0.36,
+        "frameMetalness": 0.58,
+        "ridgeVent": true,
+        "gutter": true
+      },
+      "layout": {
+        "utilityStripM": 6.5,
+        "sidePathM": 1.25,
+        "headerPathM": 2.0,
+        "bedWidthMultiplier": 1.05,
+        "aisleWidthMultiplier": 1.28,
+        "serviceRoomRatio": 0.3,
+        "storageRatio": 0.2,
+        "nutrientTankRatio": 0.18
+      },
+      "bed": {
+        "levels": 1,
+        "channelRows": 2,
+        "support": "slab"
+      },
+      "features": {
+        "shadeCurtain": true,
+        "circulationFans": true,
+        "trellis": true,
+        "climateUnit": true,
+        "weatherStation": true
+      },
+      "sources": [
+        {
+          "title": "Purdue CEA greenhouse construction: high-wire vegetables and Venlo design",
+          "url": "https://www.purdue.edu/hla/sites/cea/wp-content/uploads/sites/15/2021/01/Greenhouse-Construction.pdf"
+        },
+        {
+          "title": "GrowSpan Traditional Venlo Greenhouses",
+          "url": "https://www.growspan.com/structures/commercial-series/traditional-venlo-greenhouses/"
+        }
+      ]
+    },
+    {
+      "id": "vertical-rack-cea",
+      "name": "수직랙 CEA 실증형",
+      "summary": "폐쇄형 CEA와 수직 재배랙 구성을 참고해 3단 재배랙, 좁은 채널 간격, 환경 제어 장치를 강조한 실증형 프로필입니다.",
+      "costGreenhouseType": "철골유리온실",
+      "roof": {
+        "style": "sealed_ceiling",
+        "bayTargetM": 7.0,
+        "sideHeightM": 4.0,
+        "roofRiseM": 0.45,
+        "glazing": "insulated_panel",
+        "opacity": 0.6,
+        "frameMetalness": 0.52,
+        "ridgeVent": false,
+        "gutter": false
+      },
+      "layout": {
+        "utilityStripM": 6.0,
+        "sidePathM": 1.1,
+        "headerPathM": 1.6,
+        "bedWidthMultiplier": 0.72,
+        "aisleWidthMultiplier": 0.86,
+        "serviceRoomRatio": 0.34,
+        "storageRatio": 0.16,
+        "nutrientTankRatio": 0.2
+      },
+      "bed": {
+        "levels": 3,
+        "channelRows": 2,
+        "support": "vertical_rack"
+      },
+      "features": {
+        "shadeCurtain": false,
+        "circulationFans": true,
+        "trellis": false,
+        "climateUnit": true,
+        "weatherStation": false,
+        "returnPipe": true
+      },
+      "sources": [
+        {
+          "title": "USDA ERS Controlled Environment Agriculture overview",
+          "url": "https://www.ers.usda.gov/media/9081/eib-264.pdf?v=76473"
+        },
+        {
+          "title": "Cornell Controlled Environment Agriculture",
+          "url": "https://cea.cals.cornell.edu/"
+        },
+        {
+          "title": "Virginia Tech Nutrient Film Technique Systems",
+          "url": "https://www.pubs.ext.vt.edu/content/dam/pubs_ext_vt_edu/spes/spes-463/SPES-463.pdf"
+        }
+      ]
+    }
+  ]
+}

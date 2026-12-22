@@ -166,7 +166,7 @@ components:
 
 A board of evidence set out in a quiet vitrine, labeled like a lab notebook. Each tile holds one checkable result: a project with its outcome and role, a named award, a looping competition clip. The interface itself is a neutral case of graded grays so the work (video, architecture figures, numbers) is the only thing with color or motion. Dates, years, and small labels are set in a monospace face, the way a notebook records when something was tried.
 
-Density is low and calm. The home page ends in a handful of tiles rather than a scroll of sections; detail pages are a single readable column with figures framed in the same rounded tile language. Dark is the default world; light is the same system inverted, opted into by the visitor. Everything is flat and bordered rather than lifted. The one deliberate exception is the gallery, which keeps warm paper, masking tape, and tilted polaroids because it is a personal scrapbook, not part of the pitch. Entering the gallery fades the whole page (header included) to a kraft-paper ground in both themes over 0.6s, and leaving fades back; without its own ground the polaroids sank into black (dark) or white (light).
+Density is low and calm. The home page fits one screen instead of a scroll of sections; detail pages are a single readable column with figures framed in the same rounded tile language. Dark is the default world; light is the same system inverted, opted into by the visitor. Everything is flat and bordered rather than lifted. The one deliberate exception is the gallery, which keeps warm paper, masking tape, and tilted polaroids because it is a personal scrapbook, not part of the pitch. Entering the gallery fades the whole page (header included) to a kraft-paper ground in both themes over 0.6s, and leaving fades back; without its own ground the polaroids sank into black (dark) or white (light).
 
 Components are calm and precise: thin rules, no shadows at rest, hover darkens a border or a word instead of moving anything.
 
@@ -214,7 +214,7 @@ A strictly achromatic ramp in two mirrored sets (night for the default dark them
 **Character:** One humanist sans for both Korean and Latin keeps the voice plain and factual. The mono face appears only on years, dates, tile labels, and code, as a notebook-like timestamp layer.
 
 ### Hierarchy
-- **Display / Display Wide** (600, 2.5rem; 3.25rem at ≥1024px, 1.25): the profile name on the home tile, nowhere else.
+- **Display / Display Wide** (600, 2.5rem; 3.25rem at ≥1024px, 1.25): reserved for a page's own name (the home page sets its sizes in `desktop.module.css`).
 - **Headline** (600, 2rem, 1.25, tight tracking): page titles (`.page-title`) and the lead project name.
 - **Title** (600, 1.375rem wide tiles / 1.125rem narrow tiles, 1.375): project tile names; blog list titles at 1.125rem.
 - **Body** (400, 1rem, 1.625): prose and detail text; project summaries capped at 68ch.
@@ -230,7 +230,7 @@ A strictly achromatic ramp in two mirrored sets (night for the default dark them
 
 ## Layout
 
-A bento grid on the home page: 2 columns below 1024px, 4 columns at ≥1024px, gaps of 12px (16px from 640px). The profile tile and the lead project tile each span 2 columns; at ≥1024px the lead tile spans 2 rows and the record tile (recent award names, counts as a caption) sits under the profile. Document order is profile → lead → record → secondary projects → more, so narrow screens read in the same order and tab order matches the wide layout. The page ends on work. Gallery, music, and books are not on the home page; they are reached only from the header menu.
+The home page is a desktop (`components/home/DesktopHome.tsx`, copy in `lib/desktop.ts`). Left: a profile card and a grid of icons (certificates, then every project without its own window). Right: a stack of windows where only the front one is open; the ones behind show a title bar with name and result. The window count stays fixed because every icon opens in the same slot. A front window can hold the real site in an iframe, loaded only when it comes to the front. Windows are white with near-black text in both themes, since they sit on a picture; body text is 17–18px and nothing is written directly on the wallpaper. Below 861px it becomes one column: profile, work, icons, slot, with pictures and a button instead of iframes. Projects added in the admin but missing from `lib/desktop.ts` get an icon made from their registered text. `/resume` is a one-page resume that prints to a single A4 sheet. Both pages carry their own menu, so the shared header and footer are hidden (`.bare-page`).
 
 Content pages use the same container: max-width 72rem (`max-w-6xl`), side gutters 16px (32px from 768px), vertical padding 32–56px. Detail pages are a single column: breadcrumb, a header closed by a 1px rule, then figures and video at full content width, with reading text capped near 68ch. The sticky header is 56px; skip-link targets get a 4rem scroll margin.
 

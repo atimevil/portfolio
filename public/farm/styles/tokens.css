@@ -1,0 +1,57 @@
+/* 디자인 토큰 — ui-ux-pro-max Agriculture/Farm Tech 팔레트 (그린 계열) */
+:root {
+  /* 색 */
+  --color-primary: #15803d;
+  --color-on-primary: #ffffff;
+  --color-secondary: #22c55e;
+  --color-accent: #a16207;
+  --color-on-accent: #ffffff;
+  --color-background: #f0fdf4;
+  --color-foreground: #14532d;
+  --color-card: #ffffff;
+  --color-card-foreground: #14532d;
+  --color-muted: #e8f0e9;
+  --color-muted-foreground: #5b6b5e;
+  --color-border: #d3e8d9;
+  --color-border-strong: #bbf7d0;
+  --color-destructive: #dc2626;
+  --color-ring: #15803d;
+  --color-ok: #15803d;
+  --color-warn: #a16207;
+  --color-bad: #dc2626;
+
+  /* 타이포 — Noto Sans KR (한글 지원. Fira는 한글 미지원이라 대체) */
+  --font-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+
+  /* 간격 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* 라운드 — Organic Biophilic: 16~24px */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+
+  /* 그림자 — 자연스러운 소프트 섀도 */
+  --shadow-sm: 0 1px 3px rgba(20, 83, 45, 0.08);
+  --shadow-md: 0 4px 16px rgba(20, 83, 45, 0.1);
+  --shadow-lg: 0 12px 32px rgba(20, 83, 45, 0.14);
+
+  /* 모션 */
+  --transition-fast: 160ms ease;
+  --transition-base: 240ms ease;
+}

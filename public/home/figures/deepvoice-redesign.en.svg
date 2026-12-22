@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img" aria-label="Deepfake-voice detection Flask model server. A queue with a worker thread only acknowledged uploads and could not return results; a global lock that runs one request at a time returned the score and transcript in the response."><style>svg{--ink:#171717;--dim:#2b2b2b;--ink-dim:#2b2b2b;--faint:#3d3d3d;--ink-faint:#3d3d3d;--line:#b5b5b5;--panel:#f4f4f4;--accent:#171717;--soft:rgba(23, 23, 23, 0.06);--accent-soft:rgba(23, 23, 23, 0.06);--mark-ring:#ffffff;--on-neg:#ffffff;--on-pos:#ffffff;--on-neu:#1c1b22;--neg:#c2410c;--warn:#c2410c;--warn-soft:#fbeae1;--neu:#a8a29e;--pos:#1d4ed8;--ok:#1d4ed8;--ok-soft:#e4ecfd;--past:#efedf2}</style>
+  <style>
+
+    
+    .box{fill:var(--panel);stroke:var(--line);stroke-width:1}
+    .acc{fill:var(--soft);stroke:var(--accent);stroke-width:1}
+    .bad{fill:var(--warn-soft);stroke:var(--warn);stroke-width:1}
+    .good{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1}
+    .t{fill:var(--ink);font:600 13px 'Helvetica Neue',Arial,sans-serif}
+    .s{fill:var(--dim);font:400 11px 'Helvetica Neue',Arial,sans-serif}
+    .c{fill:var(--faint);font:400 10px 'Helvetica Neue',Arial,sans-serif}
+    .lb{fill:var(--accent);font:600 10px 'Helvetica Neue',Arial,sans-serif;letter-spacing:.08em}
+    .lw{fill:var(--warn);font:600 10px 'Helvetica Neue',Arial,sans-serif;letter-spacing:.08em}
+    .lo{fill:var(--ok);font:600 10px 'Helvetica Neue',Arial,sans-serif;letter-spacing:.08em}
+    .ar{stroke:var(--line);stroke-width:1.5;fill:none}
+    .rule{stroke:var(--line);stroke-width:1}
+  </style>
+  <defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--line)"/></marker></defs>
+  <text class="t" x="16" y="24">Flask model server — changing how overlapping requests are handled</text>
+  <line class="rule" x1="16" y1="40" x2="864" y2="40"/>
+
+  <text class="lw" x="16" y="66">FIRST · QUEUE + WORKER THREAD</text>
+  <rect class="box" x="16" y="78" width="110" height="44" rx="7"/>
+  <text class="s" x="71" y="105" text-anchor="middle">Audio upload</text>
+  <path class="ar" d="M126 100 H160" marker-end="url(#a)"/>
+  <rect class="box" x="164" y="78" width="150" height="44" rx="7"/>
+  <text class="s" x="239" y="105" text-anchor="middle">Flask /analyze</text>
+  <path class="ar" d="M314 100 H348" marker-end="url(#a)"/>
+  <rect class="bad" x="352" y="78" width="190" height="44" rx="7"/>
+  <text class="t" x="447" y="99" text-anchor="middle">Queue it, reply at once</text>
+  <text class="s" x="447" y="114" text-anchor="middle">No result in the reply</text>
+  <text class="c" x="560" y="105">The frontend never gets the verdict</text>
+
+  <line class="rule" x1="16" y1="150" x2="864" y2="150"/>
+
+  <text class="lo" x="16" y="176">FINAL · LOCK, ONE AT A TIME</text>
+  <rect class="box" x="16" y="188" width="110" height="44" rx="7"/>
+  <text class="s" x="71" y="215" text-anchor="middle">Audio upload</text>
+  <path class="ar" d="M126 210 H160" marker-end="url(#a)"/>
+  <rect class="box" x="164" y="188" width="150" height="44" rx="7"/>
+  <text class="s" x="239" y="215" text-anchor="middle">Flask /analyze · file checks</text>
+  <path class="ar" d="M314 210 H348" marker-end="url(#a)"/>
+  <rect class="good" x="352" y="188" width="190" height="44" rx="7"/>
+  <text class="t" x="447" y="209" text-anchor="middle">Global lock</text>
+  <text class="s" x="447" y="224" text-anchor="middle">Inference one at a time</text>
+  <path class="ar" d="M542 210 H576" marker-end="url(#a)"/>
+  <rect class="box" x="580" y="188" width="190" height="44" rx="7"/>
+  <text class="s" x="675" y="215" text-anchor="middle">Spoof score + transcript</text>
+
+  <text class="c" x="16" y="277">Mine: Flask server · Teammates: detection model (ReDimNet), frontend (React)</text>
+</svg>

@@ -84,6 +84,20 @@ html.gallery-fade body {
   }
 }
 
+/* 홈 바탕화면과 이력서는 자기 메뉴가 있어서 공통 머리글과 바닥글을 쓰지 않는다 */
+div:has(> .bare-page) > :is(header, footer) {
+  display: none;
+}
+/* 어두운 테마로 보다가 인쇄해도 종이 여백까지 흰색으로 */
+@media print {
+  html:has(.bare-page),
+  html:has(.bare-page) body,
+  div:has(> .bare-page) {
+    background: #fff !important;
+    color-scheme: light;
+  }
+}
+
 * {
   box-sizing: border-box;
 }

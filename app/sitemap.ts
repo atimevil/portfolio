@@ -40,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     [
       ['', '/en', 1.0, 'weekly'],
       ['/about', '/en/about', 0.8, 'monthly'],
+      ['/resume', '/en/resume', 0.8, 'monthly'],
     ] as const
   ).flatMap(([ko, en, priority, changeFrequency]) => {
     const languages = { ko: `${BASE_URL}${ko || '/'}`, en: `${BASE_URL}${en}` }

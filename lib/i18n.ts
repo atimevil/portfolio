@@ -18,6 +18,7 @@ export function pathForLocale(pathname: string, locale: Locale): string {
 // UI 크롬 문구. 값이 하나뿐인 항목(PROJECTS 등)은 양쪽 동일하게 둔다.
 const UI = {
   blog: { ko: '글', en: 'Writing' },
+  resume: { ko: '이력서', en: 'Resume' },
   about: { ko: '소개', en: 'About' },
   gallery: { ko: '갤러리', en: 'Gallery' },
   books: { ko: '책', en: 'Books' },

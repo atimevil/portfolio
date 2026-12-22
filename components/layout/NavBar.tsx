@@ -7,8 +7,9 @@ import ThemeToggle from '@/components/ui/ThemeToggle'
 import { t, pathForLocale, type Locale, type UiKey } from '@/lib/i18n'
 
 const CORE_LINKS = [
-  { href: '/blog', labelKey: 'blog' as UiKey },
+  { href: '/resume', labelKey: 'resume' as UiKey },
   { href: '/about', labelKey: 'about' as UiKey },
+  { href: '/blog', labelKey: 'blog' as UiKey },
 ]
 
 // key는 SiteSettings.navVisibility의 필드명과 맞춘다. 설정에서 끈 것은 비공개 — 방문자에겐 안 보이고 로그인한 관리자에겐 보인다.

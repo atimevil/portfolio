@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://foxibu.is-a.dev'
 export const SITE_NAME = 'foxibu'
-export const OG_IMAGE = '/opengraph-image'
+/** 메신저·링크드인에 주소를 붙이면 보이는 카드(1200×630). 홈의 소개 카드와 같은 말을 쓴다. */
+export const ogImage = (en: boolean) => ({ url: en ? '/home/og-en.jpg' : '/home/og.jpg', width: 1200, height: 630 })
 
 /**
  * Build per-page metadata: title/description, canonical URL, and matching
@@ -50,13 +51,13 @@ export function buildPageMetadata({
       // 영문 짝이 없는 한국어 전용 페이지에는 en_US를 알리지 않는다.
       ...(isEn ? { alternateLocale: ['ko_KR'] } : languages ? { alternateLocale: ['en_US'] } : {}),
       type: 'website',
-      images: [OG_IMAGE],
+      images: [ogImage(isEn)],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [OG_IMAGE],
+      images: [ogImage(isEn)],
     },
   }
 }

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import './globals.css'
 import { getSettings } from '@/lib/settings'
-import { OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site'
+import { ogImage, SITE_NAME, SITE_URL } from '@/lib/site'
 import { IBM_Plex_Mono } from 'next/font/google'
 
 // 수치·날짜는 Plex Mono — 라틴 글자뿐이라 빌드 때 받아 자체 호스팅한다.
@@ -35,13 +35,13 @@ export async function generateMetadata(): Promise<Metadata> {
       alternateLocale: isEn ? ['ko_KR'] : ['en_US'],
       title: name,
       description,
-      images: [OG_IMAGE],
+      images: [ogImage(isEn)],
     },
     twitter: {
       card: 'summary_large_image',
       title: name,
       description,
-      images: [OG_IMAGE],
+      images: [ogImage(isEn)],
     },
     robots: { index: true, follow: true },
     icons: { icon: '/icon.svg' },

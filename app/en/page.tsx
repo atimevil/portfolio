@@ -10,8 +10,8 @@ export function generateMetadata() {
   const name = profile.name?.trim() || 'Portfolio'
   return buildPageMetadata({
     path: '/en',
-    title: `${name} — AI/ML · LLM Agents`,
-    description: 'Fourth-year Computer Engineering student building LLM tool-use agents and retrieval systems. Projects, research, and competition results.',
+    title: `${name} — AI agents and LLM services`,
+    description: 'Fourth-year computer engineering student. I host what I build on my own server. See my projects, awards and resume.',
     absoluteTitle: true,
     languages: { ko: '/', en: '/en' },
   })

@@ -29,7 +29,7 @@ body{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;font-family:'Ma
 .search-wrap button{background:#1a6ef5;color:white;border:none;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;font-weight:600}
 .filter-row{display:flex;gap:5px;flex-wrap:wrap}
 .filter-row:empty{display:none}
-.crumb{font-size:14px;color:#888;min-width:0}
+.crumb{font-size:14px;color:#666;min-width:0}
 .crumb-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 8px;margin-bottom:8px}
 .hide-closed{display:flex;align-items:center;gap:5px;font-size:13px;color:#444;white-space:nowrap;cursor:pointer;min-height:32px}
 .checks{display:flex;flex-wrap:wrap;gap:0 12px;margin-left:auto}
@@ -51,8 +51,8 @@ body{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;font-family:'Ma
 .stat{flex:1;text-align:center;border-right:1px solid #eef0f5}
 .stat:last-child{border-right:none}
 .stat-n{font-size:18px;font-weight:800;color:#1a6ef5}
-.stat-l{font-size:10px;color:#888;margin-top:1px}
-.list-hdr{padding:8px 14px 5px;font-size:11px;color:#888;border-bottom:1px solid #f0f2f7}
+.stat-l{font-size:12px;color:#666;margin-top:1px}
+.list-hdr{padding:8px 14px 5px;font-size:11px;color:#666;border-bottom:1px solid #f0f2f7}
 .list{flex:1;overflow-y:auto}
 .list::-webkit-scrollbar{width:3px}
 .list::-webkit-scrollbar-thumb{background:#d0d5e8;border-radius:2px}
@@ -60,17 +60,17 @@ body{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;font-family:'Ma
 .card:hover{background:#f4f8ff}
 .card.active{background:#eef3ff;border-left:3px solid #1a6ef5}
 .card-top{display:flex;align-items:flex-start;gap:7px;margin-bottom:5px}
-.gu-tag{color:white;font-size:10px;font-weight:700;border-radius:4px;padding:2px 6px;white-space:nowrap;flex-shrink:0}
+.gu-tag{color:white;font-size:12px;font-weight:700;border-radius:4px;padding:2px 6px;white-space:nowrap;flex-shrink:0}
 .card-name{font-size:12px;font-weight:700;color:#1a2340;line-height:1.35}
-.card-addr{font-size:10px;color:#888;margin-bottom:6px;line-height:1.4}
+.card-addr{font-size:12px;color:#666;margin-bottom:6px;line-height:1.4}
 .card-meta{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:5px}
-.tag{border-radius:4px;padding:2px 7px;font-size:10px;font-weight:500}
+.tag{border-radius:4px;padding:2px 7px;font-size:12px;font-weight:500}
 .tag-blue{background:#f0f4ff;color:#4a6fdc}
 .tag-green{background:#f0fff4;color:#2d7a4a}
 .tag-pink{background:#fff0f6;color:#d45f8a}
 .tag-st{color:white;font-weight:700}
 .popup-link{display:block;margin-top:9px;text-align:center;background:#1a6ef5;color:white!important;border-radius:7px;padding:7px;font-size:11px;font-weight:700;text-decoration:none}
-.card-rent{font-size:10px;color:#555}
+.card-rent{font-size:12px;color:#555}
 .card-rent b{color:#1a6ef5}
 /* Map */
 #map{flex:1;z-index:1;position:relative}
@@ -80,20 +80,20 @@ body{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;font-family:'Ma
 .maperr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:13px;color:#555;background:#eef1f7;line-height:1.6}
 /* 팝업(카카오 CustomOverlay) */
 .kpop{position:relative;white-space:normal;background:white;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);width:280px;max-width:calc(100vw - 40px);overflow:auto}
-.kpop-x{position:absolute;top:6px;right:8px;border:none;background:none;font-size:20px;line-height:1;cursor:pointer;color:#888;padding:4px}
+.kpop-x{position:absolute;top:6px;right:8px;border:none;background:none;font-size:20px;line-height:1;cursor:pointer;color:#666;padding:4px}
 .pin{cursor:pointer}
 .pin:focus-visible{outline:3px solid #1a6ef5;outline-offset:2px;border-radius:8px}
 .popup-box{padding:16px}
-.popup-gu{display:inline-block;color:white;font-size:10px;font-weight:700;border-radius:4px;padding:2px 7px;margin-bottom:7px}
+.popup-gu{display:inline-block;color:white;font-size:12px;font-weight:700;border-radius:4px;padding:2px 7px;margin-bottom:7px}
 .popup-name{font-size:14px;font-weight:800;color:#1a2340;margin-bottom:3px}
-.popup-addr{font-size:10px;color:#888;margin-bottom:10px;line-height:1.4}
+.popup-addr{font-size:12px;color:#666;margin-bottom:10px;line-height:1.4}
 .popup-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .pg{background:#f8faff;border-radius:7px;padding:7px 10px;text-align:center}
 .pg-n{font-size:15px;font-weight:800;color:#1a6ef5}
-.pg-l{font-size:9px;color:#888;margin-top:1px}
+.pg-l{font-size:11px;color:#666;margin-top:1px}
 .popup-rent{border-top:1px solid #eef0f5;padding-top:8px}
-.pr-row{display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px}
-.pr-row span:first-child{color:#888;white-space:nowrap;margin-right:10px}
+.pr-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.pr-row span:first-child{color:#666;white-space:nowrap;margin-right:10px}
 .pr-row span:last-child{color:#1a2340;font-weight:600;text-align:right}
 @media(max-width:700px){
   /* 휴대폰: 헤더 → 지도 → 목록 순서로 쌓고 페이지 전체를 스크롤 (목록이 좁은 칸에 갇히지 않게) */

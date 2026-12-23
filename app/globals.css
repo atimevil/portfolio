@@ -15,7 +15,7 @@
 /* 라이트: 홈의 3D 방과 같은 크림색 종이와 밤색 글자. 하늘색은 방이 놓인 바탕(--color-sky)에만 쓴다.
    링크는 색이 아니라 밑줄·굵기로 구분한다. 작은 라벨도 모든 바탕 위에서 4.5:1을 넘는다. */
 :root {
-  color-scheme: light;
+  color-scheme: only light; /* 삼성 인터넷 등의 강제 어두운 화면을 막는다. 어두운 화면은 메뉴의 스위치로 켠다 */
   --color-bg:             #fff8ee;
   --color-bg-secondary:   #fffdf9;
   --color-surface:        #f9ecdb;
@@ -66,7 +66,7 @@
 /* 갤러리 종이 화면 — 갤러리에 있는 동안만(GalleryScene이 html에 붙인다). 테마와 상관없이 같은 색이다.
    먹색 글자는 아이보리(#fbf8f1)·크라프트(#ebe4d6) 위에서 작은 글씨도 4.5:1을 넘는다. */
 html.gallery-paper {
-  color-scheme: light;
+  color-scheme: only light;
   --color-bg:             #ebe4d6;
   --color-bg-secondary:   #e3dbcb;
   --color-surface:        #ddd4c2;

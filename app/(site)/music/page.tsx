@@ -23,7 +23,7 @@ export default async function MusicPage() {
 
   return (
     <main id="main" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
-      <header className="win-bar">
+      <header className="page-bar">
         <h1>음악</h1>
         <p>즐겨 듣는 트랙 모음</p>
       </header>

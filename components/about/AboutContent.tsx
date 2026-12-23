@@ -6,7 +6,7 @@ import ProfileHeader from '@/components/layout/ProfileHeader'
 import AwardsGantt from '@/components/about/AwardsGantt'
 import OpenTargetDetails from '@/components/about/OpenTargetDetails'
 import ProjectThumb from '@/components/about/ProjectThumb'
-import { desktopApp } from '@/lib/desktop'
+import { appCard } from '@/lib/apps'
 import { t, localized, type Locale } from '@/lib/i18n'
 
 /**
@@ -26,7 +26,7 @@ export default function AboutContent({ locale = 'ko' }: { locale?: Locale }) {
 
   return (
     <main id="main" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
-      <header className="win-bar">
+      <header className="page-bar">
         <h1>{t(locale, 'about')}</h1>
       </header>
 
@@ -42,8 +42,8 @@ export default function AboutContent({ locale = 'ko' }: { locale?: Locale }) {
               const { name, line } = splitTitle(project, locale)
               const { highlight, role } = outcome(project, locale)
               const skills = project.skills ?? []
-              // 결과와 역할은 등록한 값을 쓰고, 쉬운 소개와 그림은 홈 창과 같은 것을 쓴다(홈에 없는 새 작업은 등록한 내용)
-              const app = desktopApp(projectSlug(project))
+              // 결과와 역할은 등록한 값을 쓰고, 쉬운 소개와 그림은 lib/apps.ts의 것을 쓴다(거기 없는 새 작업은 등록한 내용)
+              const app = appCard(projectSlug(project))
               const summary = highlight || app?.headline[locale] || line
               return (
                 <li key={project.id}>

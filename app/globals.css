@@ -31,8 +31,9 @@
      Tailwind의 /80 같은 수식어가 적용되지 않고 유틸리티가 통째로 사라진다. */
   --color-bg-translucent: rgba(255, 255, 255, 0.80);
   --color-text-soft:      rgba(23, 23, 23, 0.08);
-  /* 창 이름표 — 홈 창(desktop.module.css --soft)과 같은 색 */
-  --color-bar:            #f1eeec;
+  /* 상 이름표 */
+  --color-prize:          #7a4b00;
+  --color-prize-bg:       #fbf0d9;
   /* 갤러리 폴라로이드 테두리와 마스킹테이프 — 갤러리만 따뜻한 종이색을 남긴다 */
   --color-paper:          #ffffff;
   --color-tape:           rgba(226, 216, 186, 0.78);
@@ -54,7 +55,8 @@
   --color-accent-soft:    rgba(237, 237, 237, 0.08);
   --color-bg-translucent: rgba(10, 10, 10, 0.80);
   --color-text-soft:      rgba(237, 237, 237, 0.10);
-  --color-bar:            #1f1d1e;
+  --color-prize:          #f2cf87;
+  --color-prize-bg:       #33270f;
   --color-paper:          #1c1c1c;
   --color-tape:           rgba(214, 204, 172, 0.30);
 }
@@ -75,80 +77,47 @@ html.gallery-paper {
   --color-accent-soft:    rgba(43, 38, 32, 0.07);
   --color-bg-translucent: rgba(235, 228, 214, 0.85);
   --color-text-soft:      rgba(43, 38, 32, 0.08);
-  --color-bar:            #ddd4c2;
   --color-paper:          #fbf8f1;
   --color-tape:           rgba(214, 194, 146, 0.72);
 }
-html.gallery-fade :is(body, .site-shell > main, .site-shell > header, .site-shell > footer, .win-bar) {
+html.gallery-fade :is(body, .site-shell > main, .site-shell > header, .site-shell > footer, .page-bar) {
   transition: background-color 0.6s;
 }
 @media (prefers-reduced-motion: reduce) {
-  html.gallery-fade :is(body, .site-shell > main, .site-shell > header, .site-shell > footer, .win-bar) {
+  html.gallery-fade :is(body, .site-shell > main, .site-shell > header, .site-shell > footer, .page-bar) {
     transition: none;
   }
 }
 
-/* 홈 말고 다른 페이지도 같은 바탕화면 위의 창 하나로 보인다 */
 html:has(.site-shell) {
   /* 17.5px. %로 적어 브라우저에서 글자를 키운 사람의 설정도 따른다 */
   font-size: 109.375%;
 }
 .site-shell {
-  position: relative;
-  isolation: isolate;
   display: flex;
   min-height: 100vh;
   flex-direction: column;
 }
-.site-shell:not(:has(> .bare-page))::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: #22355f url('/home/bg-snow.webp') center / cover;
-}
-.site-shell > main:not(.bare-page) {
-  width: calc(100% - 20px);
-  margin-block: 10px;
-  border-radius: 12px;
-  background: var(--color-bg);
-  box-shadow: 0 14px 40px #0a0f2055, 0 0 0 1px #0000001f;
-  transition: background-color 0.2s;
-}
-@media (min-width: 768px) {
-  .site-shell > main:not(.bare-page) {
-    width: calc(100% - 48px);
-    margin-block: 24px;
-  }
-}
-/* 창 이름표: 본문 여백(px-4 py-8, md:px-8)을 되돌려 창 위쪽에 꽉 채운다 */
-.win-bar {
+/* 페이지 맨 위 줄: 제목이나 돌아가는 길 */
+.page-bar {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
-  min-height: 46px;
-  margin: -2rem -1rem 1.75rem;
-  padding: 0.35rem 1rem;
-  /* 창 모서리에 맞춘다. 창에서 overflow로 자르면 글의 용어 말풍선까지 잘린다 */
-  border-radius: 12px 12px 0 0;
-  background: var(--color-bar);
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.75rem;
   color: var(--color-text-secondary);
   font-size: 0.95rem;
 }
-.win-bar h1 {
+.page-bar h1 {
   color: var(--color-text-primary);
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-@media (min-width: 768px) {
-  .win-bar {
-    margin-inline: -2rem;
-    padding-inline: 2rem;
-  }
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
 }
 
-/* 홈 바탕화면과 이력서는 자기 메뉴가 있어서 공통 머리글과 바닥글을 쓰지 않는다 */
+/* 이력서는 자기 메뉴가 있어서 공통 머리글과 바닥글을 쓰지 않는다 */
 div:has(> .bare-page) > :is(header, footer) {
   display: none;
 }

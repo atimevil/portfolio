@@ -1,6 +1,6 @@
 ---
 name: foxibu
-description: A desktop of windows over the 3D campus wallpaper; inside the windows everything is neutral so the work carries the color.
+description: A plain page and a timeline of what was done; the interface stays neutral so the work carries the color.
 colors:
   night-ground: "#0a0a0a"
   night-tile: "#111111"
@@ -21,8 +21,10 @@ colors:
   sumi-ink-muted: "#595959"
   sumi-ink-max: "#000000"
   paper-tape: "rgba(226, 216, 186, 0.78)"
-  bar-light: "#f1eeec"
-  bar-dark: "#1f1d1e"
+  prize-ink: "#7a4b00"
+  prize-ground: "#fbf0d9"
+  prize-ink-dark: "#f2cf87"
+  prize-ground-dark: "#33270f"
   code-slate: "#1e293b"
   admin-danger: "#ef4444"
 typography:
@@ -158,10 +160,11 @@ components:
     backgroundColor: "{colors.paper-ground}"
     textColor: "{colors.sumi-ink-secondary}"
     height: "48px"
-  win-bar:
-    backgroundColor: "{colors.bar-light}"
-    textColor: "{colors.sumi-ink}"
-    height: "46px"
+  prize:
+    backgroundColor: "{colors.prize-ground}"
+    textColor: "{colors.prize-ink}"
+    rounded: "{rounded.md}"
+    padding: "1px 9px"
 ---
 
 # Design System: foxibu
@@ -172,14 +175,14 @@ components:
 
 A board of evidence set out in a quiet vitrine, labeled like a lab notebook. Each tile holds one checkable result: a project with its outcome and role, a named award, a looping competition clip. The interface itself is a neutral case of graded grays so the work (video, architecture figures, numbers) is the only thing with color or motion. Dates, years, and small labels are set in a monospace face, the way a notebook records when something was tried.
 
-Density is low and calm. Every page sits in a window on the same campus wallpaper: the home page is a desktop of windows, and each other page is one window with a title bar. Light is the default because the home windows are white; dark is the same system inverted, kept only for visitors who choose it with the switch. Everything is flat and bordered rather than lifted. The one deliberate exception is the gallery, which keeps warm paper, masking tape, and tilted polaroids because it is a personal scrapbook, not part of the pitch. Entering the gallery fades the whole page (header included) to a kraft-paper ground in both themes over 0.6s, and leaving fades back; without its own ground the polaroids sank into black (dark) or white (light).
+Density is low and calm. Every page is a plain ground with no wallpaper or window frame. The home page is a timeline whose line titles say what was done; awards sit next to that work instead of in a gallery of certificates. Light is the default; dark is the same system inverted, kept only for visitors who choose it with the switch. Everything is flat and bordered rather than lifted. The one deliberate exception is the gallery, which keeps warm paper, masking tape, and tilted polaroids because it is a personal scrapbook, not part of the pitch. Entering the gallery fades the whole page (header included) to a kraft-paper ground in both themes over 0.6s, and leaving fades back; without its own ground the polaroids sank into black (dark) or white (light).
 
 Components are calm and precise: thin rules, no shadows at rest, hover darkens a border or a word instead of moving anything.
 
 **Key Characteristics:**
 - Achromatic gray ramp (Vercel-style steps); the accent is the ink color itself.
 - Light by default; dark only when the visitor chooses it.
-- One window per page over `bg-snow.webp`, with a title bar (`.win-bar`).
+- One plain ground per page, opened by a title row (`.page-bar`).
 - Rounded bordered tiles (16px) on a 2-column / 4-column bento grid.
 - IBM Plex Sans KR at two weights; IBM Plex Mono for years, dates, and labels.
 - Color and motion come only from the work: muted looping clips, figures, photos.
@@ -199,7 +202,7 @@ A strictly achromatic ramp in two mirrored sets (paper/sumi for the default ligh
 - **Night Rule / Paper Rule** (`night-rule`, `paper-rule`): every 1px border and divider.
 - **Secondary Ink** (`night-ink-secondary`, `sumi-ink-secondary`): supporting lines, roles, nav links at rest.
 - **Muted Ink** (`night-ink-muted`, `sumi-ink-muted`): mono labels, years, captions. The light value (#595959) clears 6.5:1 on the tile face, so small labels stay readable.
-- **Title Bar** (`bar-light`, `bar-dark`): the window title bar, the same warm gray as the home windows (`--color-bar`; the gallery uses its own paper tone).
+- **Prize** (`prize-ink` on `prize-ground`, with dark pairs): the award label in the home timeline, the only colored label (`--color-prize`, `--color-prize-bg`).
 
 ### Exceptions
 - **Polaroid and Tape** (`paper-tape`, `night-tape`, `night-polaroid`): warm masking-tape and photo-border tones, used only in the gallery.
@@ -222,7 +225,7 @@ A strictly achromatic ramp in two mirrored sets (paper/sumi for the default ligh
 **Character:** One humanist sans for both Korean and Latin keeps the voice plain and factual. The mono face appears only on years, dates, tile labels, and code, as a notebook-like timestamp layer.
 
 ### Hierarchy
-- **Display / Display Wide** (600, 2.5rem; 3.25rem at ≥1024px, 1.25): reserved for a page's own name (the home page sets its sizes in `desktop.module.css`).
+- **Display / Display Wide** (600, 2.5rem; 3.25rem at ≥1024px, 1.25): reserved for a page's own name (the home page sets its sizes in `journey.module.css`).
 - **Headline** (600, 2rem, 1.25, tight tracking): page titles (`.page-title`) and the lead project name.
 - **Title** (600, 1.375rem wide tiles / 1.125rem narrow tiles, 1.375): project tile names; blog list titles at 1.125rem.
 - **Body** (400, 1rem, 1.625): prose and detail text; project summaries capped at 68ch.
@@ -238,15 +241,15 @@ A strictly achromatic ramp in two mirrored sets (paper/sumi for the default ligh
 
 ## Layout
 
-The home page is a desktop (`components/home/DesktopHome.tsx`, copy in `lib/desktop.ts`). Left: a profile card and a grid of icons (certificates, then every project without its own window). Right: a stack of windows where only the front one is open; the ones behind show a title bar with name and result. The window count stays fixed because every icon opens in the same slot. A front window can hold the real site in an iframe, loaded only when it comes to the front. Windows are white with near-black text in both themes, since they sit on a picture; body text is 17–18px and nothing is written directly on the wallpaper. Below 861px it becomes one column: profile, work, icons, slot, with pictures and a button instead of iframes. Projects added in the admin but missing from `lib/desktop.ts` get an icon made from their registered text. `/resume` is a one-page resume that prints to a single A4 sheet. Both pages carry their own menu, so the shared header and footer are hidden (`.bare-page`).
+The home page is a timeline (`components/home/PortfolioHome.tsx`, copy in `lib/journey.ts`), grouped by the year each thing ended. A line reads: months, a one-sentence title saying what was done, the name, the role and contest, and the award. Works with a story are main works: larger title, a thumbnail, and a line that opens (native `details`). Other lines never open; if a detail page exists, the title links to it. An opened line shows the picture and three labeled parts, stuck, did, result; a live site loads in an iframe only when asked for, and in a new tab below 801px. Personal projects are listed at the end. Activities marked for home and projects added in the admin but missing from `lib/journey.ts` are filled in from their registered text. `/resume` is a one-page resume that prints to a single A4 sheet and carries its own menu, so the shared header and footer are hidden there (`.bare-page`).
 
-Content pages are wrapped in `.site-shell`, which paints the wallpaper and turns `main` into a window: max-width 72rem (`max-w-6xl`; posts 52rem), 12px corners, 10px from the screen edge (24px from 768px), a `.win-bar` title bar at the top. These pages use a 17.5px root size. Detail pages are a single column: breadcrumb, a header closed by a 1px rule, then figures and video at full content width, with reading text capped near 68ch. The sticky header is 48px; skip-link targets get a 4rem scroll margin.
+Content pages are wrapped in `.site-shell` with a 17.5px root size: max-width 72rem (`max-w-6xl`; posts 52rem; home 70rem) and a `.page-bar` row on top holding the title or the breadcrumb. Detail pages are a single column: breadcrumb, a header closed by a 1px rule, then figures and video at full content width, with reading text capped near 68ch. The sticky header is 48px; skip-link targets get a 4rem scroll margin.
 
 Breakpoints are Tailwind defaults (640 / 768 / 1024 / 1280). Layout must hold at 320–360px (Galaxy) with no horizontal scroll.
 
 ## Elevation & Depth
 
-Flat by default. Depth is tonal: ground → tile (one gray step) → surface (another step), separated by 1px rules. The sticky header is opaque so the wallpaper never shows through it. The page window has one shadow (`0 14px 40px #0a0f2055`), the same as the home windows. Other shadows appear only on things that float above the page (modal, dropdown/search menus, the theme toggle knob) and on gallery polaroids.
+Flat by default. Depth is tonal: ground → tile (one gray step) → surface (another step), separated by 1px rules. The sticky header is opaque. Shadows appear only on things that float above the page (modal, dropdown/search menus, the theme toggle knob) and on gallery polaroids.
 
 ### Shadow Vocabulary
 - **Polaroid** (`box-shadow: 0 1px 2px rgba(60,45,20,0.12), 0 10px 26px rgba(60,45,20,0.16)`): gallery photo cards only, a warm shadow for the kraft-paper ground.

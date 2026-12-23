@@ -20,7 +20,7 @@ export default async function GalleryPage() {
   const images = getGalleryImages()
   return (
     <main id="main" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
-      <header className="win-bar">
+      <header className="page-bar">
         <h1>갤러리</h1>
         <p>사진 {images.length}장</p>
       </header>

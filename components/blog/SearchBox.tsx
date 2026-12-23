@@ -41,19 +41,20 @@ export default function SearchBox({ initialQuery, extraParams, locale = 'ko' }: 
 
   return (
     <form onSubmit={handleSubmit} role="search" className="relative min-w-[150px] flex-1 sm:max-w-[220px] sm:flex-none">
+      {/* 아이폰은 글자가 16px보다 작은 입력창을 누르면 화면을 확대하므로 좁은 화면에서는 키운다 */}
       <input
         type="search"
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder={t(locale, 'searchPosts')}
         aria-label={t(locale, 'searchPosts')}
-        className="w-full rounded-md border border-border bg-bg py-1.5 pl-3 pr-9 text-xs text-text-primary placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none"
+        className="min-h-11 w-full rounded-md border border-border bg-bg py-1.5 pl-3 pr-11 text-base md:min-h-0 md:pr-9 md:text-xs text-text-primary placeholder:text-text-muted transition-colors focus:border-accent focus:outline-none"
       />
       {/* placeholder만으로는 레이블이 안 되고, 엔터 외에 제출 수단도 없었다. */}
       <button
         type="submit"
         aria-label={t(locale, 'searchSubmit')}
-        className="absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-r-md text-text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="absolute inset-y-0 right-0 flex w-11 md:w-9 items-center justify-center rounded-r-md text-text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />

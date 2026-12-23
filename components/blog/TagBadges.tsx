@@ -17,7 +17,7 @@ export default function TagBadges({ tags, category: rawCategory, className = '' 
       {category && (
         <Link
           href={`${blogBase('ko')}?category=${encodeURIComponent(category)}`}
-          className="inline-flex min-h-[26px] items-center rounded-full bg-text-soft px-2.5 py-1 text-xs font-medium text-text-secondary transition-colors hover:text-text-primary"
+          className="inline-flex min-h-9 md:min-h-[26px] items-center rounded-full bg-text-soft px-2.5 py-1 text-xs font-medium text-text-secondary transition-colors hover:text-text-primary"
         >
           {category}
         </Link>
@@ -26,7 +26,7 @@ export default function TagBadges({ tags, category: rawCategory, className = '' 
         <Link
           key={t}
           href={`${blogBase('ko')}?tag=${encodeURIComponent(t)}`}
-          className="inline-flex min-h-[26px] items-center rounded-full border border-transparent bg-accent-soft px-2.5 py-1 text-xs text-accent transition-colors hover:border-accent"
+          className="inline-flex min-h-9 md:min-h-[26px] items-center rounded-full border border-transparent bg-accent-soft px-2.5 py-1 text-xs text-accent transition-colors hover:border-accent"
         >
           #{t}
         </Link>

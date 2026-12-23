@@ -111,7 +111,7 @@ export default function BlogViews({ posts, locale = 'ko' }: { posts: BlogPost[];
               type="button"
               aria-pressed={view === tab.key}
               onClick={() => setView(tab.key)}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+              className={`min-h-11 rounded-md px-3 py-1 text-xs font-medium transition-colors md:min-h-0 ${
                 view === tab.key ? 'bg-accent-soft text-accent' : 'text-text-muted hover:text-text-primary'
               }`}
             >

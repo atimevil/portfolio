@@ -58,11 +58,11 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
     <main id="main" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
       {/* 홈 첫 화면과 홈의 프로젝트 목록, 돌아갈 곳을 둘 다 보여준다 */}
       <nav aria-label={t(locale, 'projects')} className="page-bar !justify-start !gap-2">
-        <Link href={homeHref} className="min-h-[24px] inline-flex items-center transition-colors hover:text-accent">
+        <Link href={homeHref} className="min-h-11 md:min-h-[24px] inline-flex items-center transition-colors hover:text-accent">
           {t(locale, 'home')}
         </Link>
         <span aria-hidden="true" className="text-text-muted">/</span>
-        <Link href={`${homeHref}#projects`} className="min-h-[24px] inline-flex items-center transition-colors hover:text-accent">
+        <Link href={`${homeHref}#projects`} className="min-h-11 md:min-h-[24px] inline-flex items-center transition-colors hover:text-accent">
           {t(locale, 'projects')}
         </Link>
       </nav>
@@ -122,7 +122,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
               href={video.watch}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[24px] items-center gap-1 transition-colors hover:text-text-primary"
+              className="inline-flex min-h-11 md:min-h-[24px] items-center gap-1 transition-colors hover:text-text-primary"
             >
               {t(locale, 'watchOnYoutube')} ↗
             </a>
@@ -230,7 +230,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
                 key={l.href}
                 href={l.href}
                 aria-label={`${title} — ${l.label}`}
-                className="inline-flex min-h-[24px] items-center gap-1.5 rounded-sm text-sm text-text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex min-h-11 md:min-h-[24px] items-center gap-1.5 rounded-sm text-sm text-text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {l.label} →
               </Link>
@@ -241,7 +241,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${title} — ${l.label}`}
-                className="inline-flex min-h-[24px] items-center gap-1.5 rounded-sm text-sm text-text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="inline-flex min-h-11 md:min-h-[24px] items-center gap-1.5 rounded-sm text-sm text-text-secondary transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 {l.label}
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

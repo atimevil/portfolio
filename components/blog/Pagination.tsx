@@ -30,7 +30,7 @@ export default function Pagination({ currentPage, totalPages, basePath, extraPar
       {currentPage > 1 && (
         <Link
           href={buildHref(basePath, currentPage - 1, extraParams)}
-          className="px-3 py-1.5 text-sm text-text-secondary hover:text-text-primary border border-border rounded-md hover:border-text-muted transition-colors"
+          className="inline-flex min-h-11 items-center px-3 py-1.5 text-sm md:min-h-0 text-text-secondary hover:text-text-primary border border-border rounded-md hover:border-text-muted transition-colors"
         >
           ← 이전
         </Link>
@@ -40,7 +40,7 @@ export default function Pagination({ currentPage, totalPages, basePath, extraPar
           key={page}
           href={buildHref(basePath, page, extraParams)}
           aria-current={page === currentPage ? 'page' : undefined}
-          className={`px-3 py-1.5 text-sm rounded-md border transition-colors ${
+          className={`inline-flex min-h-11 min-w-11 items-center justify-center px-3 py-1.5 text-sm md:min-h-0 md:min-w-0 rounded-md border transition-colors ${
             page === currentPage
               ? 'bg-accent text-bg border-accent'
               : 'border-border text-text-secondary hover:text-text-primary hover:border-text-muted'
@@ -52,7 +52,7 @@ export default function Pagination({ currentPage, totalPages, basePath, extraPar
       {currentPage < totalPages && (
         <Link
           href={buildHref(basePath, currentPage + 1, extraParams)}
-          className="px-3 py-1.5 text-sm text-text-secondary hover:text-text-primary border border-border rounded-md hover:border-text-muted transition-colors"
+          className="inline-flex min-h-11 items-center px-3 py-1.5 text-sm md:min-h-0 text-text-secondary hover:text-text-primary border border-border rounded-md hover:border-text-muted transition-colors"
         >
           다음 →
         </Link>

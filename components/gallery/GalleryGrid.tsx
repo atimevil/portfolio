@@ -198,7 +198,7 @@ export default function GalleryGrid({ images }: GalleryGridProps) {
             type="button"
             aria-pressed={activeCategory === cat}
             onClick={() => setActiveCategory(cat)}
-            className={`min-h-[32px] rounded-full border px-3.5 text-sm transition-colors ${
+            className={`min-h-11 md:min-h-[32px] rounded-full border px-3.5 text-sm transition-colors ${
               activeCategory === cat
                 ? 'border-text-primary bg-text-primary text-bg'
                 : 'border-border text-text-secondary hover:border-text-muted hover:text-text-primary'

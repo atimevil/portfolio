@@ -52,7 +52,7 @@ export default function ProfileHeader({ profile, locale = 'ko' }: Props) {
             {locale === 'en' ? 'See projects' : '프로젝트 보기'}
           </Link>
         </div>
-        <div className="flex flex-wrap items-center gap-4 mt-3 text-sm text-text-secondary [&>a]:inline-flex [&>a]:min-h-[24px] [&>a]:items-center">
+        <div className="flex flex-wrap items-center gap-x-4 mt-2 text-sm text-text-secondary [&>a]:inline-flex [&>a]:min-h-11 md:mt-3 md:[&>a]:min-h-[24px] [&>a]:items-center">
           {profile.github && (
             <a href={profile.github} target="_blank" rel="noopener noreferrer"
               className="hover:text-accent transition-colors">GitHub</a>

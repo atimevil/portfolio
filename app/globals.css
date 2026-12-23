@@ -142,16 +142,25 @@ html:has(.site-shell) {
   .sky-head h1 { font-size: 1.9rem; }
 }
 
-/* 홈에서는 메뉴가 방 위에 떠 있고, 연표에 닿으면 종이색 바탕을 되찾는다 */
-.site-shell:has(> .room-page) > header {
-  position: fixed;
-  background: none;
-  pointer-events: none;
+/* 홈에서는 메뉴가 방 위에 떠 있고, 카드 목록에 닿으면 종이색 바탕을 되찾는다.
+   방을 못 그리는 브라우저(data-room='off', 스크립트 꺼짐)에서는 다른 페이지와 같은 메뉴를 쓴다. */
+@media not (scripting: none) {
+  .site-shell:has(> .room-page:not([data-room='off'])) > header {
+    position: fixed;
+    background: none;
+    pointer-events: none;
+  }
+  .site-shell:has(> .room-page) > header :is(a, button, .nav-pill, #mobile-menu) { pointer-events: auto; }
+  .site-shell:has(> .room-page[data-reading]:not([data-room='off'])) > header { background: var(--color-bg); }
+  /* 첫 화면에 이름이 크게 있어서 방 위에서는 그림만 보인다. 읽기 프로그램에는 링크 이름으로 남긴다 */
+  .site-shell:has(> .room-page:not([data-reading], [data-room='off'])) > header .wordmark {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
-.site-shell:has(> .room-page) > header :is(a, button, .nav-pill, #mobile-menu) { pointer-events: auto; }
-.site-shell:has(> .room-page[data-reading]) > header { background: var(--color-bg); }
-/* 첫 화면에 이름이 크게 있어서 방 위에서는 그림만 남긴다 */
-.site-shell:has(> .room-page:not([data-reading])) > header .wordmark { display: none; }
 .site-shell:has(> .room-page) > footer { position: relative; }
 
 /* 이력서는 자기 메뉴가 있어서 공통 머리글과 바닥글을 쓰지 않는다 */

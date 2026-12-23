@@ -3,6 +3,8 @@
 import * as THREE from './three.module.min.js'
 
 const DIR = '/room/'
+// 파일이 바뀌면 주소도 바뀌게 room.js에 붙은 판 번호(?v=)를 그림과 모형에도 붙인다
+const V = new URL(import.meta.url).search
 // 자리는 블렌더 좌표(x, y, z=위)로 적는다
 const P = (x, y, z) => new THREE.Vector3(x, z, -y)
 const SHOTS = {
@@ -99,17 +101,24 @@ export function mount({ root, canvas, tip, spots }) {
   const list = root.querySelector('[data-list]')
   let [w, h, small, stops, listTop] = [1, 1, false, [], 0]
   let [car, under, head, video, raf] = []
-  let slow = 0 // 느린 기기면 그림을 덜 촘촘하게 그린다
+  let [slow, rough] = [0, false] // 계속 느린 기기면 그림을 덜 촘촘하게 그린다
+  let failed = false
+  let begun = 0
   let still = 0 // 움직임 줄이기일 때 화면이 바뀐 뒤 몇 장만 더 그린다
 
   const picture = (src, ratio) => {
-    const t = loader.load(src, ({ image }) => {
-      still = 0
-      // 비율이 다른 사진은 찌그러뜨리지 않고 넘치는 쪽을 자른다(세로는 위쪽을 남긴다)
-      const k = ratio ? image.width / image.height / ratio : 1
-      if (k > 1) t.offset.x = (1 - (t.repeat.x = 1 / k)) / 2
-      else t.repeat.y = k
-    })
+    const t = loader.load(
+      src,
+      ({ image }) => {
+        still = 0
+        // 비율이 다른 사진은 찌그러뜨리지 않고 넘치는 쪽을 자른다(세로는 위쪽을 남긴다)
+        const k = ratio ? image.width / image.height / ratio : 1
+        if (k > 1) t.offset.x = (1 - (t.repeat.x = 1 / k)) / 2
+        else t.repeat.y = k
+      },
+      undefined,
+      () => (failed ||= !ratio), // 화면 사진은 없어도 되지만 구운 그림이 없으면 방을 접는다
+    )
     t.colorSpace = THREE.SRGBColorSpace
     t.flipY = false
     t.anisotropy = 8
@@ -120,7 +129,7 @@ export function mount({ root, canvas, tip, spots }) {
     w = canvas.clientWidth
     h = canvas.clientHeight
     small = w <= 800
-    renderer.setPixelRatio(Math.min(devicePixelRatio, slow > 40 ? 1 : 1.75))
+    renderer.setPixelRatio(Math.min(devicePixelRatio, rough ? 1 : 1.75))
     renderer.setSize(w, h, false)
     cam.aspect = w / h
     const top = root.getBoundingClientRect().top + scrollY
@@ -151,7 +160,12 @@ export function mount({ root, canvas, tip, spots }) {
   function play(near) {
     if (!near || !spots.left?.video || motion.matches || navigator.connection?.saveData) return video?.pause()
     if (!video) {
-      video = Object.assign(document.createElement('video'), { src: spots.left.video, muted: true, loop: true, playsInline: true })
+      video = Object.assign(document.createElement('video'), {
+        src: small ? spots.left.video.replace('.mp4', '-s.mp4') : spots.left.video,
+        muted: true,
+        loop: true,
+        playsInline: true,
+      })
       video.addEventListener(
         'playing',
         () => {
@@ -214,7 +228,12 @@ export function mount({ root, canvas, tip, spots }) {
   function frame(now) {
     raf = requestAnimationFrame(frame)
     const dt = Math.min((now - last) / 1000, 0.05)
-    if (slow <= 40 && dt > 0.028 && !first && ++slow > 40) measure()
+    // 처음 3초(그림 올리기)는 빼고, 30장 내리 초당 25장에 못 미칠 때만 느리다고 본다
+    slow = dt > 0.04 && now - begun > 3000 ? slow + 1 : 0
+    if (slow > 30 && !rough) {
+      rough = true
+      measure()
+    }
     last = now
     if (scrollY > listTop - 60) return play(false)
     const calm = motion.matches
@@ -252,18 +271,18 @@ export function mount({ root, canvas, tip, spots }) {
     head.rotation.x += ((calm ? 0 : look.y * 0.18) - head.rotation.x) * 0.08
 
     const near = shots.indexOf(SHOTS.left)
-    play(near > 0 && Math.abs(p - near) < 1.2)
+    play(near > 0 && Math.abs(p - near) < 0.7)
     renderer.render(scene, cam)
   }
   on(document, 'visibilitychange', () => document.hidden && video?.pause())
 
   const resize = new ResizeObserver(measure)
   let gone = false
-  const ready = read(`${DIR}room.bin.gz`).then(async (group) => {
+  const ready = read(`${DIR}room.bin.gz${V}`).then(async (group) => {
     if (gone) return
     for (const o of group.children) {
       const [slot, ratio] = SCREENS[o.name] ?? []
-      const src = slot ? spots[slot]?.image : `${DIR}${o.name}${o.name === 'room' && canvas.clientWidth <= 800 ? '-s' : ''}.webp`
+      const src = slot ? spots[slot]?.image : `${DIR}${o.name}${o.name === 'room' && canvas.clientWidth <= 800 ? '-s' : ''}.webp${V}`
       o.material = new THREE.MeshBasicMaterial(src ? { map: picture(src, ratio) } : { color: '#20242b' })
     }
     scene.add(group)
@@ -272,11 +291,15 @@ export function mount({ root, canvas, tip, spots }) {
     scene.add((under = shadow()))
     // 그림이 다 오기 전에는 검게 보이므로 가장 큰 방 그림을 받은 뒤 드러낸다
     const { map } = group.getObjectByName('room').material
-    while (!gone && !map.image) await new Promise((r) => setTimeout(r, 50))
+    for (let i = 0; !gone && !map.image; i++) {
+      if (failed || i > 300) throw new Error('방 그림을 받지 못했습니다')
+      await new Promise((r) => setTimeout(r, 50))
+    }
     if (gone) return
     resize.observe(canvas)
     resize.observe(root)
     measure()
+    begun = performance.now()
     raf = requestAnimationFrame(frame)
     root.dataset.room = 'on'
   })

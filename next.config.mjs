@@ -51,6 +51,11 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },
         ],
       },
+      // 3D 방 파일은 주소에 판 번호(?v=)가 붙어서 오래 기억해도 된다. 번호가 없는 three와 그림 몇 장 때문에 1주로 둔다.
+      {
+        source: '/room/(.*)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }],
+      },
       {
         source: '/uploads/(.*)',
         headers: [

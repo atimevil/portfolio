@@ -25,8 +25,8 @@ export default async function NotFound() {
     <div className="site-shell">
       <NavBar navVisibility={navVisibility} locale={locale} />
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-24 outline-none md:px-8">
-        <p className="font-mono text-sm text-text-muted">404</p>
-        <h1 className="mt-2 page-title">
+        <img src="/room/s-car.webp" alt="" width={420} height={304} className="h-auto w-52" />
+        <h1 className="mt-6 page-title">
           {en ? 'This page does not exist.' : '없는 페이지입니다.'}
         </h1>
         <p className="mt-3 text-text-secondary">

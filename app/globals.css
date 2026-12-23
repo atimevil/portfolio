@@ -12,51 +12,53 @@
   }
 }
 
-/* 라이트: 흑백 (Vercel식 회색 단계). 포인트 색도 글자색과 같은 먹색이라 링크는 화살표·굵기로 구분한다.
-   파랑 같은 포인트를 다시 넣으려면 accent 세 줄만 바꾸면 된다. */
+/* 라이트: 홈의 3D 방과 같은 크림색 종이와 밤색 글자. 하늘색은 방이 놓인 바탕(--color-sky)에만 쓴다.
+   링크는 색이 아니라 밑줄·굵기로 구분한다. 작은 라벨도 모든 바탕 위에서 4.5:1을 넘는다. */
 :root {
   color-scheme: light;
-  --color-bg:             #ffffff;
-  --color-bg-secondary:   #fafafa;
-  --color-surface:        #f5f5f5;
-  --color-border:         #ebebeb;
-  --color-text-primary:   #171717;
-  --color-text-secondary: #3f3f3f;
-  /* 카드 배경(#fafafa) 위 11~12px 라벨도 4.5:1을 넘기는 가장 옅은 회색 */
-  --color-text-muted:     #595959;
-  --color-accent:         #171717;
+  --color-bg:             #fff8ee;
+  --color-bg-secondary:   #fffdf9;
+  --color-surface:        #f9ecdb;
+  --color-border:         #ecdcc7;
+  --color-text-primary:   #2b211c;
+  --color-text-secondary: #4d4038;
+  --color-text-muted:     #6b5b50;
+  --color-accent:         #2b211c;
   --color-accent-hover:   #000000;
-  --color-accent-soft:    rgba(23, 23, 23, 0.06);
+  --color-accent-soft:    rgba(43, 33, 28, 0.07);
   /* 알파가 필요한 색은 토큰으로 직접 정의한다 — var() 문자열 토큰에는
      Tailwind의 /80 같은 수식어가 적용되지 않고 유틸리티가 통째로 사라진다. */
-  --color-bg-translucent: rgba(255, 255, 255, 0.80);
-  --color-text-soft:      rgba(23, 23, 23, 0.08);
+  --color-bg-translucent: rgba(255, 248, 238, 0.80);
+  --color-text-soft:      rgba(43, 33, 28, 0.08);
+  /* 방이 놓인 바탕 */
+  --color-sky:            #cddde7;
   /* 상 이름표 */
-  --color-prize:          #7a4b00;
-  --color-prize-bg:       #fbf0d9;
-  /* 갤러리 폴라로이드 테두리와 마스킹테이프 — 갤러리만 따뜻한 종이색을 남긴다 */
+  --color-prize:          #6b3f00;
+  --color-prize-bg:       #fbdca0;
+  /* 갤러리 폴라로이드 테두리와 마스킹테이프 */
   --color-paper:          #ffffff;
   --color-tape:           rgba(226, 216, 186, 0.78);
 }
 
-/* 다크(스위치로 고른 사람만): 흑백 */
+/* 다크(스위치로 고른 사람만): 불 끈 방처럼 따뜻한 어두운 색 */
 .dark {
   /* 입력칸·날짜 선택기·스크롤바 같은 브라우저 기본 부품도 다크로 그린다(없으면 다크 화면에 흰 입력칸이 떴다) */
   color-scheme: dark;
-  --color-bg:             #0a0a0a;
-  --color-bg-secondary:   #111111;
-  --color-surface:        #1a1a1a;
-  --color-border:         #262626;
-  --color-text-primary:   #ededed;
-  --color-text-secondary: #b8b8b8;
-  --color-text-muted:     #a0a0a0;
-  --color-accent:         #ededed;
+  --color-bg:             #1a1613;
+  --color-bg-secondary:   #231e1a;
+  --color-surface:        #2d2621;
+  --color-border:         #3d342d;
+  --color-text-primary:   #f4eade;
+  --color-text-secondary: #cfc2b3;
+  --color-text-muted:     #b1a294;
+  --color-accent:         #f4eade;
   --color-accent-hover:   #ffffff;
-  --color-accent-soft:    rgba(237, 237, 237, 0.08);
-  --color-bg-translucent: rgba(10, 10, 10, 0.80);
-  --color-text-soft:      rgba(237, 237, 237, 0.10);
-  --color-prize:          #f2cf87;
-  --color-prize-bg:       #33270f;
+  --color-accent-soft:    rgba(244, 234, 222, 0.09);
+  --color-bg-translucent: rgba(26, 22, 19, 0.80);
+  --color-text-soft:      rgba(244, 234, 222, 0.11);
+  --color-sky:            #23313b;
+  --color-prize:          #f7d391;
+  --color-prize-bg:       #4a3410;
   --color-paper:          #1c1c1c;
   --color-tape:           rgba(214, 204, 172, 0.30);
 }
@@ -117,6 +119,41 @@ html:has(.site-shell) {
   letter-spacing: -0.025em;
 }
 
+/* 소개와 글 목록의 머리: 홈의 방에서 꺼내 온 그림을 하늘색 바탕에 놓는다 */
+.sky-head {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding: 2rem 2rem 0;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: var(--color-sky);
+}
+.sky-head > div { min-width: 0; padding-bottom: 2rem; }
+.sky-head h1 { font-size: 2.4rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.035em; }
+.sky-head p { color: var(--color-text-secondary); }
+.sky-head > img { flex: none; align-self: flex-end; }
+@media (max-width: 640px) {
+  .sky-head { gap: 0.75rem; padding: 1.25rem 1.25rem 0; }
+  .sky-head > div { padding-bottom: 1.25rem; }
+  .sky-head h1 { font-size: 1.9rem; }
+}
+
+/* 홈에서는 메뉴가 방 위에 떠 있고, 연표에 닿으면 종이색 바탕을 되찾는다 */
+.site-shell:has(> .room-page) > header {
+  position: fixed;
+  background: none;
+  pointer-events: none;
+}
+.site-shell:has(> .room-page) > header :is(a, button, .nav-pill, #mobile-menu) { pointer-events: auto; }
+.site-shell:has(> .room-page[data-reading]) > header { background: var(--color-bg); }
+/* 첫 화면에 이름이 크게 있어서 방 위에서는 그림만 남긴다 */
+.site-shell:has(> .room-page:not([data-reading])) > header .wordmark { display: none; }
+.site-shell:has(> .room-page) > footer { position: relative; }
+
 /* 이력서는 자기 메뉴가 있어서 공통 머리글과 바닥글을 쓰지 않는다 */
 div:has(> .bare-page) > :is(header, footer) {
   display: none;
@@ -145,7 +182,7 @@ div:has(> .bare-page) > :is(header, footer) {
   }
 }
 
-/* 헤더가 sticky라 본문으로 건너뛰면 대상이 헤더(48px) 밑에 깔린다 */
+/* 헤더가 sticky라 본문으로 건너뛰면 대상이 헤더(56px) 밑에 깔린다 */
 #main {
   scroll-margin-top: 4rem;
 }

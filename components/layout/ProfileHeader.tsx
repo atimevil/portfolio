@@ -13,7 +13,7 @@ interface Props {
 // 같은 한 문장을 쓴다. 한국어는 설정의 한 줄 소개(bio)를 쓴다.
 const TAGLINE_EN = 'I learn by doing, more than by reading theory.'
 
-// 소개 페이지 머리 (이름 + 설명 + 스킬 + 링크, 오른쪽에 홈의 여우)
+// 소개 페이지 머리 (이름 + 설명 + 스킬 + 링크)
 export default function ProfileHeader({ profile, locale = 'ko' }: Props) {
   const avatarSrc =
     profile.avatar ||
@@ -72,7 +72,6 @@ export default function ProfileHeader({ profile, locale = 'ko' }: Props) {
           )}
         </div>
       </div>
-      <img src="/room/s-fox.webp" alt="" width={352} height={560} className="-mb-10 h-auto w-24 sm:w-44" />
     </section>
   )
 }

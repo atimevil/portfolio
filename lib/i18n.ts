@@ -31,6 +31,7 @@ const UI = {
   csResult: { ko: '결과', en: 'Result' },
   linkPaper: { ko: '논문', en: 'Paper' },
   linkSite: { ko: '사이트', en: 'Website' },
+  linkDemo: { ko: '예시 화면', en: 'Demo (Korean)' },
   linkPost: { ko: '회고 글', en: 'Write-up (Korean)' },
   home: { ko: '홈', en: 'Home' },
   prevProject: { ko: '← 이전 프로젝트', en: '← Previous' },

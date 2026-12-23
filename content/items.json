@@ -161,6 +161,7 @@
       "Docker"
     ],
     "github": "https://github.com/atimevil/mabc-vocab-curator",
+    "link": "/vocab",
     "slug": "vocab-curator",
     "thumbnail": "/figures/vocab-curator-flow.svg",
     "title_en": "VOCAB CURATOR: Personalized vocabulary curation",

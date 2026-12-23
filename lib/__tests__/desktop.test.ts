@@ -30,7 +30,7 @@ describe('홈 바탕화면', () => {
     const rules = (await nextConfig.headers?.()) ?? []
     const value = (source: string, key: string) => rules.find((r: { source: string }) => r.source === source)?.headers.find((h: { key: string }) => h.key === key)?.value
     expect(value('/(.*)', 'X-Frame-Options')).toBe('DENY')
-    expect(value('/:app(house|campus|farm)/:path*', 'X-Frame-Options')).toBe('SAMEORIGIN')
-    expect(value('/:app(house|campus|farm)/:path*', 'Content-Security-Policy')).toContain("frame-ancestors 'self'")
+    expect(value('/:app(house|campus|farm|vocab)/:path*', 'X-Frame-Options')).toBe('SAMEORIGIN')
+    expect(value('/:app(house|campus|farm|vocab)/:path*', 'Content-Security-Policy')).toContain("frame-ancestors 'self'")
   })
 })

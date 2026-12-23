@@ -97,7 +97,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
           className="fig mb-8 overflow-hidden rounded-2xl border border-border bg-bg"
           dangerouslySetInnerHTML={{ __html: figure }}
         />
-      ) : project.thumbnail ? (
+      ) : project.thumbnail && !(loopSrc && video?.kind !== 'youtube') ? ( // 반복 영상이 있으면 첫 장면으로만 쓴다
         <img
           src={project.thumbnail}
           alt={title}
@@ -146,7 +146,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
       )}
       {loopSrc && video?.kind !== 'youtube' && (
         <div className="mb-8">
-          <LoopVideo src={loopSrc} title={`${title} — ${t(locale, 'video')}`} labels={{ pause: t(locale, 'pause'), play: t(locale, 'play') }} />
+          <LoopVideo src={loopSrc} title={`${title} — ${t(locale, 'video')}`} labels={{ pause: t(locale, 'pause'), play: t(locale, 'play') }} poster={project.thumbnail} />
         </div>
       )}
       {video?.kind === 'file' && !loopSrc && (

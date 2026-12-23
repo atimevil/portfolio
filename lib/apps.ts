@@ -58,8 +58,8 @@ const APPS: AppCard[] = [
     slug: 'xycar-autonomous',
     headline: { ko: 'METAmobility 2026 금상', en: 'METAmobility 2026 Gold Award' },
     say: {
-      ko: '모형차가 스스로 트랙을 달립니다. 1~3바퀴는 영상 처리로, 4~5바퀴는 직접 학습시킨 AI 모델로 달려 5바퀴를 146초에 완주했습니다.',
-      en: 'A model car drives itself around a track: image processing for laps 1–3, an AI model we trained for laps 4–5. Five laps in 146 seconds.',
+      ko: '모형차가 스스로 트랙을 달립니다. 1~3바퀴는 영상 처리로, 4~5바퀴는 직접 학습시킨 AI 모델로 달려 감점을 포함해 146초에 5바퀴를 완주했습니다.',
+      en: 'A model car drives itself around a track: image processing for laps 1–3, an AI model we trained for laps 4–5. Five laps in 146 seconds, penalties included.',
     },
     image: { src: '/home/shot-xycar.webp' },
     icon: { src: '/home/i-xycar.jpg', fit: 'cover' },

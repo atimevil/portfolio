@@ -57,5 +57,5 @@ export const config = {
   // room/은 홈의 3D 방 파일이라 정적 파일과 같다.
   // house/·campus/·farm/·vocab/·insight/·ipod/은 public에 둔 독립 정적 페이지(청년주택 지도, 3D 캠퍼스, 안스마트팜, 단어장 예시, 학사 안내 공개판, iPod 사진 변환기)라 인라인 스크립트나
   // 외부 지도를 쓴다. nonce CSP를 붙이면 막히므로 빼고, next.config의 기본 보안 헤더만 받는다.
-  matcher: ['/((?!api/|_next/static|_next/image|uploads/|room/|(?:house|campus|farm|vocab|insight|ipod)(?:/|$)|icon\\.svg|robots\\.txt|sitemap\\.xml|rss\\.xml).*)'],
+  matcher: ['/((?!api/|_next/static|_next/image|uploads/|room/|(?:house|campus|farm|vocab|insight|ipod|boostcamp-insight)(?:/|$)|icon\\.svg|robots\\.txt|sitemap\\.xml|rss\\.xml).*)'],
 }

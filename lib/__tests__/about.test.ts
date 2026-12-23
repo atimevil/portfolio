@@ -1,8 +1,10 @@
+import { existsSync } from 'fs'
 import { describe, expect, it } from 'vitest'
 import { STUDY } from '@/components/about/AboutContent'
 import { splitPrize } from '@/components/about/RecordList'
 import { isStudyNote } from '@/lib/blogCategory'
-import { getItems } from '@/lib/items'
+import { MAIN, OTHER } from '@/components/home/Resume'
+import { getItems, getProjectBySlug } from '@/lib/items'
 
 describe('소개', () => {
   it('연구와 교육에 모은 활동이 모두 등록돼 있다', () => {
@@ -24,4 +26,9 @@ describe('소개', () => {
 
 it('2024년까지의 글만 공부 노트로 모은다', () => {
   expect([isStudyNote({ date: '2024-12-31' }), isStudyNote({ date: '2025-01-01' })]).toEqual([true, false])
+})
+
+it('이력서의 프로젝트가 모두 등록돼 있고 그림이 있다', () => {
+  for (const { slug } of [...MAIN, ...OTHER]) if (slug) expect(getProjectBySlug(slug)?.visible, slug).toBe(true)
+  for (const { image } of MAIN) expect(existsSync(`public${image}`), image).toBe(true)
 })

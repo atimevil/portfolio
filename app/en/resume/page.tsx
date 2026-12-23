@@ -1,13 +1,13 @@
 export const dynamic = 'force-dynamic'
 
 import Resume from '@/components/home/Resume'
-import { buildPageMetadata } from '@/lib/site'
+import { buildPageMetadata, OWNER } from '@/lib/site'
 
 export function generateMetadata() {
   return buildPageMetadata({
     path: '/en/resume',
-    title: 'Resume',
-    description: 'AI agents and LLM services. Selected projects, awards and research on one page.',
+    title: `${OWNER.en}, Resume`,
+    description: 'AI agents and LLM services. Education, skills, selected projects, research and awards on one page.',
     languages: { ko: '/resume', en: '/en/resume' },
   })
 }

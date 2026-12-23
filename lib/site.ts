@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://foxibu.is-a.dev'
 export const SITE_NAME = 'foxibu'
+/** 지원서를 보고 온 사람이 같은 사람인지 알 수 있게 이름을 함께 적는다 */
+export const OWNER = { ko: '김지환', en: 'Jihwan Kim' }
 /** 메신저·링크드인에 주소를 붙이면 보이는 카드(1200×630). 홈의 소개 카드와 같은 말을 쓴다. */
 export const ogImage = (en: boolean) => ({ url: en ? '/home/og-en.jpg' : '/home/og.jpg', width: 1200, height: 630 })
 

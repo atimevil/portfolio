@@ -14,7 +14,7 @@ export interface Spot {
 
 // 번들러가 따라가지 않게 주소를 변수로 둔다. 3D 코드는 public/room에 따로 두고 홈에서만 받는다.
 // 뒤의 번호는 public/room 파일들의 지문이다. 파일을 바꾸면 lib/__tests__/journey.test.ts가 새 번호를 알려 준다.
-export const ROOM_VERSION = '5ce19cd8'
+export const ROOM_VERSION = 'cb9d77d7'
 const SCRIPT = `/room/room.js?v=${ROOM_VERSION}`
 const THREE = '/room/three.module.min.js'
 
@@ -53,6 +53,11 @@ export default function Room({ spots, label }: { spots: Record<string, Spot>; la
 
   return (
     <>
+      {/* 방을 받는 몇 초 동안, 그리고 3D를 못 쓰는 브라우저에서 보일 첫 화면 사진 */}
+      <picture data-still>
+        <source media="(max-width: 800px)" srcSet={`/home/room-s.webp?v=${ROOM_VERSION}`} />
+        <img src={`/home/room.webp?v=${ROOM_VERSION}`} alt="" fetchPriority="high" />
+      </picture>
       <canvas ref={canvas} data-canvas role="img" aria-label={label} />
       <div ref={tip} data-tip-room aria-hidden="true" />
     </>

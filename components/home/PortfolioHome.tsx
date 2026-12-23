@@ -11,18 +11,20 @@ import { byYear, JOURNEY, monthLabel, SIDE, type Entry } from '@/lib/journey'
 import { MORE, PROPS, SCENES } from '@/lib/scenes'
 import { splitTitle } from '@/lib/projectCard'
 import { getSettings } from '@/lib/settings'
+import { OWNER, SITE_NAME } from '@/lib/site'
 import s from './journey.module.css'
 import r from './room.module.css'
 
 const UI = {
   ko: {
+    student: '컴퓨터공학과 4학년',
     intro: 'AI로 움직이는 서비스를 만들고, 직접 서버에 올려 운영합니다.',
     touch: ['만든 작품을 방에 넣어 두었습니다.', '방 안의 물건을 눌러 보세요.'],
     skip: '프로젝트 목록 보기',
     room: '여우가 앉아 있는 방. 바닥 트랙을 모형차가 돌고, 책상에는 모니터 두 대가, 벽에는 화면판과 상장이 있습니다.',
     awards: '상장과 상패',
     me: '소개와 이력서',
-    about: ['컴퓨터공학과 4학년입니다', '이론보다 실제로 해보며 이해하는 것을 좋아합니다.'],
+    about: ['컴퓨터공학과 4학년입니다', '2027년 2월에 졸업합니다. 이론보다 실제로 해보며 이해하는 것을 좋아합니다.'],
     more: '소개 보기',
     mail: '메일 보내기',
     live: '직접 써 보기',
@@ -42,13 +44,14 @@ const UI = {
     tab: '새 탭에서 열기',
   },
   en: {
+    student: 'Computer engineering',
     intro: 'I build services that run on AI and host them on my own server.',
     touch: ['My projects are in this room.', 'Pick anything in the room to open it.'],
     skip: 'See all projects',
     room: 'A room with a fox on a chair. A model car laps a track on the floor, two monitors sit on the desk, and a picture board and certificates hang on the wall.',
     awards: 'Awards',
     me: 'About me and resume',
-    about: ['I’m a fourth-year computer engineering student', 'I learn by doing, more than by reading theory.'],
+    about: ['I’m a fourth-year computer engineering student', 'I graduate in February 2027. I learn by doing, more than by reading theory.'],
     more: 'More about me',
     mail: 'Email me',
     live: 'Try it (Korean)',
@@ -127,7 +130,10 @@ export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
       <Room spots={spots} label={ui.room} />
 
       <section data-scene="hero" className={r.hero}>
-        <h1>foxibu</h1>
+        <h1>{SITE_NAME}</h1>
+        <p className={r.name}>
+          <b>{OWNER[locale]}</b> {ui.student}
+        </p>
         <p>{ui.intro}</p>
         <p className={r.touch}>
           <span>{ui.touch[0]}</span> {ui.touch[1]}

@@ -127,6 +127,9 @@ export function mount({ root, canvas, tip, spots }) {
     return t
   }
 
+  // 가장 큰 그림은 모형을 푸는 동안 함께 받는다. 차례로 받으면 방이 그만큼 늦게 뜬다
+  const walls = picture(`${DIR}room${canvas.clientWidth <= 800 ? '-s' : ''}.webp${V}`)
+
   function measure() {
     w = canvas.clientWidth
     h = canvas.clientHeight
@@ -265,7 +268,7 @@ export function mount({ root, canvas, tip, spots }) {
       cam.position.y -= look.y * 0.15
     }
     cam.lookAt(at)
-    if (small) cam.setViewOffset(w, h, 0, h * (0.2 - 0.32 * wide), w, h)
+    if (small) cam.setViewOffset(w, h, 0, h * (0.2 - 0.35 * wide), w, h)
     else cam.setViewOffset(w, h, -w * (0.16 + 0.04 * wide), 0, w, h)
 
     if (!calm) run += dt * 0.85
@@ -289,8 +292,8 @@ export function mount({ root, canvas, tip, spots }) {
     if (gone) return
     for (const o of group.children) {
       const [slot, ratio] = SCREENS[o.name] ?? []
-      const src = slot ? spots[slot]?.image : `${DIR}${o.name}${o.name === 'room' && canvas.clientWidth <= 800 ? '-s' : ''}.webp${V}`
-      o.material = new THREE.MeshBasicMaterial(src ? { map: picture(src, ratio) } : { color: '#20242b' })
+      const src = slot ? spots[slot]?.image : `${DIR}${o.name}.webp${V}`
+      o.material = new THREE.MeshBasicMaterial(src ? { map: o.name === 'room' ? walls : picture(src, ratio) } : { color: '#20242b' })
     }
     scene.add(group)
     ;[car, head, monitor] = ['car', 'head', 'screen_six'].map((n) => group.getObjectByName(n))
@@ -298,8 +301,7 @@ export function mount({ root, canvas, tip, spots }) {
     turn = head.rotation.y
     scene.add((under = shadow()))
     // 그림이 다 오기 전에는 검게 보이므로 가장 큰 방 그림을 받은 뒤 드러낸다
-    const { map } = group.getObjectByName('room').material
-    for (let i = 0; !gone && !map.image; i++) {
+    for (let i = 0; !gone && !walls.image; i++) {
       if (failed || i > 300) throw new Error('방 그림을 받지 못했습니다')
       await new Promise((r) => setTimeout(r, 50))
     }

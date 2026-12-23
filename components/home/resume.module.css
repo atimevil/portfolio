@@ -24,6 +24,10 @@
 .row { display: grid; grid-template-columns: 120px 1fr auto; gap: 16px; padding: 11px 0; border-bottom: 1px solid #dfe2e8; font-size: 17px; }
 .row time { color: #434955; font-variant-numeric: tabular-nums; }
 .row em { color: #2b2f38; font-style: normal; text-align: right; }
+.row.skill { grid-template-columns: 120px 1fr; }
+.row.skill > span:first-child { color: #434955; }
+.live { margin-left: 10px; font-size: 16px; font-weight: 400; }
+.links .paper { display: none; }
 .more { margin-top: 20px; }
 @media (max-width: 680px) {
   .page { padding-top: 20px; }
@@ -33,22 +37,27 @@
   .project img { width: 100%; }
   .row { grid-template-columns: 1fr; gap: 0; }
   .row em { text-align: left; }
+  .row.skill { grid-template-columns: 1fr; }
+  .live { margin-left: 0; }
 }
 @media print {
-  @page { size: A4; margin: 12mm 14mm; }
-  .root { min-height: 0; font-size: 9.6pt; line-height: 1.42; }
+  @page { size: A4; margin: 10mm 14mm; }
+  .root { min-height: 0; font-size: 9.4pt; line-height: 1.33; }
   .page { max-width: none; padding: 0; }
   .back, .pdf, .project img, .more { display: none; }
   .head { grid-template-columns: 1fr auto; margin-bottom: 10px; }
   .head h1 { font-size: 18pt; }
   .head p { margin-top: 4px; }
-  .page h2 { margin: 13px 0 2px; font-size: 11.5pt; }
-  .project { display: block; padding: 7px 0; }
+  .page h2 { margin: 9px 0 1px; font-size: 11pt; }
+  .project { display: block; padding: 3px 0 4px; }
   .project h3 { font-size: 10.8pt; }
-  .project h3 span, .project dl, .row, .links { font-size: 9.4pt; }
-  .project dl { gap: 1px 10px; margin-top: 3px; }
-  .row { grid-template-columns: 92px 1fr auto; padding: 3px 0; }
+  .project h3 span, .project dl, .row, .links { font-size: 9.2pt; }
+  .project dl { gap: 0 10px; margin-top: 2px; }
+  .row { grid-template-columns: 92px 1fr auto; padding: 0; border: 0; }
   .links { flex-direction: column; align-items: flex-end; gap: 1px; }
-  .links a[hreflang] { display: none; }
+  .links .screen { display: none; }
+  .links .paper { display: inline; }
+  .row.skill { grid-template-columns: 92px 1fr; }
+  .live { font-size: 9.2pt; }
   .root a { text-decoration: none; }
 }

@@ -3,14 +3,14 @@ export const dynamic = 'force-dynamic'
 import { redirect } from 'next/navigation'
 import PortfolioHome from '@/components/home/PortfolioHome'
 import { getSettings } from '@/lib/settings'
-import { buildPageMetadata } from '@/lib/site'
+import { buildPageMetadata, OWNER } from '@/lib/site'
 
 export function generateMetadata() {
   const { profile } = getSettings()
   const name = profile.name?.trim() || 'Portfolio'
   return buildPageMetadata({
     path: '/en',
-    title: `${name} — AI agents and LLM services`,
+    title: `${OWNER.en} (${name}), AI agents and LLM services`,
     description: 'Fourth-year computer engineering student. I host what I build on my own server. See my projects, awards and resume.',
     absoluteTitle: true,
     languages: { ko: '/', en: '/en' },

@@ -3,6 +3,7 @@ import type { SiteSettings } from '@/types'
 import { cleanEmail } from '@/lib/email'
 import { githubHandle } from '@/lib/github'
 import type { Locale } from '@/lib/i18n'
+import { OWNER } from '@/lib/site'
 
 interface Props {
   profile: SiteSettings['profile']
@@ -31,7 +32,7 @@ export default function ProfileHeader({ profile, locale = 'ko' }: Props) {
           {avatarSrc && <img src={avatarSrc} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-full bg-surface object-cover" />}
           <div>
             <h1>{profile.name}</h1>
-            {affiliation && <p className="mt-1 text-sm">{affiliation}</p>}
+            <p className="mt-1 text-sm">{[OWNER[locale], affiliation].filter(Boolean).join(', ')}</p>
           </div>
         </div>
         {description && (

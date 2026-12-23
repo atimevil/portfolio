@@ -78,7 +78,8 @@ export const OTHER: Row[] = [
   { when: '2026.11', name: { ko: '자이카 자율주행', en: 'Xycar Autonomous Driving' }, note: { ko: '영상 처리와 AI 모델로 5바퀴 완주, 3인 팀 팀장', en: 'Five laps with image processing and an AI model, lead of three' }, slug: 'xycar-autonomous' },
   { when: '2026.10~', name: { ko: '청년주택 지도', en: 'Youth Housing Map' }, note: { ko: '전국 공고를 매일 자동 수집, 운영 중', en: 'Collects listings daily, still running' }, href: '/house' },
   { when: '2026.09', name: same('VOCAB CURATOR'), note: { ko: 'LLM 단어장 서비스, MABC 2026 결선', en: 'LLM vocabulary service, MABC 2026 finalist' }, slug: 'vocab-curator' },
-  { when: '2025.09~11', name: same('CTF-Solver'), note: { ko: '보안 도구 MCP 서버, GitHub 스타 80개 이상', en: 'MCP server for security tools, 80+ GitHub stars' }, slug: 'ctf-solver' },
+  { when: '2025.09~11', name: same('CTF-Solver'), note: { ko: '보안 도구 MCP 서버, GitHub 스타 85개 이상', en: 'MCP server for security tools, 85+ GitHub stars' }, slug: 'ctf-solver' },
+  { when: '2024.07~08', name: same('PALLOW'), note: { ko: '친구 추천 서비스, Spring Boot 백엔드, 5인 팀 팀장', en: 'Friend recommendation, Spring Boot backend, lead of five' }, slug: 'pallow' },
 ]
 
 const GOLD: Text = { ko: '금상', en: 'Gold Award' }
@@ -94,7 +95,7 @@ const AWARDS: Row[] = [
   { when: '2026.09', name: { ko: 'AI Pilot Top Gun Challenge (KAI 사장상)', en: 'AI Pilot Top Gun Challenge (KAI President’s Award)' }, note: HONORABLE },
   { when: '2026.08', name: { ko: '호남권 SW중심대학 LLM 해커톤', en: 'Honam SW Universities LLM Hackathon' }, note: EXCELLENCE },
   { when: '2025.10~11', name: { ko: 'SW중심대학 AI 챌린지', en: 'SW University AI Challenge' }, note: TOP },
-  { when: '2025.04', name: { ko: '제5회 미래와 소프트웨어 공모전', en: '5th Future and Software Contest' }, note: EXCELLENCE },
+  { when: '2025.04', name: { ko: '제5회 미래와 소프트웨어 정보보안 공모전', en: '5th Future & Software Security Contest' }, note: EXCELLENCE },
 ]
 
 const RESEARCH: Row[] = [

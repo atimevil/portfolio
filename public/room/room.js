@@ -109,7 +109,10 @@ export function mount({ root, canvas, tip, spots }) {
   let begun = 0
   let still = 0 // 움직임 줄이기일 때 화면이 바뀐 뒤 몇 장만 더 그린다
 
+  const coming = [] // 받는 중인 그림들
   const picture = (src, ratio) => {
+    let done
+    coming.push(new Promise((r) => (done = r)))
     const t = loader.load(
       src,
       ({ image }) => {
@@ -118,9 +121,10 @@ export function mount({ root, canvas, tip, spots }) {
         const k = ratio ? image.width / image.height / ratio : 1
         if (k > 1) t.offset.x = (1 - (t.repeat.x = 1 / k)) / 2
         else t.repeat.y = k
+        done()
       },
       undefined,
-      () => (failed ||= !ratio), // 화면 사진은 없어도 되지만 구운 그림이 없으면 방을 접는다
+      () => done((failed ||= !ratio)), // 화면 사진은 없어도 되지만 구운 그림이 없으면 방을 접는다
     )
     t.colorSpace = THREE.SRGBColorSpace
     t.flipY = false
@@ -301,18 +305,17 @@ export function mount({ root, canvas, tip, spots }) {
     fox = [head, group.getObjectByName('body')]
     turn = head.rotation.y
     scene.add((under = shadow()))
-    // 그림이 다 오기 전에는 검게 보이므로 가장 큰 방 그림을 받은 뒤 드러낸다
-    for (let i = 0; !gone && !walls.image; i++) {
-      if (failed || i > 300) throw new Error('방 그림을 받지 못했습니다')
-      await new Promise((r) => setTimeout(r, 50))
-    }
+    // 그림이 하나라도 덜 오면 그 물건이 검게 보인다. 그동안은 사진이 보이니 다 받은 뒤에 드러낸다
+    await Promise.race([Promise.all(coming), new Promise((r) => setTimeout(r, 15000))])
+    if (!gone && (failed || !walls.image)) throw new Error('방 그림을 받지 못했습니다')
     if (gone) return
     resize.observe(canvas)
     resize.observe(root)
     measure()
     begun = performance.now()
     raf = requestAnimationFrame(frame)
-    root.dataset.room = 'on'
+    // 첫 장을 그린 다음에 드러낸다(그림을 그래픽 카드에 올리느라 첫 장이 오래 걸리는 기기가 있다)
+    requestAnimationFrame(() => gone || (root.dataset.room = 'on'))
   })
 
   const stop = () => {

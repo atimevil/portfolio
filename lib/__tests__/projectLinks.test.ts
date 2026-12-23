@@ -7,6 +7,7 @@ const base = { id: 'p1', type: 'project', year: '2026', title: 't' } as Portfoli
 describe('projectLinks', () => {
   it('예시판은 사이트가 아니라 예시 화면이라고 부른다', () => {
     expect(projectLinks({ ...base, link: '/vocab' }, 'ko')[0].label).toBe('예시 화면')
+    expect(projectLinks({ ...base, link: '/insight' }, 'en')[0].label).toBe('Demo (Korean)')
     expect(projectLinks({ ...base, link: '/farm' }, 'ko')[0].label).toBe('사이트')
   })
 

@@ -20,6 +20,8 @@ const nextConfig = {
       { source: '/campus', destination: '/campus/index.html', permanent: false },
       { source: '/farm', destination: '/farm/index.html', permanent: false },
       { source: '/vocab', destination: '/vocab/index.html', permanent: false },
+      { source: '/insight', destination: '/insight/index.html', permanent: false },
+      { source: '/ipod', destination: '/ipod/index.html', permanent: false },
       { source: '/work', destination: '/about', permanent: false },
       { source: '/en/work', destination: '/en/about', permanent: false },
     ]
@@ -43,7 +45,7 @@ const nextConfig = {
       // 홈 바탕화면의 창 안에 띄우는 정적 페이지. 이 사이트 안에서만 iframe을 허용한다(다른 사이트는 여전히 막힌다).
       // 같은 헤더는 뒤에 적은 값이 이긴다.
       {
-        source: '/:app(house|campus|farm|vocab)/:path*',
+        source: '/:app(house|campus|farm|vocab|insight|ipod)/:path*',
         headers: [
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" },

@@ -1,30 +1,32 @@
 ---
 name: foxibu
-description: A plain page and a timeline of what was done; the interface stays neutral so the work carries the color.
+description: A 3D room whose objects are the projects, on warm paper; every other page keeps the same cream and sky.
 colors:
-  night-ground: "#0a0a0a"
-  night-tile: "#111111"
-  night-surface: "#1a1a1a"
-  night-rule: "#262626"
-  night-ink: "#ededed"
-  night-ink-secondary: "#b8b8b8"
-  night-ink-muted: "#a0a0a0"
+  night-ground: "#1a1613"
+  night-tile: "#231e1a"
+  night-surface: "#2d2621"
+  night-rule: "#3d342d"
+  night-ink: "#f4eade"
+  night-ink-secondary: "#cfc2b3"
+  night-ink-muted: "#b1a294"
   night-ink-max: "#ffffff"
   night-polaroid: "#1c1c1c"
   night-tape: "rgba(214, 204, 172, 0.30)"
-  paper-ground: "#ffffff"
-  paper-tile: "#fafafa"
-  paper-surface: "#f5f5f5"
-  paper-rule: "#ebebeb"
-  sumi-ink: "#171717"
-  sumi-ink-secondary: "#3f3f3f"
-  sumi-ink-muted: "#595959"
+  paper-ground: "#fff8ee"
+  paper-tile: "#fffdf9"
+  paper-surface: "#f9ecdb"
+  paper-rule: "#ecdcc7"
+  sumi-ink: "#2b211c"
+  sumi-ink-secondary: "#4d4038"
+  sumi-ink-muted: "#6b5b50"
   sumi-ink-max: "#000000"
   paper-tape: "rgba(226, 216, 186, 0.78)"
-  prize-ink: "#7a4b00"
-  prize-ground: "#fbf0d9"
-  prize-ink-dark: "#f2cf87"
-  prize-ground-dark: "#33270f"
+  prize-ink: "#6b3f00"
+  prize-ground: "#fbdca0"
+  prize-ink-dark: "#f7d391"
+  prize-ground-dark: "#4a3410"
+  sky: "#cddde7"
+  sky-dark: "#23313b"
   code-slate: "#1e293b"
   admin-danger: "#ef4444"
 typography:
@@ -159,7 +161,7 @@ components:
   nav-bar:
     backgroundColor: "{colors.paper-ground}"
     textColor: "{colors.sumi-ink-secondary}"
-    height: "48px"
+    height: "56px"
   prize:
     backgroundColor: "{colors.prize-ground}"
     textColor: "{colors.prize-ink}"
@@ -171,26 +173,21 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Quiet Evidence Board"**
+**Creative North Star: "The Fox's Room"**
 
-A board of evidence set out in a quiet vitrine, labeled like a lab notebook. Each tile holds one checkable result: a project with its outcome and role, a named award, a looping competition clip. The interface itself is a neutral case of graded grays so the work (video, architecture figures, numbers) is the only thing with color or motion. Dates, years, and small labels are set in a monospace face, the way a notebook records when something was tried.
-
-Density is low and calm. Every page is a plain ground with no wallpaper or window frame. The home page is a timeline whose line titles say what was done; awards sit next to that work instead of in a gallery of certificates. Light is the default; dark is the same system inverted, kept only for visitors who choose it with the switch. Everything is flat and bordered rather than lifted. The one deliberate exception is the gallery, which keeps warm paper, masking tape, and tilted polaroids because it is a personal scrapbook, not part of the pitch. Entering the gallery fades the whole page (header included) to a kraft-paper ground in both themes over 0.6s, and leaving fades back; without its own ground the polaroids sank into black (dark) or white (light).
-
-Components are calm and precise: thin rules, no shadows at rest, hover darkens a border or a word instead of moving anything.
+The home page is one small 3D room, modeled for this site. The fox from the logo sits in it, and the things around the fox are the projects: a model car laps the track on the floor, two monitors and a wall board show real screens, trophies and certificates lead to the full list. Scrolling moves the camera to one object at a time and puts a short card beside it. The room is the only decoration on the site; every other page is plain warm paper that borrows at most one object from it.
 
 **Key Characteristics:**
-- Achromatic gray ramp (Vercel-style steps); the accent is the ink color itself.
+- One room, one object per screen, one short card per object.
+- Cream paper, brown ink, and a sky blue that appears only behind the room and its objects.
 - Light by default; dark only when the visitor chooses it.
-- One plain ground per page, opened by a title row (`.page-bar`).
-- Rounded bordered tiles (16px) on a 2-column / 4-column bento grid.
+- All text and links are server-rendered HTML above the canvas; without WebGL the page is the same cards on a plain ground.
 - IBM Plex Sans KR at two weights; IBM Plex Mono for years, dates, and labels.
-- Color and motion come only from the work: muted looping clips, figures, photos.
-- Gallery is the single warm, tactile exception.
+- Gallery keeps its own kraft paper, tape, and tilted polaroids.
 
 ## Colors
 
-A strictly achromatic ramp in two mirrored sets (paper/sumi for the default light theme, night for dark); the only hues on the site belong to content, the gallery's tape, and the code-block slate.
+A warm ramp in two mirrored sets (paper/sumi for the default light theme, night for dark), plus one sky blue (`--color-sky`) used only as the ground behind the room and the objects taken from it (`.sky-head`).
 
 ### Primary
 - **Night Ink / Sumi Ink** (`night-ink`, `sumi-ink`): body text, headings, and also the accent. Active nav links, primary pills, filter selection, blockquote and callout rules all use the ink color, so emphasis comes from weight, an arrow (↗, →), or inversion, never from a hue. Hover goes one step further to pure white (`night-ink-max`) or pure black (`sumi-ink-max`).
@@ -241,7 +238,9 @@ A strictly achromatic ramp in two mirrored sets (paper/sumi for the default ligh
 
 ## Layout
 
-The home page is a timeline (`components/home/PortfolioHome.tsx`, copy in `lib/journey.ts`), grouped by the year each thing ended. A line reads: months, a one-sentence title saying what was done, the name, the role and contest, and the award. Works with a story are main works: larger title, a thumbnail, and a line that opens (native `details`). Other lines never open; if a detail page exists, the title links to it. An opened line shows the picture and three labeled parts, stuck, did, result; a live site loads in an iframe only when asked for, and in a new tab below 801px. Personal projects are listed at the end. Activities marked for home and projects added in the admin but missing from `lib/journey.ts` are filled in from their registered text. `/resume` is a one-page resume that prints to a single A4 sheet and carries its own menu, so the shared header and footer are hidden there (`.bare-page`).
+The home page (`components/home/PortfolioHome.tsx`) has three parts. First the room: `lib/scenes.ts` says which project sits in which place (`floor`, `left`, `right`, `wall`) with its short text, and `public/room/room.js` draws it. The monitors and the wall take the project's own screenshot, so swapping a project means editing that list. Then "More projects", six picture cards (`MORE` in the same file). Last, "Show everything", a closed `details` holding the timeline from `lib/journey.ts`, grouped by the year each thing ended; lines with a story open to show the picture and stuck, did, result.
+
+The room is baked: Blender (`scripts/room/room.py`) renders the light into textures, so the page draws flat textures with no lights or shadows at run time. Phones get a smaller texture. The dogfight clip loads only when the camera gets near its monitor, and drawing stops once the list covers the room. With reduced motion the camera cuts between objects, the car stands still, and no clip plays.
 
 Content pages are wrapped in `.site-shell` with a 17.5px root size: max-width 72rem (`max-w-6xl`; posts 52rem; home 70rem) and a `.page-bar` row on top holding the title or the breadcrumb. Detail pages are a single column: breadcrumb, a header closed by a 1px rule, then figures and video at full content width, with reading text capped near 68ch. The sticky header is 48px; skip-link targets get a 4rem scroll margin.
 
@@ -249,7 +248,7 @@ Breakpoints are Tailwind defaults (640 / 768 / 1024 / 1280). Layout must hold at
 
 ## Elevation & Depth
 
-Flat by default. Depth is tonal: ground → tile (one gray step) → surface (another step), separated by 1px rules. The sticky header is opaque. Shadows appear only on things that float above the page (modal, dropdown/search menus, the theme toggle knob) and on gallery polaroids.
+Flat by default. Depth is tonal: ground → tile (one step) → surface (another step), separated by 1px rules. The sticky header is opaque. Shadows appear only on things that float above the page (modal, dropdown/search menus, the theme toggle knob) and on gallery polaroids.
 
 ### Shadow Vocabulary
 - **Polaroid** (`box-shadow: 0 1px 2px rgba(60,45,20,0.12), 0 10px 26px rgba(60,45,20,0.16)`): gallery photo cards only, a warm shadow for the kraft-paper ground.
@@ -269,7 +268,7 @@ Calm and precise; color inversion carries the emphasis.
 - **Shape:** gently rounded (6px).
 - **Primary:** ink background, ground-colored text, 8px × 16px, 600 weight.
 - **Hover / Focus:** background steps to max ink; focus shows a 2px ink ring.
-- **Secondary:** transparent with a 1px rule border; hover fills with the surface gray.
+- **Secondary:** transparent with a 1px rule border; hover fills with the surface tone.
 - **Danger:** red, admin only.
 
 ### Contact Pills
@@ -283,18 +282,18 @@ Calm and precise; color inversion carries the emphasis.
 
 ### Cards / Containers (Tiles)
 - **Corner Style:** 16px.
-- **Background:** tile gray; inner wells use surface gray.
+- **Background:** tile tone; inner wells use surface tone.
 - **Shadow Strategy:** none (see The Flat Tile Rule).
 - **Border:** 1px rule; linked tiles turn the border to ink on hover and show a 2px ink focus ring.
 - **Internal Padding:** 20–24px.
-- **Project card (/about):** 16:9 picture (`ProjectThumb`: screenshot, else icon; diagrams are unreadable at card size), name with mono year, the result line (600), one or two plain sentences, then role or stack. Result and role come from the registered item; the sentences and pictures come from `lib/desktop.ts`, shared with the home windows.
+- **Project card (/about):** 16:9 picture (`ProjectThumb`: screenshot, else icon; diagrams are unreadable at card size), name with mono year, the result line (600), one or two plain sentences, then role or stack. Result and role come from the registered item; the sentences and pictures come from `lib/apps.ts`, shared with the home cards.
 
 ### Inputs / Fields
 - **Style:** 1px rule border, ground background, 6px corners, 12px text, muted placeholder, an inline submit icon button on the right.
 - **Focus:** border turns ink; no glow.
 
 ### Navigation
-Sticky 48px bar, opaque and full width like the home menu. Wordmark "foxibu" beside the icon (inverted in dark), then the links on the left; hover to primary; the active link is 600 in ink. The language link ("English" / "한국어") and the theme switch sit at the right. Below 768px the links collapse into a menu with 44px rows.
+Sticky 56px bar. The icon and wordmark are at the left; the links, language link, and theme switch sit in one bordered pill at the right. Over the room the bar is transparent and shows only the icon; it turns to paper when the list begins. Below 768px the links collapse into a menu with 44px rows.
 
 ### Prose
 Headings in ink, links underlined at 40% ink with a 3px offset (solid on hover), inline code on the accent-soft wash, blockquotes and callouts with a 3px ink left rule, toggles as bordered `<details>` with a rotating ▸.
@@ -302,7 +301,7 @@ Headings in ink, links underlined at 40% ink with a 3px offset (solid on hover),
 ## Do's and Don'ts
 
 ### Do:
-- **Do** take every color from the gray ramp tokens; let videos, figures, and photos supply hue.
+- **Do** take every color from the warm ramp tokens; let videos, figures, and photos supply hue.
 - **Do** keep light as the default and test both themes, including Samsung Internet's forced dark.
 - **Do** mark interactive emphasis with inversion, an arrow (↗ / →), 600 weight, or an ink border.
 - **Do** set years, dates, and tile labels in IBM Plex Mono at 12px muted.
@@ -310,7 +309,7 @@ Headings in ink, links underlined at 40% ink with a 3px offset (solid on hover),
 - **Do** keep touch targets at least 40–44px for primary links and 24px for inline ones.
 
 ### Don't:
-- **Don't** introduce a brand hue or colored tiles; earlier purple record tiles were deliberately removed.
+- **Don't** use the sky blue anywhere except behind the room and its objects, and don't add another hue.
 - **Don't** request a third Plex Sans KR weight or rely on 700/800 to differ from 600.
 - **Don't** add shadows or lift-on-hover to tiles or cards.
 - **Don't** carry the gallery's paper, tape, or tilt into any other page.

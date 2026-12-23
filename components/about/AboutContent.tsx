@@ -26,11 +26,7 @@ export default function AboutContent({ locale = 'ko' }: { locale?: Locale }) {
 
   return (
     <main id="main" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
-      <header className="page-bar">
-        <h1>{t(locale, 'about')}</h1>
-      </header>
-
-      <ProfileHeader profile={profile} locale={locale} headingLevel={2} />
+      <ProfileHeader profile={profile} locale={locale} />
 
       {projects.length > 0 && (
         <section id="projects" className="scroll-mt-24">

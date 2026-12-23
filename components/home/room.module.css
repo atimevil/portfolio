@@ -1,0 +1,45 @@
+.room { position: relative; flex: 1; outline: none; background: var(--color-sky); }
+.room > canvas { position: fixed; inset: 0; width: 100%; height: 100lvh; opacity: 0; touch-action: pan-y; transition: opacity 0.5s; }
+.room[data-room='on'] > canvas { opacity: 1; }
+.room > [data-tip-room] { position: fixed; z-index: 30; top: 0; left: 0; padding: 5px 12px; border-radius: 8px; background: var(--color-accent); color: var(--color-bg); font-size: 0.9rem; white-space: nowrap; opacity: 0; pointer-events: none; }
+.room > [data-tip-room][data-on='1'] { opacity: 1; }
+/* 글이 없는 자리는 뒤의 방을 누를 수 있게 비워 둔다 */
+.hero, .stop { position: relative; padding: 0 max(20px, 4vw); }
+.hero { display: flex; min-height: 100svh; flex-direction: column; justify-content: center; }
+.hero h1 { font-size: clamp(3.4rem, 8.2vw, 7.6rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
+.hero > p { max-width: 20em; margin-top: 22px; font-size: 1.25rem; line-height: 1.55; }
+.hero > .touch { margin-top: 12px; color: var(--color-text-secondary); font-size: 1rem; }
+.hero > .links { margin-top: 24px; width: fit-content; }
+.stop { display: flex; align-items: center; min-height: 150svh; }
+.card { width: min(clamp(330px, 27vw, 430px), 100%); padding: 24px 26px 16px; border-radius: 16px; background: var(--color-bg-secondary); }
+.card h2 { font-size: 1.65rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.03em; text-wrap: balance; }
+.who { margin: 8px 0 16px; color: var(--color-text-secondary); }
+.who > b { margin-right: 0.3em; color: var(--color-text-primary); font-weight: 600; }
+.who > span { margin-left: 0.5em; }
+.card dl { display: grid; gap: 10px; }
+.card dt { color: var(--color-text-muted); font-size: 0.86rem; }
+.card dd { margin: 0; line-height: 1.55; }
+.card dl > div:last-child dd { font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.card .links { margin-top: 10px; }
+.list { position: relative; z-index: 1; border-radius: 28px 28px 0 0; background: var(--color-bg); scroll-margin-top: 0; }
+
+/* 3D를 못 쓰면 장면 사이 빈 높이를 없애고 글만 잇는다 */
+.room[data-room='off'] > canvas { display: none; }
+.room[data-room='off'] .hero { min-height: 70svh; }
+.room[data-room='off'] .stop { min-height: 0; padding-bottom: 24px; }
+
+@media (max-width: 800px) {
+  .hero { justify-content: flex-start; padding-top: 74px; }
+  .hero > p { margin-top: 12px; font-size: 1.1rem; }
+  .hero > .touch { display: none; }
+  .hero > .links { margin-top: 14px; }
+  .stop { align-items: flex-end; padding-bottom: 18px; }
+  .card { width: 100%; padding: 18px 18px 8px; }
+  .card h2 { font-size: 1.3rem; }
+  .who { margin: 4px 0 10px; }
+  .card dl { gap: 6px; font-size: 0.95rem; }
+  .card .links { margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .room > canvas { transition: none; } }
+@media print { .room > canvas { display: none; } .hero, .stop { min-height: 0; } }

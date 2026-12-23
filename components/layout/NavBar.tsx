@@ -95,6 +95,7 @@ export default function NavBar({ isAdmin = false, navVisibility, locale = 'ko' }
     isActive(pathname, href)
       ? 'text-sm font-semibold text-accent'
       : 'text-sm text-text-secondary hover:text-text-primary transition-colors'
+  const pillClass = 'flex min-h-[36px] items-center rounded-lg px-3 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
 
   const localeToggle = (
     <Link
@@ -114,22 +115,22 @@ export default function NavBar({ isAdmin = false, navVisibility, locale = 'ko' }
       >
         {isEn ? 'Skip to content' : '본문으로 건너뛰기'}
       </a>
-      <nav aria-label={isEn ? 'Main' : '주 메뉴'} className="flex h-12 items-center justify-between gap-7 px-4">
+      <nav aria-label={isEn ? 'Main' : '주 메뉴'} className="flex h-14 items-center justify-between gap-4 px-4">
         <Link
           href={isEn ? '/en' : '/'}
           className="inline-flex h-11 items-center gap-2 rounded-sm font-semibold text-base tracking-tight text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <img src="/icon.svg" alt="" width={28} height={28} className="rounded-md dark:invert" />
-          <span>fo<span className="text-accent">xi</span>bu</span>
+          <span className="wordmark">fo<span className="text-accent">xi</span>bu</span>
         </Link>
 
-        <div className="hidden flex-1 items-center gap-6 md:flex">
+        <div className="nav-pill hidden items-center gap-1 rounded-xl border border-border bg-bg-secondary p-1 md:flex">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className={linkClass(link.href)}>
+            <Link key={link.href} href={link.href} aria-current={isActive(pathname, link.href) ? 'page' : undefined} className={`${pillClass} ${linkClass(link.href)}`}>
               {linkLabel(link)}
             </Link>
           ))}
-          <span className="ml-auto inline-flex items-center gap-4">
+          <span className="inline-flex items-center gap-3 px-3">
             {localeToggle}
             <ThemeToggle locale={locale} />
           </span>
@@ -140,7 +141,7 @@ export default function NavBar({ isAdmin = false, navVisibility, locale = 'ko' }
         <button
           ref={menuButton}
           type="button"
-          className="md:hidden -mr-2 inline-flex h-11 w-11 items-center justify-center text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="md:hidden rounded-xl border border-border bg-bg-secondary inline-flex h-11 w-11 items-center justify-center text-text-secondary transition-colors hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={isEn ? 'Menu' : '메뉴'}
           aria-expanded={menuOpen}

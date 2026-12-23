@@ -1,10 +1,12 @@
-import { existsSync } from 'fs'
+import { existsSync, readFileSync } from 'fs'
 import path from 'path'
+import { gunzipSync } from 'zlib'
 import { describe, expect, it } from 'vitest'
 import nextConfig from '@/next.config.mjs'
 import { appCard } from '@/lib/apps'
 import { getItems, getProjectBySlug, getProjects, projectSlug } from '@/lib/items'
 import { byYear, JOURNEY, monthLabel, SIDE } from '@/lib/journey'
+import { MORE, PROPS, SCENES } from '@/lib/scenes'
 
 const inPublic = (src: string) => existsSync(path.join(process.cwd(), 'public', src))
 
@@ -49,5 +51,32 @@ describe('홈 연표', () => {
     expect(value('/(.*)', 'X-Frame-Options')).toBe('DENY')
     expect(value('/:app(house|campus|farm|vocab|insight|ipod)/:path*', 'X-Frame-Options')).toBe('SAMEORIGIN')
     expect(value('/:app(house|campus|farm|vocab|insight|ipod)/:path*', 'Content-Security-Policy')).toContain("frame-ancestors 'self'")
+  })
+})
+
+describe('홈의 3D 방', () => {
+  const script = readFileSync(path.join(process.cwd(), 'public/room/room.js'), 'utf8')
+
+  it('작품 자리가 겹치지 않고, 카메라와 누를 자리가 모두 있다', () => {
+    const slots = SCENES.map((x) => x.slot)
+    expect(new Set(slots).size).toBe(slots.length)
+    for (const id of [...slots, 'fox', 'hero']) expect(script, id).toMatch(new RegExp(`\\b${id}: \\{ eye:`))
+    for (const id of [...slots, 'fox', 'list', ...PROPS.map((p) => p.id)]) expect(script, id).toContain(`['${id}', [`)
+  })
+
+  it('작품마다 연표의 기록과 걸어 둘 그림이 있고, 카드로 또 나오지 않는다', () => {
+    for (const x of SCENES) expect(x.entry?.image && x.entry.team && x.title.en && x.result.en, x.slot).toBeTruthy()
+    const known = [...JOURNEY, ...SIDE].map((e) => e.slug)
+    for (const slug of MORE) expect(known, slug).toContain(slug)
+    expect(SCENES.map((x) => x.entry.slug).filter((x) => x && MORE.includes(x))).toEqual([])
+  })
+
+  it('3D 파일이 모두 있고 모형 파일이 온전하다', () => {
+    for (const f of ['three.module.min.js', 'room.webp', 'room-s.webp', 'body.webp', 'head.webp', 'car.webp', 's-fox.webp', 's-books.webp', 's-car.webp']) expect(inPublic(`room/${f}`), f).toBe(true)
+    const buf = gunzipSync(readFileSync(path.join(process.cwd(), 'public/room/room.bin.gz')))
+    const size = buf.readUInt32LE(0)
+    const meshes: { name: string; n: number; i: number; idx: number; wide: boolean }[] = JSON.parse(buf.subarray(4, 4 + size).toString())
+    expect(meshes.map((m) => m.name).sort()).toEqual(['board', 'body', 'car', 'head', 'room', 'screen_contalk', 'screen_six'])
+    for (const m of meshes) expect(4 + size + m.idx + m.i * (m.wide ? 4 : 2), m.name).toBeLessThanOrEqual(buf.length)
   })
 })

@@ -24,13 +24,7 @@ export interface BlogHomeSearchParams {
  * 홈(/)은 포트폴리오라 여기에 프로필이나 작업 목록은 없다. 이 페이지는 글만 다룬다.
  * 글 본문은 번역하지 않으므로 목록 자체는 ko/en이 동일하다.
  */
-export default async function BlogHome({
-  searchParams,
-  locale = 'ko',
-}: {
-  searchParams: BlogHomeSearchParams
-  locale?: Locale
-}) {
+export default async function BlogHome({ searchParams, locale = 'ko' }: { searchParams: BlogHomeSearchParams; locale?: Locale }) {
   const tag = searchParams.tag?.trim()
   const category = mergedCategory(searchParams.category?.trim())
   const q = searchParams.q?.trim()
@@ -62,7 +56,7 @@ export default async function BlogHome({
         p.excerpt?.toLowerCase().includes(needle) ||
         p.tags?.some((tagName) => tagName.toLowerCase().includes(needle)) ||
         // 본문도 찾는다(예전엔 제목·요약·태그만 봐서 본문에만 나오는 낱말은 0건이었다). 검색할 때만 돈다.
-        stripMarkdown(p.content).toLowerCase().includes(needle)
+        stripMarkdown(p.content).toLowerCase().includes(needle),
     )
   }
 
@@ -85,7 +79,7 @@ export default async function BlogHome({
 
   return (
     <main id="main" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
-      <header className="page-bar">
+      <header className={filtering ? 'page-bar' : 'sky-head'}>
         {filtering ? (
           <div className="flex flex-1 flex-wrap items-center gap-3">
             <h1>{filterHeading}</h1>
@@ -98,40 +92,28 @@ export default async function BlogHome({
             </Link>
           </div>
         ) : (
-          <div className="flex flex-1 flex-wrap items-baseline justify-between gap-2">
-            <h1>{t(locale, 'writing')}</h1>
-            {/* 글 본문은 번역하지 않으므로 영문 방문자에게 한국어 글임을 미리 알린다 */}
-            <span className="text-sm text-text-muted">
-              {locale === 'en' ? t(locale, 'postsInKorean') : `${allPosts.length}${t(locale, 'count')}`}
-            </span>
-          </div>
+          <>
+            <div>
+              <h1>{t(locale, 'writing')}</h1>
+              {/* 글 본문은 번역하지 않으므로 영문 방문자에게 한국어 글임을 미리 알린다 */}
+              <p className="mt-1">{locale === 'en' ? t(locale, 'postsInKorean') : `${allPosts.length}${t(locale, 'count')}`}</p>
+            </div>
+            <img src="/room/s-books.webp" alt="" width={420} height={305} className="mb-4 h-auto w-32 sm:w-44" />
+          </>
         )}
       </header>
 
       <section>
-
         {/* 칩과 검색창을 한 줄에 두면 칩이 줄어들지 않아 검색창을 덮는다. 줄을 나눈다. */}
         <div className="mb-4 flex flex-col gap-3">
-          <CategoryFilter
-            categories={categories}
-            activeCategory={category}
-            extraParams={extraParams}
-            totalCount={allPosts.length}
-            locale={locale}
-          />
+          <CategoryFilter categories={categories} activeCategory={category} extraParams={extraParams} totalCount={allPosts.length} locale={locale} />
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            <SearchBox
-              initialQuery={q}
-              extraParams={{ category, tag, perPage: extraParams.perPage }}
-              locale={locale}
-            />
+            <SearchBox initialQuery={q} extraParams={{ category, tag, perPage: extraParams.perPage }} locale={locale} />
           </div>
         </div>
 
         {pagePosts.length === 0 ? (
-          <p className="text-text-muted py-16 text-center text-sm">
-            {filtering ? t(locale, 'noMatch') : t(locale, 'noPosts')}
-          </p>
+          <p className="text-text-muted py-16 text-center text-sm">{filtering ? t(locale, 'noMatch') : t(locale, 'noPosts')}</p>
         ) : (
           // 목록은 본문을 안 쓴다. 그대로 넘기면 클라이언트 컴포넌트라 글 10개 본문이 페이지에 실려 간다
           <BlogViews posts={pagePosts.map((p) => ({ ...p, content: '' }))} locale={locale} />

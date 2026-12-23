@@ -1,46 +1,76 @@
 import Link from 'next/link'
 import LiveFrame from '@/components/home/LiveFrame'
+import Room, { type Spot } from '@/components/home/Room'
+import ProjectThumb from '@/components/about/ProjectThumb'
 import LoopVideo from '@/components/work/LoopVideo'
+import { appCard } from '@/lib/apps'
 import { cleanEmail } from '@/lib/email'
 import { localized, t, type Locale } from '@/lib/i18n'
 import { getOrderedProjects, getProjectBySlug, getTimeline, projectSlug } from '@/lib/items'
 import { byYear, JOURNEY, monthLabel, SIDE, type Entry } from '@/lib/journey'
+import { MORE, PROPS, SCENES } from '@/lib/scenes'
 import { splitTitle } from '@/lib/projectCard'
 import { getSettings } from '@/lib/settings'
 import s from './journey.module.css'
+import r from './room.module.css'
 
 const UI = {
   ko: {
-    title: '언제 무엇을 맡아 어떻게 풀었는지 적어 둡니다',
-    intro: '컴퓨터공학과 4학년 foxibu입니다. AI로 움직이는 서비스를 만들고, 직접 서버에 올려 운영합니다.',
-    hint: '화살표가 있는 줄을 누르면 화면과 과정이 열립니다.',
+    intro: 'AI로 움직이는 서비스를 만들고, 직접 서버에 올려 운영합니다.',
+    touch: ['방 안에 만든 작품을 넣어 두었습니다.', '물건을 눌러 보세요.'],
+    skip: '프로젝트 목록 보기',
+    room: '여우가 앉아 있는 방. 바닥 트랙을 모형차가 돌고, 책상에는 모니터 두 대가, 벽에는 지도판과 상장이 있습니다.',
+    awards: '상장과 상패',
+    me: '소개와 이력서',
+    about: ['컴퓨터공학과 4학년입니다', '이론보다 실제로 해보며 이해하는 것을 좋아합니다.'],
+    more: '소개 보기',
+    mail: '메일 보내기',
+    live: '직접 써 보기',
+    running: '운영 중',
+    others: '그 밖의 프로젝트',
+    all: '모두 보기',
+    allHint: '수상과 활동까지 연도별로 적어 두었습니다.',
     resume: '이력서 보기',
     stuck: '막힌 점',
     did: '한 일',
     result: '결과',
     detail: '자세히 읽기',
-    side: '그 밖에 만든 것',
+    side: '따로 만든 것',
     open: '여기서 써 보기',
     close: '닫기',
     tab: '새 탭에서 열기',
   },
   en: {
-    title: 'What I took on, where it got stuck, and how I solved it',
-    intro: 'I’m foxibu, a fourth-year computer engineering student. I build services that run on AI and host them on my own server.',
-    hint: 'Lines with an arrow open to show the result and how it was made.',
+    intro: 'I build services that run on AI and host them on my own server.',
+    touch: ['My projects are in this room.', 'Click on things to open them.'],
+    skip: 'See all projects',
+    room: 'A room with a fox on a chair. A model car laps a track on the floor, two monitors sit on the desk, and a map board and certificates hang on the wall.',
+    awards: 'Awards',
+    me: 'About me and resume',
+    about: ['I’m a fourth-year computer engineering student', 'I learn by doing, more than by reading theory.'],
+    more: 'More about me',
+    mail: 'Email me',
+    live: 'Try it (Korean)',
+    running: 'live',
+    others: 'More projects',
+    all: 'Show everything',
+    allHint: 'Every project, award and activity, year by year.',
     resume: 'View resume',
     stuck: 'Problem',
     did: 'What I did',
     result: 'Result',
     detail: 'Read more',
-    side: 'Other projects',
+    side: 'Side projects',
     open: 'Try it here (Korean)',
     close: 'Close',
     tab: 'Open in a new tab',
   },
 }
 
-/** 홈은 연표다. 한 줄의 제목이 '내가 한 일'이고, 상은 그 일 옆에 붙는다. 문구는 lib/journey.ts. */
+/**
+ * 홈은 3D 방(장면 글은 lib/scenes.ts)이고, 끝에 연표(lib/journey.ts)가 이어진다.
+ * 연표 한 줄의 제목이 '내가 한 일'이고, 상은 그 일 옆에 붙는다.
+ */
 export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
   const { profile } = getSettings()
   const ui = UI[locale]
@@ -72,55 +102,181 @@ export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
       }),
     ...SIDE.filter(shown),
   ]
-  const first = JOURNEY.find((e) => e.story && shown(e))
+  // 관리자 화면에서 숨긴 작업은 방에서도 장면과 이름표가 함께 빠진다
+  const scenes = SCENES.filter((x) => shown(x.entry))
+  const more = MORE.flatMap((slug) => {
+    const e: Pick<Entry, 'name' | 'what' | 'line' | 'team' | 'prize' | 'image'> | undefined = [...JOURNEY, ...SIDE].find((x) => x.slug === slug)
+    return e && shown({ slug }) && !scenes.some((x) => x.entry.slug === slug) ? [{ slug, e }] : []
+  })
+  const spots: Record<string, Spot> = {
+    ...Object.fromEntries(scenes.map((x) => [x.slot, { name: x.entry.name[locale], image: x.entry.image, video: x.entry.video }])),
+    ...Object.fromEntries(
+      PROPS.filter(shown).map((p) => {
+        const scene = scenes.find((x) => x.entry.slug === p.slug)?.slot
+        return [p.id, { name: p.name[locale], ...(scene ? { scene } : { href: `${base}/work/${p.slug}` }) }]
+      }),
+    ),
+    fox: { name: ui.me },
+    list: { name: ui.awards },
+  }
 
   return (
-    <main id="main" tabIndex={-1} className={`${s.page} ${locale === 'en' ? s.en : ''}`}>
-      <header className={s.head}>
-        <div>
-          <h1>{ui.title}</h1>
-          <p>
-            {ui.intro} <span>{ui.hint}</span>
-          </p>
-        </div>
-        <div className={s.contact}>
+    <main id="main" tabIndex={-1} className={`room-page ${r.room}`}>
+      <Room spots={spots} label={ui.room} />
+
+      <section data-scene="hero" className={r.hero}>
+        <h1>foxibu</h1>
+        <p>{ui.intro}</p>
+        <p className={r.touch}>
+          {ui.touch[0]}
+          <br />
+          {ui.touch[1]}
+        </p>
+        <div className={r.links} data-solid>
           <Link className={s.solid} href={`${base}/resume`}>
             {ui.resume}
           </Link>
-          {mail && <a href={`mailto:${mail}`}>{mail}</a>}
-          {profile.github && <a href={profile.github}>GitHub</a>}
+          <a className={s.link} href="#projects">
+            {ui.skip}
+          </a>
         </div>
-      </header>
+      </section>
 
-      {byYear([...JOURNEY.filter(shown), ...extra]).map(({ year, entries }) => (
-        <section key={year} className={s.year}>
-          <h2>{year}</h2>
-          <ul>
-            {entries.map((e) => (
-              <li key={e.slug ?? e.item ?? e.name.en}>
-                <Row e={e} locale={locale} open={e === first} base={base} />
-              </li>
-            ))}
-          </ul>
+      {scenes.map(({ slot, entry, ...text }) => (
+        <section key={slot} data-scene={slot} className={r.stop}>
+          <article className={r.card} data-solid>
+            <h2>{text.title[locale]}</h2>
+            <p className={r.who}>
+              <b>{entry.name[locale]}</b> {[entry.team?.[locale], entry.live && ui.running].filter(Boolean).join(', ')}
+              {entry.prize && (
+                <span className={s.prize}>
+                  <b>{entry.prize.name[locale]}</b>
+                </span>
+              )}
+            </p>
+            <dl>
+              {(
+                [
+                  [ui.stuck, text.stuck],
+                  [ui.did, text.did],
+                  [ui.result, text.result],
+                ] as const
+              ).map(([label, body]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{body[locale]}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className={r.links}>
+              {entry.slug && (
+                <Link className={s.link} href={`${base}/work/${entry.slug}`}>
+                  {ui.detail}
+                </Link>
+              )}
+              {entry.live && (
+                <a className={s.link} href={entry.live} target="_blank" rel="noopener noreferrer">
+                  {ui.live}
+                </a>
+              )}
+            </p>
+          </article>
         </section>
       ))}
 
-      <section className={s.year}>
-        <h2>{ui.side}</h2>
-        <ul className={s.side}>
-          {side.map((p) => (
-            <li key={p.name.en}>
-              <a href={p.href ?? `${base}/work/${p.slug}`}>{p.name[locale]}</a>
-              <span>{p.what[locale]}</span>
-            </li>
-          ))}
-        </ul>
+      <section data-scene="fox" className={r.stop}>
+        <article className={r.card} data-solid>
+          <h2>{ui.about[0]}</h2>
+          <p className={r.who}>{ui.about[1]}</p>
+          <p className={r.links}>
+            <Link className={s.link} href={`${base}/resume`}>
+              {ui.resume}
+            </Link>
+            <Link className={s.link} href={`${base}/about`}>
+              {ui.more}
+            </Link>
+            {mail && (
+              <a className={s.link} href={`mailto:${mail}`}>
+                {ui.mail}
+              </a>
+            )}
+          </p>
+        </article>
       </section>
+
+      <div id="projects" data-list data-solid className={r.list}>
+        <div className={`${s.page} ${locale === 'en' ? s.en : ''}`}>
+          <h2 className={s.title}>{ui.others}</h2>
+          <ul className={s.cards}>
+            {more.map(({ e, slug }) => (
+              <li key={slug}>
+                <Link href={`${base}/work/${slug}`}>
+                  <ProjectThumb app={appCard(slug)} thumbnail={e.image} name={e.name[locale]} locale={locale} />
+                  <h3>{e.name[locale]}</h3>
+                  <p>{(e.line ?? e.what)?.[locale]}</p>
+                  {(e.team || e.prize) && (
+                    <small>
+                      {e.team?.[locale]}
+                      {e.prize && (
+                        <span className={s.prize}>
+                          <b>{e.prize.name[locale]}</b>
+                        </span>
+                      )}
+                    </small>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <details data-all className={s.all}>
+            <summary>
+              <span className={s.button}>
+                {ui.all}
+                <Arrow />
+              </span>
+              <span>{ui.allHint}</span>
+            </summary>
+            {byYear([...JOURNEY.filter(shown), ...extra]).map(({ year, entries }) => (
+              <section key={year} className={s.year}>
+                <h3>{year}</h3>
+                <ul>
+                  {entries.map((e) => (
+                    <li key={e.slug ?? e.item ?? e.name.en}>
+                      <Row e={e} locale={locale} base={base} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+
+            <section className={s.year}>
+              <h3>{ui.side}</h3>
+              <ul className={s.side}>
+                {side.map((p) => (
+                  <li key={p.name.en}>
+                    <a href={p.href ?? `${base}/work/${p.slug}`}>{p.name[locale]}</a>
+                    <span>{p.what[locale]}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </details>
+        </div>
+      </div>
     </main>
   )
 }
 
-function Row({ e, locale, open, base }: { e: Entry; locale: Locale; open: boolean; base: string }) {
+function Arrow() {
+  return (
+    <svg className={s.arrow} width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <path d="M3 6l5 5 5-5" />
+    </svg>
+  )
+}
+
+function Row({ e, locale, base }: { e: Entry; locale: Locale; base: string }) {
   const ui = UI[locale]
   const name = e.name[locale]
   const title = e.line?.[locale] ?? name
@@ -160,13 +316,11 @@ function Row({ e, locale, open, base }: { e: Entry; locale: Locale; open: boolea
     [ui.result, e.story?.result],
   ] as const
   return (
-    <details open={open} className={s.main}>
+    <details className={s.main}>
       <summary className={s.line}>
         {head}
         {!figure && <img className={s.thumb} src={src} alt="" loading="lazy" />}
-        <svg className={s.arrow} width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <path d="M3 6l5 5 5-5" />
-        </svg>
+        <Arrow />
       </summary>
       <div className={s.body}>
         {e.video ? (

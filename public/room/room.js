@@ -93,6 +93,7 @@ export function mount({ root, canvas, tip, spots }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
   const off = new AbortController()
   const on = (el, type, fn) => el.addEventListener(type, fn, { signal: off.signal })
+  const narrow = matchMedia('(max-width: 800px) and (orientation: portrait)') // room.module.css와 같은 조건
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const scene = new THREE.Scene()
   const cam = new THREE.PerspectiveCamera(26, 1, 0.1, 60)
@@ -133,7 +134,7 @@ export function mount({ root, canvas, tip, spots }) {
   function measure() {
     w = canvas.clientWidth
     h = canvas.clientHeight
-    small = w <= 800
+    small = narrow.matches
     renderer.setPixelRatio(Math.min(devicePixelRatio, rough ? 1 : 1.75))
     renderer.setSize(w, h, false)
     cam.aspect = w / h

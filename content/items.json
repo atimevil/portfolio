@@ -194,6 +194,7 @@
       "Docker"
     ],
     "github": "https://github.com/chosuninsight/chosuninsight",
+    "link": "/insight",
     "problem": "학사 정보는 정형·비정형·실시간이 섞여 있어 단일 검색 방식으로는 답이 나오지 않았다.",
     "contribution": "산학 5인 팀에서 RAG 엔진 개발과 고도화를 담당했다. 질문 의도에 따른 3-way 라우팅과 수집·색인 파이프라인도 맡았다.",
     "result": "학번·시행연도·최신 여부 메타데이터로 옛 졸업 규정이 먼저 검색되던 문제를 해결했다. 조선대 도메인으로 제한한 웹 검색(Jina, site:chosun.ac.kr)을 별도 경로로 두었다. QA 테스트 35건 통과가 6건(17%)에서 31건(89%)으로 늘었다. 2026.05.22에 공개했고 지금은 운영하지 않는다.",
@@ -338,6 +339,7 @@
       "DirectML"
     ],
     "github": "https://github.com/atimevil/Ithmb-Converter",
+    "link": "/ipod",
     "thumbnail": "/figures/ipod-pipeline.svg",
     "slug": "ithmb-converter",
     "title_en": "iPod Photo Converter: Rescues photos left on an iPod Classic",

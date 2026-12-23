@@ -170,7 +170,9 @@ export const DESKTOP_ICONS: DesktopApp[] = [
       ko: '처음에는 6개만 통과했습니다. 옛 졸업 규정이 먼저 검색되던 문제를, 규정마다 적용 학번과 시행연도를 붙여 해결했습니다.',
       en: 'It started at 6. Outdated graduation rules kept ranking first, so I tagged each rule with the years it applies to.',
     },
-    image: figure('chosuninsight-rag', 'ChosunInsight 검색 구조도', 'ChosunInsight retrieval pipeline'),
+    image: { src: '/home/shot-insight.webp', alt: { ko: 'ChosunInsight가 졸업 학점을 답한 화면', en: 'ChosunInsight answering a graduation credit question' } },
+    live: '/insight/index.html',
+    liveLabel: { ko: '예시 열기', en: 'Open demo (Korean)' },
     icon: { src: '/home/i-insight.png' },
   },
   {
@@ -256,10 +258,12 @@ export const DESKTOP_ICONS: DesktopApp[] = [
     headline: { ko: 'iPod Classic에 남은 사진 되살리기', en: 'Rescues photos left on an iPod Classic' },
     role: same('Python, ONNX'),
     say: {
-      ko: '기존 변환기가 유료라서 직접 만들었습니다. 320×240 크기의 사진을 1280×960으로 선명하게 키워 줍니다.',
-      en: 'The existing converter costs money, so I made my own. It upscales 320×240 photos to 1280×960.',
+      ko: '기존 변환기가 유료라서 직접 만들었습니다. 변환은 여기서 바로 해 볼 수 있고, PC용은 사진을 1280×960으로 선명하게 키워 주기도 합니다.',
+      en: 'The existing converter costs money, so I made my own. You can convert photos right here. The PC version also upscales them to 1280×960.',
     },
-    image: figure('ipod-pipeline', '사진 변환 순서', 'Photo conversion pipeline'),
+    image: { src: '/home/shot-ipod.webp', alt: { ko: 'iPod 파일에서 꺼낸 사진 목록', en: 'Photos recovered from iPod files' } },
+    live: '/ipod/index.html',
+    liveLabel: { ko: '변환기 열기', en: 'Open converter' },
     icon: { word: { ko: '사진', en: 'Photo' }, color: '#0f766e' },
   },
   {

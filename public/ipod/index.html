@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<!-- atimevil/Ithmb-Converter를 브라우저에서 바로 쓰게 옮긴 판. 파일을 서버로 보내지 않는다. AI 확대는 원래 프로그램에만 있다. -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPod 사진 변환기</title>
+  <meta name="description" content="iPod Classic에 남은 .ithmb 사진을 브라우저에서 바로 JPEG·PNG로 바꿉니다">
+  <link rel="icon" href="/icon.svg">
+  <style>
+    :root { --bg: #1e1e2e; --panel: #2a2a3e; --line: #45475f; --ink: #e3e8fb; --dim: #b4bbd6; --blue: #89b4fa; --yellow: #f9e2af; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 400 15px/1.6 'Apple SD Gothic Neo', 'Segoe UI', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 12px 24px; background: var(--blue); color: #1e1e2e; }
+    h1 { margin: 0; font-size: 20px; line-height: 1.3; }
+    header div { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    header a, header button { min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; border: 0; background: none; color: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    header :focus-visible { outline-color: #1e1e2e; }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 20px 24px 32px; }
+    #drop { padding: 24px; border: 2px dashed var(--line); border-radius: 12px; background: var(--panel); }
+    #drop.over { border-color: var(--blue); }
+    #drop p { margin: 0 0 14px; max-width: 62ch; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { min-height: 46px; padding: 0 18px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); font-weight: 600; }
+    .btn:hover { border-color: var(--blue); }
+    .btn.main { background: var(--blue); border-color: var(--blue); color: #1e1e2e; }
+    .btn.main:hover { background: #a5c6fb; }
+    .btn:disabled { opacity: .6; cursor: default; }
+    #drop .small { margin: 14px 0 0; font-size: 14px; color: var(--dim); }
+
+    .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 12px; }
+    .sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-right: auto; }
+    .sizes button { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); }
+    .sizes button[aria-pressed='true'] { background: var(--ink); color: #1e1e2e; border-color: var(--ink); font-weight: 600; }
+    select { min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+    #status { margin: 14px 0 0; color: var(--yellow); }
+    #hex { margin: 0 0 14px; padding: 10px 14px; background: #15151f; border-radius: 8px; color: var(--dim); font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #hex b { color: var(--ink); font-weight: 600; font-family: 'Apple SD Gothic Neo', 'Segoe UI', 'Malgun Gothic', sans-serif; }
+
+    #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+    #grid.little { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    #grid button { width: 100%; height: 100%; padding: 0; display: flex; flex-direction: column; border: 1px solid transparent; border-radius: 10px; overflow: hidden; background: var(--panel); color: var(--dim); font-size: 13px; }
+    #grid button:hover { border-color: var(--blue); color: var(--ink); }
+    #grid canvas { width: 100%; height: auto; display: block; background: #15151f; }
+    #grid.little canvas { width: auto; max-width: 100%; margin: 14px auto 6px; background: none; }
+    #grid span { padding: 9px 12px; }
+    #more { margin-top: 16px; }
+
+    @media (max-width: 600px) {
+      header { padding: 8px 14px; }
+      header div { gap: 0; }
+      main { padding: 14px 14px 28px; }
+      #drop { padding: 16px; }
+      .bar .btn, .buttons .btn { flex: 1 1 auto; }
+      #grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 data-t="title"></h1>
+    <div>
+      <button type="button" id="lang"></button>
+      <a href="https://github.com/atimevil/Ithmb-Converter" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+  <main>
+    <section id="drop">
+      <p data-t="intro"></p>
+      <div class="buttons">
+        <button type="button" class="btn main" id="sample" data-t="sample"></button>
+        <button type="button" class="btn" id="pickDir" data-t="pickDir"></button>
+        <button type="button" class="btn" id="pickFiles" data-t="pickFiles"></button>
+      </div>
+      <input type="file" id="dir" webkitdirectory multiple hidden>
+      <input type="file" id="files" multiple hidden>
+      <p class="small" data-t="privacy"></p>
+    </section>
+    <p id="status" role="status"></p>
+    <section id="result" hidden>
+      <div class="bar">
+        <div class="sizes" id="sizes" role="group"></div>
+        <select id="format"><option value="jpeg">JPEG</option><option value="png">PNG</option></select>
+        <button type="button" class="btn main" id="saveAll" data-t="saveAll"></button>
+      </div>
+      <p id="hex"></p>
+      <ul id="grid"></ul>
+      <button type="button" class="btn" id="more" hidden></button>
+    </section>
+  </main>
+
+  <script type="module">
+    import { TYPES, decodeRgb565, parseDatabase, readBytes, sliceEvenly, typeOf, zip } from './decode.js'
+
+    const TEXT = {
+      ko: {
+        title: 'iPod 사진 변환기',
+        intro: 'iPod Classic은 사진을 .ithmb라는 자기만의 형식으로 저장해서 컴퓨터에서 그냥은 열리지 않습니다. 그 파일을 읽어 JPEG나 PNG로 바꿉니다.',
+        sample: '예시 파일로 해 보기',
+        pickDir: 'iPod의 Photos 폴더 고르기',
+        pickFiles: '.ithmb 파일 고르기',
+        privacy: '파일은 서버로 보내지 않고 이 브라우저 안에서만 읽습니다. 폴더나 파일을 여기로 끌어다 놓아도 됩니다. 예시 파일은 직접 만든 3D 캠퍼스 장면을 iPod과 같은 형식으로 저장한 것입니다.',
+        saveAll: '모두 저장(ZIP)', format: '저장 형식', sizes: '사진 크기',
+        reading: '읽는 중입니다.', fail: '예시 파일을 받지 못했습니다. 잠시 뒤 다시 눌러 주세요.',
+        none: '열 수 있는 사진을 찾지 못했습니다. iPod의 Photos 폴더를 통째로 고르거나 F1024_1.ithmb 같은 파일을 골라 주세요.',
+        tv: '720×480 크기(F1019)는 이 웹판에서 열 수 없습니다. 320×240 크기인 F1024 파일을 골라 주세요.',
+        size: (w, h, n) => `${w}×${h} · ${n}장`, done: (n) => `사진 ${n}장을 찾았습니다. 사진을 누르면 한 장씩 저장됩니다.`,
+        stop: '멈추기', stopped: '저장을 멈췄습니다.', blank: '파일은 읽었지만 안에 든 사진이 모두 비어 있습니다.', broken: '파일을 읽지 못했습니다. 다른 파일을 골라 주세요.',
+        inside: '변환 전 파일은 이런 숫자입니다', save: (n) => `${n} 저장`, more: (n) => `${n}장 더 보기`,
+        saving: (i, n) => `저장할 파일을 만드는 중입니다. ${i} / ${n}`, saved: (n, k) => `${n}장을 저장했습니다.${k ? ` 비어 있는 ${k}장은 뺐습니다.` : ''}`, empty: '빈 사진',
+      },
+      en: {
+        title: 'iPod Photo Converter',
+        intro: 'An iPod Classic keeps photos in its own .ithmb format, so a computer cannot open them directly. This page reads those files and turns them into JPEG or PNG.',
+        sample: 'Try it with sample files',
+        pickDir: 'Choose the iPod’s Photos folder',
+        pickFiles: 'Choose .ithmb files',
+        privacy: 'Files are read inside this browser and never sent to a server. You can also drop a folder or files here. The samples are scenes from my own 3D campus, saved in the iPod’s format.',
+        saveAll: 'Save all (ZIP)', format: 'Save as', sizes: 'Photo size',
+        reading: 'Reading…', fail: 'Could not download the sample files. Please try again in a moment.',
+        none: 'No photos found that this page can open. Choose the iPod’s whole Photos folder, or a file such as F1024_1.ithmb.',
+        tv: 'The 720×480 size (F1019) cannot be opened in this web version. Choose the 320×240 file, F1024.',
+        size: (w, h, n) => `${w}×${h} · ${n} photo${n === 1 ? '' : 's'}`, done: (n) => `Found ${n} photo${n === 1 ? '' : 's'}. Click one to save it.`,
+        stop: 'Stop', stopped: 'Stopped. Nothing was saved.', blank: 'The file was read, but every photo in it is empty.', broken: 'Could not read that file. Please choose another one.',
+        inside: 'Before converting, the file is just numbers:', save: (n) => `Save ${n}`, more: (n) => `Show ${n} more`,
+        saving: (i, n) => `Preparing files… ${i} / ${n}`, saved: (n, k) => `Saved ${n} photo${n === 1 ? '' : 's'}.${k ? ` Skipped ${k} empty.` : ''}`, empty: 'Empty photo',
+      },
+    }
+    const $ = (id) => document.getElementById(id)
+    const PAGE = 60
+    let lang = /\/en(\/|$)/.test(document.referrer) || !/^ko/i.test(navigator.language) ? 'en' : 'ko'
+    let album = {} // { 1024: { parts: [Blob], photos: [...] } }
+    let type = null
+    let shown = 0
+    let saving = false
+    let stopping = false
+    let say = null // 지금 상태 글. 언어를 바꾸면 다시 그린다.
+
+    const status = (key, ...args) => {
+      say = key && [key, ...args]
+      const t = key ? TEXT[lang][key] : ''
+      $('status').textContent = typeof t === 'function' ? t(...args) : t
+    }
+    const photoName = (i) => `photo_${String(i + 1).padStart(4, '0')}`
+
+    function paintText() {
+      const t = TEXT[lang]
+      document.documentElement.lang = lang
+      document.title = t.title
+      for (const n of document.querySelectorAll('[data-t]')) n.textContent = t[n.dataset.t]
+      $('lang').textContent = lang === 'ko' ? 'English' : '한국어'
+      $('lang').lang = lang === 'ko' ? 'en' : 'ko'
+      $('format').setAttribute('aria-label', t.format)
+      $('sizes').setAttribute('aria-label', t.sizes)
+      if (saving) $('saveAll').textContent = t.stop
+      if (say) status(...say)
+    }
+
+    async function open(files) {
+      stopping = true
+      status('reading')
+      try {
+        await load(files)
+      } catch {
+        type = null
+        $('result').hidden = true
+        status('broken')
+      }
+    }
+    async function load(files) {
+      const parts = {}
+      let database = null
+      let tv = false
+      for (const f of files) {
+        if (f.name === 'Photo Database') database = f
+        const k = typeOf(f.name)
+        if (k === 1019) tv = true
+        if (TYPES[k]) (parts[k] ??= []).push(f)
+      }
+      const listed = database ? parseDatabase(new Uint8Array(await database.arrayBuffer())) : {}
+      album = {}
+      type = null
+      for (const [k, list] of Object.entries(parts)) {
+        list.sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }))
+        const photos = listed[k] ?? sliceEvenly(k, list.reduce((n, f) => n + f.size, 0))
+        if (photos.length) album[k] = { parts: list, photos }
+      }
+      const kinds = Object.keys(album).sort((a, b) => TYPES[b].width - TYPES[a].width)
+      $('result').hidden = !kinds.length
+      if (!kinds.length) return status(tv ? 'tv' : 'none')
+      await show(kinds[0])
+      // 낮은 창에서도 꺼낸 사진이 바로 보이게 한다. scrollIntoView는 바깥 홈 화면까지 움직여서 쓰지 않는다.
+      scrollTo({ top: $('status').getBoundingClientRect().top + scrollY - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    }
+
+    async function pixels(k, photo) {
+      const raw = await readBytes(album[k].parts, photo.offset, photo.size)
+      const rgba = raw && decodeRgb565(raw, photo.width, photo.height)
+      if (!rgba) return null
+      const canvas = Object.assign(document.createElement('canvas'), { width: photo.width, height: photo.height })
+      canvas.getContext('2d').putImageData(new ImageData(rgba, photo.width, photo.height), 0, 0)
+      return canvas
+    }
+    const encode = (canvas) => new Promise((done) => canvas.toBlob(done, `image/${$('format').value}`, 0.92))
+    const ending = () => ($('format').value === 'png' ? 'png' : 'jpg')
+    function download(blob, name) {
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name })
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(a.href), 10000)
+    }
+
+    async function show(k) {
+      type = k
+      shown = 0
+      $('grid').replaceChildren()
+      $('grid').classList.toggle('little', TYPES[k].width < 200)
+      drawSizes()
+      const { offset, size } = album[k].photos[0]
+      const first = await readBytes(album[k].parts, offset + Math.floor(size / 4) * 2, 48)
+      const label = Object.assign(document.createElement('b'), { textContent: `${TEXT[lang].inside}  ` })
+      $('hex').replaceChildren(label, [...(first ?? [])].map((b) => b.toString(16).padStart(2, '0')).join(' '))
+      await page()
+      if (type === k) status($('grid').querySelector('canvas') || shown < album[k].photos.length ? 'done' : 'blank', album[k].photos.length)
+    }
+    function drawSizes() {
+      $('sizes').replaceChildren(...Object.keys(album).sort((a, b) => TYPES[b].width - TYPES[a].width).map((k) => {
+        const b = Object.assign(document.createElement('button'), { type: 'button', textContent: TEXT[lang].size(TYPES[k].width, TYPES[k].height, album[k].photos.length), onclick: () => show(k) })
+        b.setAttribute('aria-pressed', String(k === type))
+        return b
+      }))
+    }
+    async function page() {
+      const k = type
+      const { photos } = album[k]
+      const from = shown
+      shown = Math.min(photos.length, from + PAGE)
+      for (let i = from; i < shown; i++) {
+        const canvas = await pixels(k, photos[i])
+        if (type !== k || !album[k]) return
+        const name = photoName(i)
+        const button = Object.assign(document.createElement('button'), { type: 'button', disabled: !canvas })
+        const caption = document.createElement('span')
+        caption.dataset.name = canvas ? name : ''
+        caption.textContent = canvas ? TEXT[lang].save(name) : TEXT[lang].empty
+        if (canvas) {
+          canvas.setAttribute('aria-hidden', 'true')
+          button.onclick = async () => download(await encode(canvas), `${name}.${ending()}`)
+          button.append(canvas)
+        }
+        button.append(caption)
+        const li = document.createElement('li')
+        li.append(button)
+        $('grid').append(li)
+      }
+      drawMore()
+    }
+    function drawMore() {
+      const left = type ? album[type].photos.length - shown : 0
+      $('more').hidden = !left
+      $('more').textContent = TEXT[lang].more(Math.min(left, PAGE))
+    }
+
+    $('more').onclick = page
+    $('saveAll').onclick = async () => {
+      if (saving) { stopping = true; return }
+      const k = type
+      const { photos } = album[k]
+      const out = []
+      saving = true
+      stopping = false
+      $('saveAll').textContent = TEXT[lang].stop
+      try {
+        for (const [i, photo] of photos.entries()) {
+          if (stopping) break
+          if (i % 20 === 0) status('saving', i, photos.length)
+          const canvas = await pixels(k, photo)
+          if (canvas) out.push({ name: `${photoName(i)}.${ending()}`, bytes: new Uint8Array(await (await encode(canvas)).arrayBuffer()) })
+        }
+        if (stopping) return status('stopped')
+        if (out.length) download(zip(out), `ipod_${TYPES[k].width}x${TYPES[k].height}.zip`)
+        status('saved', out.length, photos.length - out.length)
+      } catch {
+        status('broken')
+      } finally {
+        saving = false
+        $('saveAll').textContent = TEXT[lang].saveAll
+      }
+    }
+    $('sample').onclick = async () => {
+      status('reading')
+      try {
+        const names = ['photo-database.bin', ...Object.keys(TYPES).map((k) => `F${k}_1.ithmb`)]
+        await open(await Promise.all(names.map(async (n) => {
+          const r = await fetch(`sample/${n}`)
+          if (!r.ok) throw new Error(n)
+          return new File([await r.blob()], n === 'photo-database.bin' ? 'Photo Database' : n)
+        })))
+      } catch {
+        status('fail')
+      }
+    }
+    $('pickDir').hidden = !('webkitdirectory' in HTMLInputElement.prototype) || matchMedia('(pointer: coarse)').matches
+    $('pickDir').onclick = () => $('dir').click()
+    $('pickFiles').onclick = () => $('files').click()
+    for (const id of ['dir', 'files']) $(id).onchange = async (e) => {
+      const list = [...e.target.files]
+      e.target.value = ''
+      if (list.length) await open(list)
+    }
+
+    // 끌어다 놓기: 폴더면 안까지 들어가 파일을 모은다.
+    const inside = async (entry) => {
+      if (entry.isFile) return [await new Promise((ok, no) => entry.file(ok, no))]
+      const reader = entry.createReader()
+      const all = []
+      for (;;) {
+        const some = await new Promise((ok, no) => reader.readEntries(ok, no))
+        if (!some.length) break
+        all.push(...some)
+      }
+      return (await Promise.all(all.map(inside))).flat()
+    }
+    addEventListener('dragover', (e) => { e.preventDefault(); $('drop').classList.add('over') })
+    addEventListener('dragleave', (e) => { if (!e.relatedTarget) $('drop').classList.remove('over') })
+    addEventListener('drop', async (e) => {
+      e.preventDefault()
+      $('drop').classList.remove('over')
+      const entries = [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry?.()).filter(Boolean)
+      if (entries.length) await open((await Promise.all(entries.map(inside))).flat())
+    })
+
+    $('lang').onclick = () => {
+      lang = lang === 'ko' ? 'en' : 'ko'
+      paintText()
+      if (!type) return
+      drawSizes()
+      drawMore()
+      $('hex').firstChild.textContent = `${TEXT[lang].inside}  `
+      for (const c of $('grid').querySelectorAll('span')) c.textContent = c.dataset.name ? TEXT[lang].save(c.dataset.name) : TEXT[lang].empty
+    }
+    paintText()
+  </script>
+</body>
+</html>

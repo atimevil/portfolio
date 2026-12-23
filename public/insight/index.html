@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- chosuninsight/chosuninsight의 화면에, AI 없이 규칙으로 답하는 부분(engine.js)만 붙인 공개판. 서버와 AI를 부르지 않는다. -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>조선인사이트(ChosunInsight) 공개판</title>
+  <meta name="description" content="조선대학교 학사 안내 챗봇 ChosunInsight에서 AI 없이 답하는 부분을 써 볼 수 있는 화면">
+  <link rel="icon" href="/home/i-insight.png">
+  <style>
+    :root { --line: #c2ddf5; --ink: #26323d; --dim: #566473; --blue: #1f6fb2; --pale: #ecf4fc; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; background: #f4f9fe; color: var(--ink); font: 400 15px/1.6 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    header { display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: #fff; border-bottom: 1px solid #dcebf8; }
+    header img { width: 48px; height: 44px; object-fit: contain; }
+    h1 { margin: 0; font-size: 19px; line-height: 1.3; }
+    header p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--dim); }
+    header a { margin-left: auto; flex-shrink: 0; padding: 10px 4px; font-size: 13px; color: var(--blue); }
+
+    main { flex: 1; min-height: 0; width: 100%; max-width: 1080px; margin: 0 auto; padding: 12px 20px 16px; display: flex; flex-direction: column; gap: 10px; }
+
+    .menu { display: flex; gap: 8px; align-items: stretch; }
+    .menu ul { flex: 1; min-width: 0; display: flex; gap: 8px; margin: 0; padding: 3px; list-style: none; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; }
+    .menu ul::-webkit-scrollbar { display: none; }
+    .menu li { flex: 0 0 auto; }
+    .card { min-width: 104px; height: 100%; padding: 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; background: #fff; border: 1px solid #d0e6f8; border-radius: 12px; font-size: 13px; font-weight: 500; }
+    .card:hover, .arrow:hover { background: var(--pale); }
+    .card svg { width: 22px; height: 22px; }
+    .arrow { width: 44px; border: 1px solid #d0e6f8; border-radius: 12px; background: #fff; color: var(--blue); display: grid; place-items: center; }
+    svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    #log { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+    .row { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 14px; }
+    .row.me { align-items: flex-end; }
+    .bubble { max-width: min(620px, 88%); padding: 10px 14px; border-radius: 14px; background: var(--pale); border: 1px solid var(--line); white-space: pre-wrap; }
+    .me .bubble { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .bubble a { color: #17588f; font-weight: 600; text-underline-offset: 2px; }
+    .from { max-width: min(620px, 88%); margin: 5px 2px 0; font-size: 13px; line-height: 1.5; color: var(--dim); white-space: pre-line; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip, .chips a { min-height: 44px; padding: 9px 14px; border: 1px solid #9cc6e8; border-radius: 22px; background: #fff; color: #17588f; font-size: 14px; font-weight: 500; text-align: left; text-decoration: none; }
+    .chip:hover, .chips a:hover { background: var(--pale); }
+
+    form { display: flex; gap: 8px; }
+    form input { flex: 1; min-width: 0; min-height: 48px; padding: 0 16px; font-size: 16px; background: #fff; border: 1px solid #9cc6e8; border-radius: 24px; }
+    form input::placeholder { color: #5f6e7d; }
+    form button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; }
+
+    @media (max-width: 600px) {
+      header { padding: 8px 14px; }
+      header img { display: none; }
+      main { padding: 10px 12px 12px; }
+      .arrow { display: none; }
+      .card { min-width: 92px; }
+      #log { padding: 12px; }
+      .bubble, .from { max-width: 94%; }
+    }
+    @media (max-height: 620px) and (min-width: 601px) {
+      header { padding: 6px 20px; }
+      header img { width: 36px; height: 33px; }
+      main { padding-top: 8px; gap: 8px; }
+      .card { flex-direction: row; min-width: 0; padding: 6px 12px; min-height: 44px; white-space: nowrap; }
+      .card svg { width: 18px; height: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .menu ul { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="mascot.webp" alt="">
+    <div>
+      <h1>조선인사이트 ChosunInsight</h1>
+      <p>2026년 6월 자료로 답하는 팀 프로젝트 공개판입니다. 학교 공식 서비스가 아닙니다.</p>
+    </div>
+    <a href="https://github.com/chosuninsight/chosuninsight" target="_blank" rel="noopener">GitHub</a>
+  </header>
+  <main>
+    <nav class="menu" aria-label="바로가기 메뉴">
+      <button class="arrow" type="button" data-move="-1" aria-label="이전 메뉴"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <ul id="menu"></ul>
+      <button class="arrow" type="button" data-move="1" aria-label="다음 메뉴"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </nav>
+    <section id="log" role="log" aria-live="polite" aria-label="대화" tabindex="0"></section>
+    <form id="form">
+      <input id="q" type="text" autocomplete="off" maxlength="200" aria-label="질문 입력" placeholder="예: 2018학번 컴공 졸업학점">
+      <button type="submit" aria-label="보내기"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+    </form>
+  </main>
+
+  <script type="module">
+    import { answer, standalone } from './engine.js'
+    import { MENU } from './data.js'
+    import { FIRST, suggest } from './suggestions.js'
+
+    const $ = (id) => document.getElementById(id)
+    const log = $('log')
+    let previous = null
+
+    const el = (tag, props = {}, ...children) => {
+      const n = Object.assign(document.createElement(tag), props)
+      n.append(...children)
+      return n
+    }
+    const linked = (text) => text.split(/(https?:\/\/[^\s)\]]+)/).map((p, i) => (i % 2 ? el('a', { href: p, target: '_blank', rel: 'noopener', textContent: p }) : p))
+    const chips = (list) => el('div', { className: 'chips' }, ...list.map((t) => (typeof t === 'string'
+      ? el('button', { type: 'button', className: 'chip', textContent: t, onclick: () => send(t) })
+      : el('a', { href: t[1], target: '_blank', rel: 'noopener', textContent: t[0] }))))
+
+    function add(who, text, { from, more } = {}) {
+      const row = el('div', { className: `row ${who}` }, el('div', { className: 'bubble' }, ...linked(text)))
+      if (from) row.append(el('p', { className: 'from', textContent: from }))
+      if (more?.length) row.append(chips(more))
+      log.append(row)
+      log.scrollTop = who === 'me' ? log.scrollHeight : Math.min(log.scrollHeight, row.offsetTop - log.offsetTop - 70)
+    }
+
+    function send(text) {
+      add('me', text)
+      if (/^(안녕|하이|헬로|hi\b|hello)/i.test(text)) return add('bot', '안녕하세요. 아래 질문처럼 물어보시면 바로 답합니다.', { more: FIRST })
+      const full = standalone(text, previous)
+      const a = answer(full)
+      const read = full === text ? '' : `이어지는 질문으로 읽음: ${full}\n`
+      if (a.route === 'left-out') {
+        previous = null
+        return add('bot', `${a.what}${a.what === '식단' ? '은' : '는'} 이 공개판에서 뺐습니다. 다른 것을 물어봐 주세요.`, { more: FIRST.slice(0, 3) })
+      }
+      if (a.route === 'none') {
+        previous = null
+        return add('bot', '이 질문은 학교 문서를 검색해 AI가 답하던 부분이라, 공개판에서는 답할 수 없습니다. 아래 같은 질문에는 바로 답합니다.', { more: FIRST })
+      }
+      previous = full
+      add('bot', a.text, { from: `${read}답을 찾은 곳: ${a.source}`, more: suggest(a, text) })
+    }
+
+    for (const m of MENU) {
+      const b = el('button', { type: 'button', className: 'card', onclick: () => {
+        add('me', `${m.label} 알려주세요`)
+        previous = null
+        add('bot', m.reply.replace(/[\u{1F300}-\u{1FAFF}]/gu, '').replace(/^ +/gm, ''), { more: m.links })
+      } })
+      b.innerHTML = `<svg viewBox="0 0 24 24" style="color:${m.color}" aria-hidden="true">${m.icon}</svg>`
+      b.append(m.label)
+      $('menu').append(el('li', {}, b))
+    }
+    for (const b of document.querySelectorAll('[data-move]')) b.onclick = () => $('menu').scrollBy({ left: b.dataset.move * $('menu').clientWidth * 0.8 })
+    $('form').onsubmit = (e) => {
+      e.preventDefault()
+      const text = $('q').value.trim()
+      if (!text) return
+      $('q').value = ''
+      send(text)
+    }
+    add('bot', '안녕하세요. 졸업 학점, 학사일정, 교양 이수 체계, 학과 사이트를 물어보세요.\n원래는 문서 검색과 AI까지 쓰는 챗봇인데, 여기서는 정해진 자료에서 바로 답을 찾는 부분만 작동합니다.', { more: FIRST })
+    log.scrollTop = 0
+  </script>
+</body>
+</html>

@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>부스트캠프 10주년 인사이트 &amp; 챌린지 미션 총정리</title>
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --text: #191f28;
+    --muted: #4e5968;
+    --subtle: #8b95a1;
+    --border: #e5e8eb;
+    --primary: #03c75a;
+    --primary-dark: #029f48;
+    --primary-soft: #eefbf3;
+    --accent: #3182f6;
+    --accent-soft: #eef5ff;
+    --warn-soft: #fff6e8;
+    --warn-text: #b25e09;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(25, 31, 40, 0.04);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topnav-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: inline-block;
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+  }
+
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1b3a4b 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 36px 34px;
+    margin-bottom: 28px;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(3, 199, 90, 0.2);
+    color: #6df0a5;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .hero p {
+    margin: 0 0 20px;
+    color: #d0dce6;
+    font-size: 15px;
+    max-width: 720px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .hero-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: #092112;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+  .hero-btn:hover { background: #19d86c; }
+  .hero-note {
+    font-size: 12.5px;
+    color: #9cb2c4;
+  }
+
+  section {
+    margin-top: 40px;
+    scroll-margin-top: 72px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .sec-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .sec-sub {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .stat-val {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .stat-val span { color: var(--primary-dark); }
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    break-inside: avoid;
+    display: flex;
+    flex-direction: column;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 16.5px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  .card p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .card ul {
+    margin: 0 0 12px;
+    padding-left: 18px;
+    font-size: 13.8px;
+    color: var(--muted);
+  }
+  .card li { margin-bottom: 5px; }
+  .card li strong { color: var(--text); }
+  .card-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-foot a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .card-foot a:hover { text-decoration: underline; }
+
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .tl-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .tl-year {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.8px;
+  }
+  th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: #f9fafb;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .callout {
+    background: var(--primary-soft);
+    border: 1px solid #c6f0d8;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+  .callout strong { color: var(--primary-dark); }
+  .callout-warn {
+    background: var(--warn-soft);
+    border: 1px solid #f7dfb5;
+    color: #5c3c09;
+  }
+  .callout-warn strong { color: var(--warn-text); }
+
+  .quote {
+    font-size: 13.5px;
+    background: #f8f9fb;
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    margin: 8px 0 12px;
+    color: var(--text);
+  }
+
+  .pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: #1b64da;
+    white-space: nowrap;
+  }
+  .pill-green { background: var(--primary-soft); color: var(--primary-dark); }
+  .pill-amber { background: var(--warn-soft); color: var(--warn-text); }
+  .pill-purple { background: #f3efff; color: #673ab7; }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .filter-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--primary); color: var(--primary-dark); }
+  .filter-btn.active {
+    background: var(--text);
+    color: #ffffff;
+    border-color: var(--text);
+  }
+
+  .mission-card.hidden { display: none; }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--subtle);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 640px) {
+    .hero { padding: 26px 22px; }
+    .hero h1 { font-size: 22px; }
+  }
+  @media print {
+    .topnav, .filter-bar { display: none; }
+    body { background: #fff; }
+    .card, .table-wrap, .stat, .tl-item { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="#top"><span class="brand-dot"></span>부스트캠프 인사이트 총정리</a>
+    <div class="nav-links">
+      <a href="#intro">소개·커리큘럼</a>
+      <a href="#ch1">10년의 시도</a>
+      <a href="#ch2">AI 시대 역량</a>
+      <a href="#ch3">현업자 3인 조언</a>
+      <a href="#missions">챌린지 미션 13개</a>
+    </div>
+  </div>
+</nav>
+
+<main class="container" id="top">
+
+  <header class="hero">
+    <span class="hero-badge">NAVER Connect Foundation · 2016–2026</span>
+    <h1>부스트캠프 10주년 인사이트 &amp; 챌린지 미션 한눈에 보기</h1>
+    <p>
+      네이버 커넥트재단 부스트캠프가 10년간의 교육 실험과 AI 시대 개발자 성장 원칙을 정리한 리포트와,
+      실제 챌린지 과정에서 쓰인 CS 구현 미션 13개를 한 페이지에 모아 정리했습니다.
+    </p>
+    <div class="hero-meta">
+      <a class="hero-btn" href="https://boostcamp.connect.or.kr/insight/introduction" target="_blank" rel="noopener">원본 사이트 열기 ↗</a>
+      <span class="hero-note">전체 28개 하위 페이지 핵심 요약 · 정리일 2026-12-23</span>
+    </div>
+  </header>
+
+  <section id="intro">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Overview</span>
+        <h2>부스트캠프 소개 · 연혁 · 커리큘럼</h2>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-val"><span>3,100</span>여 명</div>
+        <div class="stat-label">누적 수료생 (2016~2026)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val"><span>73</span>%</div>
+        <div class="stat-label">최근 3개년 취업률 (6~8기, 수료 6개월 후 기준)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val"><span>13</span>개</div>
+        <div class="stat-label">무료 공개된 챌린지 CS 실습 미션</div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2016</div>
+        <div class="tl-title">부스트캠프 설립</div>
+        <p class="tl-desc">대학과 현업의 간극을 줄이기 위해 소수 정예 프로젝트·멘토링 중심 실무 교육 시작</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2019</div>
+        <div class="tl-title">커뮤니티형 학습 모델 전환</div>
+        <p class="tl-desc">에꼴 42를 벤치마킹해 미션 중심·동료학습 모델(챌린지–멤버십)로 대대적 개편</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2021</div>
+        <div class="tl-title">부스트캠프 AI Tech 신설</div>
+        <p class="tl-desc">AI Production 전 과정을 다루는 AI 엔지니어링 과정 개설 (기존 과정은 웹·모바일로 개칭)</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2026</div>
+        <div class="tl-title">AI 시대, 기본기로 회귀</div>
+        <p class="tl-desc">베이직 과정 신설 및 AI 활용 원칙 정립 — 10년간 지켜온 '지속 가능한 개발자' 방향 유지</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>트랙</th>
+            <th>1단계 (기초)</th>
+            <th>2단계 (핵심 원리)</th>
+            <th>3단계 (심화·실무)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>웹·모바일</strong></td>
+            <td><strong>베이직 (2주)</strong><br />컴퓨팅 사고, CS 기초 개념</td>
+            <td><strong>챌린지 (4주)</strong><br />OS, 자료구조, 객체지향 등 소프트웨어 기본 원리</td>
+            <td><strong>멤버십 (22주)</strong><br />CS 심화 + Web/Mobile 도메인 프로젝트</td>
+          </tr>
+          <tr>
+            <td><strong>AI Tech</strong></td>
+            <td><strong>Pre Course (30h)</strong><br />파이썬 및 수학 기초 지식</td>
+            <td><strong>AI Core (9주)</strong><br />AI 모델 개발과 서비스 적용 기초</td>
+            <td><strong>AI Production (12주)</strong><br />CV·NLP·추천 도메인 심화 및 Product Serving</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ch1">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Chapter 1</span>
+        <h2>부스트캠프, 10년간의 시도와 경험</h2>
+        <p class="sec-sub">강의식 주입과 점수 경쟁을 버리고 자기주도·동료학습 환경을 만든 4가지 축</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>1. 한국형 자기주도 &amp; 동료학습 모델</h3>
+        <p>프랑스 에꼴 42의 <em>Learn how to learn</em> 철학을 한국 환경에 맞게 재설계했습니다.</p>
+        <ul>
+          <li><strong>난이도 설계</strong>: 혼자서는 해결하기 어려운 수준으로 미션을 설정해 자연스럽게 협업을 유도</li>
+          <li><strong>코호트(모둠) 활성화</strong>: 자주 상호작용하고 코드 리뷰·토의하는 구조 구축</li>
+          <li><strong>점진적 확장</strong>: 챌린지(4주 몰입) → 멤버십(22주 실무)으로 의사결정 범위와 협력 밀도 확대</li>
+          <li><strong>조력자와 힌트</strong>: 정답 대신 방향을 짚어주는 마스터·리뷰어·힌트 배치</li>
+        </ul>
+        <div class="card-foot">
+          <span>핵심: 문제 해결력 + 동료 학습</span>
+          <a href="https://boostcamp.connect.or.kr/insight/10yrs-legacy/self-directed-peer-learning" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>2. 온라인 전환의 성공과 오프라인 융합</h3>
+        <p>코로나19로 전면 온라인화되면서도 3가지 핵심 경험(자기주도성·동료학습·코어타임 몰입)을 지켜냈습니다.</p>
+        <ul>
+          <li><strong>실시간성 확보</strong>: 10시~19시 코어타임으로 학습 리듬을 동기화</li>
+          <li><strong>충분한 적응 시간</strong>: 초반에 온라인 협업 방식에 익숙해질 시간 배정</li>
+          <li><strong>의도된 만남</strong>: 오프라인의 우연한 교류를 대체하는 네트워킹 장치 설계 후 온·오프라인 블렌디드로 발전</li>
+        </ul>
+        <div class="card-foot">
+          <span>핵심: 블렌디드 몰입 환경</span>
+          <a href="https://boostcamp.connect.or.kr/insight/10yrs-legacy/online-offline-blended-learning" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>3. AI 시대, 다시 '기본기'를 말하는 이유</h3>
+        <p>생성형 AI 이후 지원자 포트폴리오는 화려해졌지만, 정작 CS 기초와 문제 해석력을 갖춘 지원자는 줄어드는 역설이 나타났습니다.</p>
+        <ul>
+          <li><strong>베이직 과정 신설</strong>: 2주간 매일 정답 없는 기초 미션을 풀며 컴퓨팅 사고력과 문제 해석력을 점검</li>
+          <li><strong>대규모 온라인 학습</strong>: 수천 명을 동시에 수용하면서 사전 역량과 프로그램 적합도를 함께 확인</li>
+        </ul>
+        <div class="card-foot">
+          <span>핵심: 화려한 포폴보다 탄탄한 CS 기초</span>
+          <a href="https://boostcamp.connect.or.kr/insight/10yrs-legacy/ai-basic" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>4. 평가, 측정을 넘어 성장의 나침반으로</h3>
+        <p>취업률(73%) 같은 사후 결과 지표만으로는 학습자가 어떻게 성장했는지 설명할 수 없다는 문제의식에서 출발했습니다.</p>
+        <ul>
+          <li><strong>과정과 맥락 관찰</strong>: 결과물 점수 대신 문제 해결 과정, 커뮤니케이션, 협업 태도, 성장 가능성을 관찰</li>
+          <li><strong>정답 없는 평가의 신뢰</strong>: 학습자 간 상호 관찰과 다면 피드백을 통해 평가 자체가 학습 도구가 되도록 설계</li>
+        </ul>
+        <div class="card-foot">
+          <span>핵심: 결과 채점 → 성장 피드백</span>
+          <a href="https://boostcamp.connect.or.kr/insight/10yrs-legacy/assessment-for-growth" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="ch2">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Chapter 2</span>
+        <h2>AI 시대 개발자에게 필요한 역량과 경험</h2>
+        <p class="sec-sub">AI가 코드를 대신 짜주는 시대에 개발자가 반드시 지켜야 할 사고력·판단력·학습 원칙</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>핵심 전제 — '생각의 외주화'를 경계하라</strong><br />
+      단순 코드 생성은 AI 영역으로 넘어가고, 개발자는 AI 산출물을 비판적으로 검증해 가치를 만드는 <strong>판단자·설계자</strong>로 이동하고 있습니다.
+      부스트캠프가 꼽은 인간 고유의 두 축은 ① <strong>비판적 수용</strong>과 ② <strong>문제 정의·추상화</strong>입니다.
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>1. 비판적 수용: AI 결과물 검증하기</h3>
+        <p>부스트캠프 설문 결과 챌린지 학습자 절반 이상이 활동의 50% 이상에서 AI를 사용했고, 멤버십에서는 <strong>코드 초안 80% · 리뷰/리팩토링 75% · 설계 67%</strong>에 AI를 활용했습니다.</p>
+        <ul>
+          <li><strong>도움이 되는 활용</strong>: 막막할 때 사고의 출발점 잡기, 내 설계·구현의 누락 지점 비교·검증</li>
+          <li><strong>매주 AI 활용 회고</strong>: "왜 AI를 썼는가 / 내 역할과 AI 역할은 무엇이었는가 / 어떤 시행착오가 있었는가"를 스스로 점검</li>
+        </ul>
+        <div class="card-foot">
+          <span>핵심: 내 역할과 AI 역할 구분</span>
+          <a href="https://boostcamp.connect.or.kr/insight/ai/critical-thinking" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>2. 문제 정의와 추상화</h3>
+        <p>구현 장벽이 낮아질수록 "무엇이 진짜 문제인지" 정의하는 능력이 핵심 경쟁력이 됩니다.</p>
+        <ul>
+          <li><strong>문제 도출</strong>: 현실의 크고 작은 문제에서 본질 찾기</li>
+          <li><strong>추상화</strong>: 불필요한 요소를 덜어내고 컴퓨터가 풀 수 있게 단순화·일반화</li>
+          <li><strong>자동화</strong>: 도출된 절차를 코드·알고리즘으로 구현 (AI가 가장 잘 돕는 영역)</li>
+        </ul>
+        <div class="card-foot">
+          <span>핵심: 문제 도출 → 추상화 → 자동화</span>
+          <a href="https://boostcamp.connect.or.kr/insight/ai/problem-define-abstraction" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>3. AI 시대 배움의 의미 &amp; 의도적인 마찰</h3>
+        <p>AI로 결과물을 빨리 뽑으면 <em>Learning by doing</em>이 생략되어 <strong>인지적 부채(Cognitive Debt)</strong>와 '알고 있다는 착각'이 생깁니다.</p>
+        <ul>
+          <li><strong>학습 메모</strong>: 스스로 정리하며 빈틈 드러내기</li>
+          <li><strong>이해 수준 점검</strong>: "왜 이렇게 구현했는가" 기술적 근거를 설명하게 하기</li>
+          <li><strong>의식적 성찰(Reflection)</strong>: 메타인지를 자극하는 회고</li>
+          <li><strong>학습 대화</strong>: 동료에게 설명하고 질문받으며 개념 단단히 하기</li>
+        </ul>
+        <div class="card-foot">
+          <span>핵심: 의도적인 마찰로 진짜 학습 확보</span>
+          <a href="https://boostcamp.connect.or.kr/insight/ai/learning-in-ai-era" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>4. 마스터 JK 노트: 미션을 설계하며</h3>
+        <p>코드스쿼드 모바일 마스터 JK가 정리한 부스트캠프 미션 설계 철학입니다.</p>
+        <ul>
+          <li><strong>목표지향 학습의 함정</strong>: 겉으로 화려한 프로젝트나 암기식 코테 만점은 '익숙함'을 '이해'로 착각하게 만듦</li>
+          <li><strong>낯선 문제(미션)의 힘</strong>: 테스트 케이스와 설계 기준을 스스로 세우게 하여 지식 학습과 구현 사이의 균형을 훈련</li>
+        </ul>
+        <div class="card-foot">
+          <span>핵심: 결과물보다 설계·피드백 과정</span>
+          <a href="https://boostcamp.connect.or.kr/insight/ai/mission-design" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="ch3">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Chapter 3 · Expert Insight</span>
+        <h2>현업 리더 3인이 말하는 AI 시대 개발자</h2>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <h3>경험, 훈련, 그리고 함께 바뀌는 조직</h3>
+        <p><strong>NAVER Search Product Dev</strong></p>
+        <div class="quote">"이제는 단순 vibe coding을 넘어 에이전트를 조율하고 감독하는 <strong>agentic engineering</strong>의 시대"</div>
+        <ul>
+          <li>도구 진화로 개인 구현 속도는 극적으로 빨라졌지만, AI에 완전 위임 가능한 작업은 아직 0~20% 수준</li>
+          <li>개인의 속도가 곧 제품의 속도는 아니며, 결국 경험과 훈련으로 <strong>시스템의 문제를 시스템으로 푸는 역량</strong>이 필요</li>
+        </ul>
+        <div class="card-foot">
+          <span>NAVER</span>
+          <a href="https://boostcamp.connect.or.kr/insight/expert/ai-dev" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>AI 시대를 맞이하는 예비 개발자들에게</h3>
+        <p><strong>Meta (New York) 소프트웨어 엔지니어</strong></p>
+        <div class="quote">"코드 작성의 비중은 줄고, <strong>무엇을 만들어야 하는지 판단하는 능력</strong>이 본질이 됐다"</div>
+        <ul>
+          <li>지루한 세팅·레거시 분석을 AI가 덜어주면서 프로그래밍은 그 어느 때보다 재밌어짐</li>
+          <li>초년생은 AI 결과물의 품질을 혼자 판단하기 어렵기 때문에 기술 스택보다 <strong>좋은 멘토를 찾는 일</strong>을 우선순위에 둘 것</li>
+          <li>정답 없는 변화를 견디는 <strong>불확실성 수용 태도</strong> 강조</li>
+        </ul>
+        <div class="card-foot">
+          <span>Meta</span>
+          <a href="https://boostcamp.connect.or.kr/insight/expert/ai-junior" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>프로그래머는 사람과 컴퓨터를 잇는 역할</h3>
+        <p><strong>SpaceVision AI 총괄 개발 이사</strong></p>
+        <div class="quote">"대혼란의 시대에도 나침반은 하나: 프로그래머는 <strong>사용자와 컴퓨터</strong> 두 접점을 잇는다"</div>
+        <ul>
+          <li><strong>사용자 접점</strong>: 쓰이는 프로그램을 위한 가설·실험·변경(유지보수) → 핵심은 테스트·리뷰·애자일 같은 <strong>피드백 루프</strong></li>
+          <li><strong>컴퓨터 접점</strong>: 트래픽·장애·데이터 증가·보안 취약점 등 물리적 한계를 다루는 운영 역량</li>
+        </ul>
+        <div class="card-foot">
+          <span>SpaceVision AI</span>
+          <a href="https://boostcamp.connect.or.kr/insight/expert/ai-programmer" target="_blank" rel="noopener">원문 보기 ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="missions">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag">Hands-on · Free Archive</span>
+        <h2>직접 해보기: 챌린지 CS 미션 13개</h2>
+        <p class="sec-sub">부스트캠프 웹·모바일 챌린지에서 실제로 쓰인 CS 구현 과제 전체 공개본 (요구사항 + 동작 예시 포함)</p>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <strong>권장 활용법 3단계</strong> (<a href="https://boostcamp.connect.or.kr/insight/challenge-content/guide" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">미션 가이드 보기</a>)<br />
+      ① 요구사항을 읽고 공부할 개념·구현할 기능을 쪼개 <strong>나만의 체크포인트</strong> 작성 →
+      ② AI에게 바로 답을 맡기지 말고 필요한 CS 개념을 찾아 <strong>직접 구현</strong> →
+      ③ 체크포인트와 '확인할 사항'으로 스스로 점검·개선
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="미션 분야 필터">
+      <button class="filter-btn active" data-filter="all">전체 (13)</button>
+      <button class="filter-btn" data-filter="os">OS · 시스템 (4)</button>
+      <button class="filter-btn" data-filter="design">설계 · 패러다임 (4)</button>
+      <button class="filter-btn" data-filter="concurrency">동시성 · 네트워크 (3)</button>
+      <button class="filter-btn" data-filter="tool">도구 · AI (2)</button>
+    </div>
+
+    <div class="grid-3" id="mission-grid">
+
+      <article class="card mission-card" data-cat="os">
+        <div style="margin-bottom:8px;"><span class="pill pill-green">OS · 시스템</span></div>
+        <h3>01. 리눅스와 자동화</h3>
+        <p>리눅스/유닉스 터미널 환경에 익숙해지고, 반복 작업을 자동화하는 스크립트를 직접 구성합니다.</p>
+        <div class="card-foot">
+          <span>CLI · 셸 자동화</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/linux-and-automation" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card mission-card" data-cat="design">
+        <div style="margin-bottom:8px;"><span class="pill">설계 · 패러다임</span></div>
+        <h3>02. 데이터 변환</h3>
+        <p>XML 데이터를 트리 자료구조로 파싱하고, 이를 분석해 다시 JSON으로 변환하는 파서를 구현합니다.</p>
+        <div class="card-foot">
+          <span>Parser · 트리 구조</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/data-transformation" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card mission-card" data-cat="os">
+        <div style="margin-bottom:8px;"><span class="pill pill-green">OS · 시스템</span></div>
+        <h3>03. 프로세스 메모리 분석</h3>
+        <p>가상 메모리와 Stack·Heap·Text·GVAR 영역의 역할을 이해하고, 프로세스 메모리 관리 동작을 구현합니다.</p>
+        <div class="card-foot">
+          <span>가상 메모리 · Stack/Heap</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/process-memory-analysis" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card mission-card" data-cat="design">
+        <div style="margin-bottom:8px;"><span class="pill">설계 · 패러다임</span></div>
+        <h3>04. 객체지향 보드게임</h3>
+        <p>작은 역할의 클래스부터 점진적으로 분리·일반화하며 객체지향 설계와 파일 분리를 훈련합니다.</p>
+        <div class="card-foot">
+          <span>OOP · 클래스 설계</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/object-oriented-board-game" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card mission-card" data-cat="os">
+        <div style="margin-bottom:8px;"><span class="pill pill-green">OS · 시스템</span></div>
+        <h3>05. 파일 분석 라이브러리</h3>
+        <p>파일 Path 문자열을 처리하는 라이브러리를 직접 만들고, 정규표현식으로 URL 기준을 판별·추출합니다.</p>
+        <div class="card-foot">
+          <span>Path 처리 · 정규표현식</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/file-analysis-library" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card mission-card" data-cat="os">
+        <div style="margin-bottom:8px;"><span class="pill pill-green">OS · 시스템</span></div>
+        <h3>06. 파일 시스템</h3>
+        <p>OS 파일 시스템·디렉토리·텍스트/바이너리 파일의 동작을 이해하고 시스템콜/API 기반 파일 I/O를 구현합니다.</p>
+        <div class="card-foot">
+          <span>파일 I/O · 바이너리</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/file-system" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card mission-card" data-cat="design">
+        <div style="margin-bottom:8px;"><span class="pill">설계 · 패러다임</span></div>
+        <h3>07. 함수형 프로그래밍</h3>
+        <p>순수 함수, 불변성(Immutable), 참조 투명성을 지키며 부작용 없는 데이터 구조와 알고리즘을 구현합니다.</p>
+        <div class="card-foot">
+          <span>순수 함수 · 불변성</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/functional-programming" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card mission-card" data-cat="concurrency">
+        <div style="margin-bottom:8px;"><span class="pill pill-amber">동시성 · 네트워크</span></div>
+        <h3>08. 레이스 컨디션</h3>
+        <p>프로세스와 스레드의 차이를 이해하고, 멀티스레드 공유 자원 접근 시 발생하는 레이스 컨디션과 대응법을 구현합니다.</p>
+        <div class="card-foot">
+          <span>멀티스레드 · 동기화</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/race-condition" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card mission-card" data-cat="design">
+        <div style="margin-bottom:8px;"><span class="pill">설계 · 패러다임</span></div>
+        <h3>09. 이벤트 매니저</h3>
+        <p>Publisher-Subscriber 패턴과 싱글톤을 적용해 동기·비동기 이벤트 기반 동작을 지원하는 EventManager를 구현합니다.</p>
+        <div class="card-foot">
+          <span>Pub-Sub · 싱글톤</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/event-manager" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card mission-card" data-cat="concurrency">
+        <div style="margin-bottom:8px;"><span class="pill pill-amber">동시성 · 네트워크</span></div>
+        <h3>10. 부스트 영상 서비스</h3>
+        <p>동시 다중 영상 업로드·변환·검증 파이프라인을 스레드 풀·이벤트 큐·비동기 처리로 시뮬레이션합니다.</p>
+        <div class="card-foot">
+          <span>비동기 · 스레드 풀 · 큐</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/boost-video-service" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card mission-card" data-cat="tool">
+        <div style="margin-bottom:8px;"><span class="pill pill-purple">도구 · AI</span></div>
+        <h3>11. 버전 관리 도구</h3>
+        <p>Git 내부 동작과 object 저장 구조, SHA 해시 기반 파일 상태 변화를 직접 구현하며 VCS 원리를 익힙니다.</p>
+        <div class="card-foot">
+          <span>Git 내부 · SHA · VCS</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/version-control-tool" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card mission-card" data-cat="tool">
+        <div style="margin-bottom:8px;"><span class="pill pill-purple">도구 · AI</span></div>
+        <h3>12. 벡터DB 만들기</h3>
+        <p>word2vec·임베딩·인덱싱·유사도 거리 계산을 학습하고 간단한 벡터 DB와 응용 프로그램을 직접 구현합니다.</p>
+        <div class="card-foot">
+          <span>벡터 임베딩 · 유사도 검색</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/vector-database" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+      <article class="card mission-card" data-cat="concurrency">
+        <div style="margin-bottom:8px;"><span class="pill pill-amber">동시성 · 네트워크</span></div>
+        <h3>13. 부스트 쇼핑</h3>
+        <p>JSON 기반 TCP(유니캐스트)와 UDP(브로드캐스트) 클라이언트·서버 및 세션·연결 관리를 직접 구현합니다.</p>
+        <div class="card-foot">
+          <span>TCP/UDP · 소켓 · JSON</span>
+          <a href="https://boostcamp.connect.or.kr/insight/challenge-content/boost-shopping" target="_blank" rel="noopener">미션 열기 ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>출처: <a href="https://boostcamp.connect.or.kr/insight/introduction" target="_blank" rel="noopener">네이버 커넥트재단 부스트캠프 인사이트</a></span>
+    <span>정리 기준일: 2026-12-23</span>
+  </footer>
+
+</main>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.mission-card');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f);
+      });
+    });
+  });
+</script>
+</body>
+</html>

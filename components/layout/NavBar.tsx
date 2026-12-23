@@ -7,6 +7,7 @@ import ThemeToggle from '@/components/ui/ThemeToggle'
 import { t, pathForLocale, type Locale, type UiKey } from '@/lib/i18n'
 
 const CORE_LINKS = [
+  { href: '/#projects', labelKey: 'projects' as UiKey }, // 홈의 프로젝트 목록
   { href: '/resume', labelKey: 'resume' as UiKey },
   { href: '/about', labelKey: 'about' as UiKey },
   { href: '/blog', labelKey: 'blog' as UiKey },
@@ -23,9 +24,10 @@ const TOGGLABLE_LINKS = [
 // (비로그인 방문자에겐 존재 자체가 안 보여서 로그인 벽에 부딪히는 경험이 없다)
 const adminOnlyLinks = [{ href: '/maps', labelKey: 'maps' as UiKey }]
 
-// 현재 경로가 해당 링크에 속하는지 (홈은 정확히 '/', 나머지는 접두사 매칭)
+// 현재 경로가 해당 링크에 속하는지 (홈은 정확히 '/', 프로젝트는 작업 페이지, 나머지는 접두사 매칭)
 function isActive(pathname: string, href: string) {
   if (href === '/') return pathname === '/'
+  if (href.endsWith('#projects')) return /^(\/en)?\/work\//.test(pathname)
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
@@ -68,7 +70,7 @@ export default function NavBar({ isAdmin = false, navVisibility, locale = 'ko' }
     : [...CORE_LINKS, ...TOGGLABLE_LINKS.filter((l) => navVisibility?.[l.key] ?? true)]
 
   const links = isEn
-    ? CORE_LINKS.map((l) => ({ ...l, href: l.href === '/blog' ? '/blog' : `/en${l.href}` }))
+    ? CORE_LINKS.map((l) => ({ ...l, href: l.href === '/blog' ? '/blog' : `/en${l.href.replace('/#', '#')}` }))
     : koLinks
 
   // 반대 로케일로 가는 경로. /en에 짝이 있는 곳(홈·소개·프로젝트 상세 /work/<slug>)은

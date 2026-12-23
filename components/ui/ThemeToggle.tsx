@@ -56,7 +56,15 @@ export default function ThemeToggle({ locale = 'ko' }: { locale?: Locale }) {
       // 모양은 html의 dark 클래스(<head> 스크립트가 첫 화면 전에 정함)를 따른다 — 마운트 전 기본값으로 그렸다가 튀지 않게
       className="relative inline-flex w-11 h-6 rounded-full bg-border transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg dark:border dark:border-border dark:bg-surface"
     >
-      <span className="absolute top-0.5 w-5 h-5 translate-x-0.5 rounded-full bg-text-primary shadow-sm transition-transform duration-200 dark:translate-x-5" />
+      <span className="absolute top-0.5 flex h-5 w-5 translate-x-0.5 items-center justify-center rounded-full bg-text-primary text-bg shadow-sm transition-transform duration-200 dark:translate-x-5">
+        <svg className="dark:hidden" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+          <circle cx="8" cy="8" r="2.6" fill="currentColor" />
+          <path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1 1M11.5 11.5l1 1M3.5 12.5l1-1M11.5 4.5l1-1" />
+        </svg>
+        <svg className="hidden dark:block" width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M13.6 10.2A6.2 6.2 0 0 1 5.8 2.4a6.2 6.2 0 1 0 7.8 7.8z" />
+        </svg>
+      </span>
     </button>
   )
 }

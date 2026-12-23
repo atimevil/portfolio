@@ -168,16 +168,18 @@ export function mount({ root, canvas, tip, spots }) {
         loop: true,
         playsInline: true,
       })
-      video.addEventListener(
-        'playing',
-        () => {
-          const t = new THREE.VideoTexture(video)
-          t.colorSpace = THREE.SRGBColorSpace
-          t.flipY = false
-          monitor.material.map = t
-        },
-        { once: true },
-      )
+      // 재생 신호만 보고 바꾸면 첫 장이 늦을 때 모니터가 까맣게 남는다(아이폰). 실제로 한 장이 온 뒤에 바꾼다
+      const swap = () => {
+        if (gone) return
+        const t = new THREE.VideoTexture(video)
+        t.colorSpace = THREE.SRGBColorSpace
+        t.flipY = false
+        t.needsUpdate = true
+        monitor.material.map = t
+        monitor.material.needsUpdate = true // 영상은 색을 푸는 식이 달라서 다시 준비해야 뿌옇지 않다
+      }
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(swap)
+      else video.addEventListener('timeupdate', swap, { once: true })
     }
     if (video.paused) video.play().catch(() => {})
   }

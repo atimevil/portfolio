@@ -14,7 +14,7 @@ export interface Spot {
 
 // 번들러가 따라가지 않게 주소를 변수로 둔다. 3D 코드는 public/room에 따로 두고 홈에서만 받는다.
 // 뒤의 번호는 public/room 파일들의 지문이다. 파일을 바꾸면 lib/__tests__/journey.test.ts가 새 번호를 알려 준다.
-export const ROOM_VERSION = 'a8037980'
+export const ROOM_VERSION = '5ce19cd8'
 const SCRIPT = `/room/room.js?v=${ROOM_VERSION}`
 const THREE = '/room/three.module.min.js'
 

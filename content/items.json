@@ -423,11 +423,11 @@
     "type": "activity",
     "year": "2026.07.01~15",
     "title": "2026 AI·SW중심대학 디지털 경진대회 AI부문 28위 / 269팀",
-    "description": "DACON 진행, IITP 주최. 팀장으로 참가해 AI 에이전트의 다음 행동을 14개 클래스로 예측했고 RunPod GPU에서 학습했다. 추론 10분·1GB·오프라인 제약 아래 269팀 중 28위(팀 HUE, Macro-F1 0.79334). 계속 혼동되던 4개 클래스는 모델 성능이 아니라 라벨 모호성으로 진단했다. 입력 37.6%가 잘려나가던 것과 실패한 앙상블의 원인이 보정되지 않은 logit임도 찾아냈다.",
+    "description": "AI 에이전트가 다음에 할 행동을 14가지 중에서 맞히는 대회. 팀장으로 참가했다. 끝까지 헷갈리던 4가지는 모델이 아니라 정답 표시가 모호한 탓임을 밝혔고, 입력의 37.6%가 잘려 나가던 문제도 찾아냈다.",
     "measure": false,
     "metrics": "28 / 269 | 팀 중 순위 · Macro-F1 0.79334",
     "title_en": "2026 AI·SW-Centered University Digital Competition, AI track: 28th of 269 teams",
-    "description_en": "Run on DACON and hosted by IITP. As team lead, I predicted an AI agent's next action across 14 classes, training on RunPod GPUs, with inference limited to 10 minutes, 1 GB, and offline. We placed 28th of 269 teams (Team HUE, Macro-F1 0.79334). Four classes kept getting confused, and I traced that to ambiguous labels. I also found that 37.6% of inputs were being truncated and that the ensemble failed because its logits weren't calibrated.",
+    "description_en": "A contest to predict an AI agent's next action out of 14. I led the team. I traced four classes the model kept confusing to ambiguous labels, and found that 37.6% of the inputs were being cut off.",
     "metrics_en": "28 / 269 | Team rank · Macro-F1 0.79334"
   },
   {
@@ -435,16 +435,18 @@
     "type": "award",
     "year": "2026.08.27~29",
     "title": "호남권 SW중심대학 LLM 해커톤 경진대회 우수상",
-    "title_en": "Honam SW-Centered University LLM Hackathon: Excellence Award"
+    "title_en": "Honam SW-Centered University LLM Hackathon: Excellence Award",
+    "description": "설문으로 팀원의 성향과 궁합을 알려 주는 서비스를 만들었다. 서버와 화면을 하나로 잇고 배포했다.",
+    "description_en": "We built a service that shows how a team fits together from a survey. I joined the server and the interface and deployed it."
   },
   {
     "id": "a3",
     "type": "activity",
     "year": "2026.06",
-    "title": "KCC 2026 논문 게재 — FinBERT와 LLM 성능 비교",
-    "description": "「미국 Yelp 리뷰 감성 분석 분류 모델 개발: FinBERT와 LLM 성능 비교」, 한국정보과학회 학술발표논문집 2026.06. 6인 중 2저자 (교신저자 조석헌(Seokheon Cho), UCSD). 논문에 실린 실험을 돌리고 영문 초록을 썼다. UCSD 프로그램이 끝난 뒤에도 이어서 원고 교정과 제출까지 맡았다.",
+    "title": "KCC 2026 논문 게재: FinBERT와 LLM 성능 비교",
+    "description": "한국정보과학회 학술대회에 실린 논문, 저자 6명 중 2저자. 논문에 실린 실험을 돌리고 영문 초록을 썼으며, 연수가 끝난 뒤에도 원고 교정과 투고를 맡았다. [연구 내용 보기](/work/finbert-vs-llm)",
     "title_en": "KCC 2026 paper: FinBERT vs. LLM performance comparison",
-    "description_en": "「미국 Yelp 리뷰 감성 분석 분류 모델 개발: FinBERT와 LLM 성능 비교」 (\"Sentiment Classification of U.S. Yelp Reviews: FinBERT vs. LLMs\"), Korea Computer Congress (KCC) 2026, Korean Institute of Information Scientists and Engineers (KIISE), June 2026. Second author of six (corresponding author: Seokheon Cho, UCSD). I ran the experiments the paper reports, wrote its English abstract, and proofread and submitted the manuscript after the UCSD program ended."
+    "description_en": "Published at a Korean Institute of Information Scientists and Engineers conference. Second of six authors. I ran the experiments, wrote the English abstract, and handled revisions and submission after the program ended. [About the study](/en/work/finbert-vs-llm)"
   },
   {
     "id": "a4",
@@ -459,19 +461,19 @@
     "id": "a5",
     "type": "activity",
     "year": "2026.01~02",
-    "title": "2026년 동계 해외교육연수(QI AI 연구 집중형 프로젝트) 프로그램 수료",
-    "description": "16기 부기수장, 미국 Yelp 리뷰 감성 분석 분류 모델 개발: FinBERT와 LLM 성능 비교 논문 작성",
-    "title_en": "2026 Winter Overseas Program (QI AI Research Intensive)",
-    "description_en": "Deputy leader of cohort 16. Wrote the paper 「미국 Yelp 리뷰 감성 분석 분류 모델 개발: FinBERT와 LLM 성능 비교」 (\"Sentiment Classification of U.S. Yelp Reviews: FinBERT vs. LLMs\")."
+    "title": "UC 샌디에이고 퀄컴연구소 AI 연구 프로그램 수료",
+    "description": "교내 선발로 다녀온 동계 해외교육연수. 16기 부기수장을 맡았고, 위 논문을 여기서 시작했다.",
+    "title_en": "AI research program, Qualcomm Institute, UC San Diego",
+    "description_en": "A winter overseas program I was selected for by my university. I was deputy leader of cohort 16, and the paper above began here."
   },
   {
     "id": "a6",
     "type": "award",
     "year": "2026.09.17",
     "title": "AI Pilot Top Gun Challenge 2026 장려상 (KAI 사장상)",
-    "description": "한국항공대 총장배 1:1 공중전 AI 대회(290개 팀 참가)에 2인 팀 Check-Six 팀장으로 나가 행동 트리와 강화학습 에이전트의 구조와 실험 방향을 정했다. Claude Code 검증 스킬로 평가 문제 17건을 찾았고, 스스로 걸어 둔 조준점 회전 상한(20°/s)을 풀어 잔여 체력 차를 32%에서 41%로 올렸다. 예선 4승 2패, 16강 2승 1패로 8강에 진출했다.",
+    "description": "290팀이 나온 1:1 공중전 AI 대회. 2인 팀 팀장으로 AI의 구조와 실험 방향을 정했고, 스스로 걸어 둔 조준 속도 제한을 풀어 남은 체력 차이를 32%에서 41%로 늘렸다. 8강에 들었다. [Check-Six 보기](/work/ai-pilot)",
     "title_en": "AI Pilot Top Gun Challenge 2026: Honorable Mention (KAI President's Award)",
-    "description_en": "A 1v1 air-combat AI contest hosted by Korea Aerospace University (290 teams). I led the two-person team Check-Six and set the structure and direction of experiments for a behavior tree and a reinforcement learning agent. A Claude Code audit skill flagged 17 evaluation issues, and removing a 20°/s aim-point turn-rate cap I had set myself raised the remaining-HP margin from 32% to 41%. We went 4–2 in the preliminaries and 2–1 in the round of 16, reaching the quarterfinals.",
+    "description_en": "A one-on-one dogfight AI contest with 290 teams. I led a team of two, set the structure and direction of experiments, and lifted an aiming-speed limit I had set myself, raising the remaining health margin from 32% to 41%. We reached the top 8. [About Check-Six](/en/work/ai-pilot)",
     "measure": true,
     "metrics": "8강 | 토너먼트 진출\n장려상 | KAI 사장상",
     "metrics_en": "Top 8 | Knockout bracket\nHonorable Mention | KAI President’s Award"
@@ -481,9 +483,9 @@
     "type": "award",
     "year": "2026.07.30~31",
     "title": "호남 IS 해커톤 장려상",
-    "description": "제주에서 1박 2일로 열린 해커톤. AI 스마트팜 사전 설계 서비스 [안스마트팜](/work/ansmartfarm)으로 참가했다(팀 조대조).",
+    "description": "제주에서 1박 2일로 열린 해커톤. 스마트팜 배치와 비용을 미리 계산해 주는 [안스마트팜](/work/ansmartfarm)으로 참가했다.",
     "title_en": "Honam IS Hackathon: Honorable Mention",
-    "description_en": "A two-day overnight hackathon in Jeju. I took part with An-SmartFarm, an AI smart-farm pre-design service ([An-SmartFarm](/en/work/ansmartfarm), Team Jodaejo)."
+    "description_en": "A two-day hackathon in Jeju. We entered with [AN SmartFarm](/en/work/ansmartfarm), which plans a greenhouse and its cost."
   },
   {
     "id": "a8",
@@ -499,11 +501,11 @@
     "type": "award",
     "year": "2025.10~11",
     "title": "2025년 조선대학교 SW중심대학 AI 챌린지 최우수상",
-    "description": "500M MACs 제한 아래 균열 분할(crack segmentation) 과제. EfficientNet-B0 + GroupNorm U-Net 디코더를 499.5M MACs로 맞췄다. 리더보드 5위였으나 상위 3팀이 500M MACs 제한을 초과해 실격, 30팀 중 최종 2위. 파라미터 5.01M / MACs 499.5M.\n[Kaggle 대회 페이지](https://www.kaggle.com/competitions/2025-csu-sw-ai-challenge)",
+    "description": "사진에서 갈라진 곳을 찾는 AI를 만드는 대회. 계산량 제한(500M MACs, 약 5억 번) 안에 모델을 맞추는 것이 조건이었고, 499.5M으로 맞췄다. 제한을 넘긴 상위 세 팀이 실격되어 30팀 중 최종 2위를 했다. [대회 페이지](https://www.kaggle.com/competitions/2025-csu-sw-ai-challenge)",
     "measure": true,
     "metrics": "2 / 30 | 최종 순위 · MACs 499.5M (제한 500M)",
     "title_en": "2025 Chosun University SW-Centered University AI Challenge: Top Excellence Award",
-    "description_en": "A crack segmentation task under a 500M MACs budget. I tuned an EfficientNet-B0 encoder with a GroupNorm U-Net decoder to 499.5M MACs. We were 5th on the leaderboard. The top three teams went over the 500M MACs limit and were disqualified, so we finished 2nd of 30. Our model had 5.01M parameters and used 499.5M MACs.\n[Kaggle competition page](https://www.kaggle.com/competitions/2025-csu-sw-ai-challenge)",
+    "description_en": "A contest to build an AI that finds cracks in photos under a limit of 500M MACs (about 500 million operations). Our model used 499.5M. The top three teams went over the limit and were disqualified, so we finished 2nd of 30. [Contest page](https://www.kaggle.com/competitions/2025-csu-sw-ai-challenge)",
     "metrics_en": "2 / 30 | Final rank · 499.5M MACs (limit 500M)"
   },
   {
@@ -511,9 +513,9 @@
     "type": "award",
     "year": "2025.04",
     "title": "제5회 미래와 소프트웨어 공모전 우수상",
-    "description": "재단법인 미래와소프트웨어 주최 정보보안 SW 웹·앱 개발 공모전 (전국 98개 대학 204팀)",
+    "description": "전국 98개 대학 204팀이 나온 정보보안 공모전. 통화 녹음에서 합성 음성을 찾는 [딥보이스 탐지 서비스](/work/deepvoice-detector)의 서버를 만들었다.",
     "title_en": "5th Future & Software Contest: Excellence Award",
-    "description_en": "An information security web/app development contest hosted by the Future & Software Foundation, with 204 teams from 98 universities nationwide."
+    "description_en": "An information security contest with 204 teams from 98 universities. I built the server for a [service that finds synthetic voices in calls](/en/work/deepvoice-detector)."
   },
   {
     "id": "a11",
@@ -528,9 +530,9 @@
     "type": "activity",
     "year": "2026.09.19",
     "title": "Making AI Beneficial Challenge 2026 (MABC) 결선 진출",
-    "description": "2026.09.19 결선 진출. Upstage 주최. 학습자 프로필과 원문에서 지금 필요한 어휘만 골라 단어 카드로 만드는 서비스로 진출했다. [mabc-vocab-curator](https://github.com/atimevil/mabc-vocab-curator)",
+    "description": "Upstage가 연 대회. 글과 내 상황을 넣으면 지금 필요한 단어만 골라 주는 [VOCAB CURATOR](/work/vocab-curator)로 결선에 올랐다.",
     "title_en": "Making AI Beneficial Challenge 2026 (MABC): Finalist",
-    "description_en": "Reached the finals on September 19, 2026, at a competition hosted by Upstage. Our entry picks only the vocabulary a learner needs right now, based on their profile and a source text, and turns it into word cards. [mabc-vocab-curator](https://github.com/atimevil/mabc-vocab-curator)"
+    "description_en": "A competition hosted by Upstage. We reached the finals with [VOCAB CURATOR](/en/work/vocab-curator), which picks only the words you need right now."
   },
   {
     "id": "p10",
@@ -672,10 +674,10 @@
     "type": "award",
     "year": "2026.09.29~30",
     "title": "2026 호남권 SW 창업 아이디어 경진대회 최우수상",
-    "description": "배경지식 없이는 이해하기 어렵고 흥미를 잃기 쉬운 문화유산 관람을, 실제 유물을 단서로 푸는 추리 게임으로 바꿔 역사에 대한 이해와 몰입을 높이는 체험 서비스. 팀에서 기획을 함께하고 시연 영상을 만들었다.",
+    "description": "실제 유물을 단서로 푸는 문화유산 추리 게임 '여록'. 팀에서 기획을 함께하고 시연 영상을 만들었다.",
     "id": "1790759360989",
     "title_en": "2026 Honam SW Startup Idea Competition: Top Excellence Award",
-    "description_en": "A hands-on heritage experience that turns museum visits, which are hard to follow without background knowledge and easy to lose interest in, into a detective game solved with real artifacts as clues, deepening understanding of and immersion in history. I worked on the concept with the team and made the demo video."
+    "description_en": "Yeorok, a heritage detective game with real artifacts as clues. I worked on the concept with the team and made the demo video."
   },
   {
     "id": "a13",
@@ -683,8 +685,8 @@
     "year": "2026.10.29~30",
     "title": "2026 SUMTECH 해커톤 우수상",
     "title_en": "2026 SUMTECH Hackathon: Excellence Award",
-    "description": "5인 팀으로 공모전 첫 참가자 팀 매칭 서비스 '가치해봄'을 만들었다. 개발 전담.",
-    "description_en": "Built Gachi Haebom, a team-matching service for first-time contestants, with a five-person team. Sole developer."
+    "description": "공모전에 처음 나가는 사람끼리 팀을 만드는 서비스 [가치해봄](/work/gachi-haebom)을 이틀 만에 만들었다. 5인 팀에서 개발과 발표를 맡았다.",
+    "description_en": "In two days we built [Gachi Haebom](/en/work/gachi-haebom), team matching for first-time contestants. I was the developer and presenter in a team of five."
   },
   {
     "id": "a14",
@@ -692,16 +694,16 @@
     "year": "2026.11.05~06",
     "title": "2026 METAmobility 자율주행 자동차 경진대회 금상",
     "title_en": "2026 METAmobility Autonomous Vehicle Competition: Gold Award",
-    "description": "3인 팀 팀장으로 자이카의 주행 코드를 설계했다. 1~3바퀴는 영상 처리, 4~5바퀴는 E2E AI 모델로 감점 포함 146초에 5바퀴를 완주해 2위.",
-    "description_en": "Led a three-person team and designed the driving code for a Xycar. Laps 1–3 ran on image processing and laps 4–5 on an end-to-end AI model, finishing five laps in 146 seconds including penalties for second place."
+    "description": "3인 팀 팀장으로 모형차의 주행 코드를 설계했다. 감점을 포함해 146초에 5바퀴를 완주하고 2위를 했다. [자이카 보기](/work/xycar-autonomous)",
+    "description_en": "I led a team of three and designed the driving code. The car finished five laps in 146 seconds including penalties, for second place. [About Xycar](/en/work/xycar-autonomous)"
   },
   {
     "type": "activity",
     "year": "2026.10.31",
     "title": "AITOP100 본선 진출",
-    "description": "https://aitop100.org/",
+    "description": "예선을 거쳐 본선 100명에 뽑혔다. [대회 페이지](https://aitop100.org/)",
     "title_en": "AITOP100: Advanced to the Finals",
-    "description_en": "Passed the qualifying round and advanced to the finals.",
+    "description_en": "Selected as one of 100 finalists after the qualifying round. [Contest page](https://aitop100.org/)",
     "id": "1793938410097",
     "onHome": true
   }

@@ -35,7 +35,7 @@ export default async function NotFound() {
         <ul className="mt-8 flex flex-wrap gap-3 text-sm">
           {[
             { href: home, label: en ? 'Home' : '홈' },
-            { href: about, label: en ? 'About & projects' : '소개 · 프로젝트' },
+            { href: about, label: en ? 'About' : '소개' },
             { href: '/blog', label: en ? 'Writing (Korean)' : '글' },
           ].map((l) => (
             <li key={l.href}>

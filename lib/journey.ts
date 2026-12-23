@@ -20,6 +20,8 @@ export interface Entry {
   prize?: { name: Text; contest: Text }
   image?: string
   video?: string
+  /** 작업 페이지 대신 글 목록으로 보낼 때 */
+  href?: string
   /** 펼친 줄 안에서 바로 띄워 볼 수 있는 주소 */
   live?: string
   /** 줄을 펼치면 나오는 이야기. 있으면 대표 작업이다. */
@@ -33,6 +35,15 @@ const EXCELLENCE: Text = { ko: '우수상', en: 'Excellence' }
 const HONORABLE: Text = { ko: '장려상', en: 'Honorable Mention' }
 
 export const JOURNEY: Entry[] = [
+  {
+    from: '2026.12',
+    name: { ko: '한국어 LLM 만들기', en: 'A Korean LLM from scratch' },
+    what: { ko: '맥북 한 대로 처음부터 학습시킨 언어 모델, 글 5편', en: 'A language model trained on one MacBook, in five posts (Korean)' },
+    team: { ko: '혼자', en: 'Solo' },
+    line: { ko: '맥북으로 직접 학습시켜 계산과 단위 변환 80문항 정답률을 2.5%에서 75%로 올렸습니다', en: 'Trained it on a MacBook and raised its score on 80 arithmetic and unit questions from 2.5% to 75% (posts in Korean)' },
+    image: '/home/shot-llm.webp',
+    href: '/blog?tag=MLX',
+  },
   {
     slug: 'xycar-autonomous',
     from: '2026.11',

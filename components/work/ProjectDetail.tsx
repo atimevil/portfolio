@@ -15,7 +15,7 @@ import { t, localized, type Locale } from '@/lib/i18n'
 /**
  * 프로젝트 상세(/work/<slug>).
  *
- * 소개 페이지는 목록만 갖고, 케이스 스터디·지표·그림 같은 깊은 내용은 여기 산다.
+ * 홈은 목록만 갖고, 케이스 스터디·지표·그림 같은 깊은 내용은 여기 산다.
  * 프로젝트마다 고유 주소가 생기므로 지원서에 특정 건만 링크할 수 있다.
  */
 export default function ProjectDetail({ project, locale = 'ko' }: { project: PortfolioItem; locale?: Locale }) {
@@ -46,7 +46,6 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
       ['csResult', localized(project, 'result', locale)],
     ] as const
   ).filter(([, body]) => body?.trim())
-  const aboutHref = locale === 'en' ? '/en/about' : '/about'
   const homeHref = locale === 'en' ? '/en' : '/'
   const workBase = locale === 'en' ? '/en/work' : '/work'
   // 하나 읽고 나면 뒤로 가는 것 말고 할 게 없었다. 이웃 프로젝트로 이어준다.
@@ -57,13 +56,13 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
 
   return (
     <main id="main" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
-      {/* 홈에서 왔든 소개에서 왔든 돌아갈 곳을 둘 다 보여준다(← 소개 하나로는 홈에서 온 방문자가 막혔다) */}
+      {/* 홈 첫 화면과 홈의 프로젝트 목록, 돌아갈 곳을 둘 다 보여준다 */}
       <nav aria-label={t(locale, 'projects')} className="page-bar !justify-start !gap-2">
         <Link href={homeHref} className="min-h-[24px] inline-flex items-center transition-colors hover:text-accent">
           {t(locale, 'home')}
         </Link>
         <span aria-hidden="true" className="text-text-muted">/</span>
-        <Link href={aboutHref} className="min-h-[24px] inline-flex items-center transition-colors hover:text-accent">
+        <Link href={`${homeHref}#projects`} className="min-h-[24px] inline-flex items-center transition-colors hover:text-accent">
           {t(locale, 'projects')}
         </Link>
       </nav>

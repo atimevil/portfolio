@@ -4,10 +4,10 @@ import Pagination from '@/components/blog/Pagination'
 import { CategoryFilter, PageSizeSelect } from '@/components/blog/BlogFilters'
 import SearchBox from '@/components/blog/SearchBox'
 import { getAllPosts, stripMarkdown } from '@/lib/blog'
-import { mergedCategory } from '@/lib/blogCategory'
+import { isStudyNote, mergedCategory } from '@/lib/blogCategory'
 import { t, categoryLabel, blogBase, type Locale } from '@/lib/i18n'
 
-export const DEFAULT_PER_PAGE = 10
+export const DEFAULT_PER_PAGE = 20
 const ALLOWED_PER_PAGE = [5, 10, 20]
 
 export interface BlogHomeSearchParams {
@@ -16,6 +16,8 @@ export interface BlogHomeSearchParams {
   category?: string
   perPage?: string
   q?: string
+  /** '1'이면 공부 노트 묶음 */
+  notes?: string
 }
 
 /**
@@ -28,7 +30,9 @@ export default async function BlogHome({ searchParams, locale = 'ko' }: { search
   const tag = searchParams.tag?.trim()
   const category = mergedCategory(searchParams.category?.trim())
   const q = searchParams.q?.trim()
-  const filtering = Boolean(tag || category || q)
+  const notes = searchParams.notes === '1'
+  // 공부 노트 안에서는 분류를 골라도 그 묶음 안에 머문다. 그 밖의 분류·태그·검색은 모든 글에서 찾는다.
+  const filtering = Boolean(tag || q || (category && !notes))
   const base = blogBase(locale)
 
   const perPageParsed = Number(searchParams.perPage)
@@ -36,16 +40,22 @@ export default async function BlogHome({ searchParams, locale = 'ko' }: { search
 
   const allPosts = (await getAllPosts()).map((p) => ({ ...p, category: mergedCategory(p.category) }))
 
-  // 카테고리 목록은 현재 필터와 무관하게 전체 글 기준으로 집계 (필터바가 항상 안정적으로 보이도록)
+  const noteCount = allPosts.filter(isStudyNote).length
+  const tabs = [
+    { label: locale === 'en' ? 'Projects and contests' : '프로젝트와 대회', count: allPosts.length - noteCount, href: base, on: !filtering && !notes },
+    { label: locale === 'en' ? 'Study notes' : '공부 노트', count: noteCount, href: `${base}?notes=1`, on: !filtering && notes },
+  ]
+
+  // 분류는 공부 노트에서만 고른다. 고른 분류와 무관하게 묶음 전체를 센다.
   const categoryCounts = new Map<string, number>()
-  for (const p of allPosts) {
+  for (const p of allPosts.filter(isStudyNote)) {
     if (p.category) categoryCounts.set(p.category, (categoryCounts.get(p.category) ?? 0) + 1)
   }
   const categories = Array.from(categoryCounts.entries())
     .map(([name, count]) => ({ name, count }))
     .sort((a, b) => b.count - a.count)
 
-  let posts = allPosts
+  let posts = filtering ? allPosts : allPosts.filter((p) => isStudyNote(p) === notes)
   if (tag) posts = posts.filter((p) => p.tags?.includes(tag))
   if (category) posts = posts.filter((p) => p.category === category)
   if (q) {
@@ -65,7 +75,8 @@ export default async function BlogHome({ searchParams, locale = 'ko' }: { search
   const currentPage = Math.min(totalPages, Math.max(1, Math.floor(Number(searchParams.page)) || 1))
   const pagePosts = posts.slice((currentPage - 1) * perPage, currentPage * perPage)
 
-  const extraParams = { category, tag, q, perPage: perPage !== DEFAULT_PER_PAGE ? String(perPage) : undefined }
+  const inNotes = notes && !filtering ? '1' : undefined
+  const extraParams = { notes: inNotes, category, tag, q, perPage: perPage !== DEFAULT_PER_PAGE ? String(perPage) : undefined }
 
   const filterHeading = category
     ? locale === 'en'
@@ -82,7 +93,10 @@ export default async function BlogHome({ searchParams, locale = 'ko' }: { search
       <header className={filtering ? 'page-bar' : 'sky-head'}>
         {filtering ? (
           <div className="flex flex-1 flex-wrap items-center gap-3">
-            <h1>{filterHeading}</h1>
+            <h1>
+              {filterHeading}
+              {q && (category || tag) ? ` · "${q}"` : ''}
+            </h1>
             <span className="text-sm text-text-muted">
               {posts.length}
               {t(locale, 'count')}
@@ -104,9 +118,23 @@ export default async function BlogHome({ searchParams, locale = 'ko' }: { search
       </header>
 
       <section>
+        <nav aria-label={locale === 'en' ? 'Post groups' : '글 묶음'} className="mb-4 flex gap-6 border-b border-border">
+          {tabs.map((tab) => (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              aria-current={tab.on ? 'page' : undefined}
+              className={`-mb-px inline-flex min-h-11 items-center gap-1.5 border-b-2 font-semibold transition-colors ${
+                tab.on ? 'border-text-primary text-text-primary' : 'border-transparent text-text-secondary hover:text-text-primary'
+              }`}
+            >
+              {tab.label} <span className="font-normal text-text-secondary">{tab.count}</span>
+            </Link>
+          ))}
+        </nav>
         {/* 칩과 검색창을 한 줄에 두면 칩이 줄어들지 않아 검색창을 덮는다. 줄을 나눈다. */}
         <div className="mb-4 flex flex-col gap-3">
-          <CategoryFilter categories={categories} activeCategory={category} extraParams={extraParams} totalCount={allPosts.length} locale={locale} />
+          {inNotes && <CategoryFilter categories={categories} activeCategory={category} extraParams={extraParams} totalCount={noteCount} locale={locale} />}
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <SearchBox initialQuery={q} extraParams={{ category, tag, perPage: extraParams.perPage }} locale={locale} />
           </div>
@@ -118,9 +146,11 @@ export default async function BlogHome({ searchParams, locale = 'ko' }: { search
           // 목록은 본문을 안 쓴다. 그대로 넘기면 클라이언트 컴포넌트라 글 10개 본문이 페이지에 실려 간다
           <BlogViews posts={pagePosts.map((p) => ({ ...p, content: '' }))} locale={locale} />
         )}
-        <div className="mt-6 flex justify-end">
-          <PageSizeSelect perPage={perPage} extraParams={{ category, tag, q }} locale={locale} />
-        </div>
+        {(totalPages > 1 || perPage !== DEFAULT_PER_PAGE) && (
+          <div className="mt-6 flex justify-end">
+            <PageSizeSelect perPage={perPage} extraParams={{ notes: inNotes, category, tag, q }} locale={locale} />
+          </div>
+        )}
         <Pagination currentPage={currentPage} totalPages={totalPages} basePath={base} extraParams={extraParams} />
       </section>
     </main>

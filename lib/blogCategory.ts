@@ -10,3 +10,6 @@ export function mergedCategory(name: string | undefined): string | undefined
 export function mergedCategory(name: string | undefined) {
   return name && (SAME.get(name) ?? name)
 }
+
+/** 2024년까지의 글은 알고리즘·자료구조·보안 기초를 정리한 공부 노트라 따로 모은다. 그 뒤의 글은 프로젝트와 대회 기록이다. */
+export const isStudyNote = (post: { date: string }) => post.date < '2025'

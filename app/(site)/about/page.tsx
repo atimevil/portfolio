@@ -10,7 +10,7 @@ export function generateMetadata() {
   return buildPageMetadata({
     path: '/about',
     title: '소개',
-    description: `${name}의 기술 스택, 활동 및 수상 내역`,
+    description: `${name}의 학력, 연구, 수상과 활동`,
     languages: { ko: '/about', en: '/en/about' },
   })
 }

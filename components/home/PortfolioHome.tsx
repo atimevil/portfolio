@@ -105,7 +105,7 @@ export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
   // 관리자 화면에서 숨긴 작업은 방에서도 장면과 이름표가 함께 빠진다
   const scenes = SCENES.filter((x) => shown(x.entry))
   const more = MORE.flatMap((name) => {
-    const e: Pick<Entry, 'slug' | 'name' | 'what' | 'line' | 'team' | 'prize' | 'image' | 'live'> | undefined = [...JOURNEY, ...SIDE].find((x) => x.name.ko === name)
+    const e: Pick<Entry, 'slug' | 'name' | 'what' | 'line' | 'team' | 'prize' | 'image' | 'live' | 'href'> | undefined = [...JOURNEY, ...SIDE].find((x) => x.name.ko === name)
     return e && shown(e) && !scenes.some((x) => x.entry === e) ? [e] : []
   })
   const spots: Record<string, Spot> = {
@@ -229,7 +229,7 @@ export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
               return (
                 <li key={e.name.en}>
                   {/* 상세 페이지가 없는 작업은 실제 화면으로 보낸다 */}
-                  {e.slug ? <Link href={`${base}/work/${e.slug}`}>{card}</Link> : <a href={e.live}>{card}</a>}
+                  {e.slug ? <Link href={`${base}/work/${e.slug}`}>{card}</Link> : <a href={e.href ?? e.live}>{card}</a>}
                 </li>
               )
             })}
@@ -288,12 +288,13 @@ function Row({ e, locale, base }: { e: Entry; locale: Locale; base: string }) {
   const title = e.line?.[locale] ?? name
   const meta = [e.team?.[locale], e.prize?.contest[locale]].filter(Boolean)
   const main = !!e.story
+  const href = e.slug ? `${base}/work/${e.slug}` : e.href
 
   const head = (
     <>
       <time dateTime={e.from.replace('.', '-')}>{monthLabel(e, locale)}</time>
       <span className={s.text}>
-        <strong>{!main && e.slug ? <Link href={`${base}/work/${e.slug}`}>{title}</Link> : title}</strong>
+        <strong>{!main && href ? <Link href={href}>{title}</Link> : title}</strong>
         {/* 활동 줄은 제목에 이름이 들어 있어 되풀이하지 않는다 */}
         {e.what && (
           <small>

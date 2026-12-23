@@ -15,8 +15,8 @@ const UI = {
 
 /** 이력서도 같은 줄을 쓴다 */
 export const DEGREE = {
-  ko: { when: '2027.02', title: '컴퓨터공학 학사 졸업 예정' },
-  en: { when: '2027.02', title: 'BSc in Computer Engineering (expected)' },
+  ko: { when: '2027.02', title: '조선대학교 컴퓨터공학 학사 졸업 예정' },
+  en: { when: '2027.02', title: 'BSc in Computer Engineering, Chosun University (expected)' },
 }
 
 const H2 = 'mb-2 text-xl font-bold tracking-tight text-text-primary'

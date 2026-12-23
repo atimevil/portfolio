@@ -40,7 +40,7 @@ const MAIN: { slug: string; name: Text; when: Text; problem: Text; did: Text; re
     when: { ko: '2026.11, 3인 팀 팀장', en: '2026.11, lead of a team of three' },
     problem: { ko: '신호등과 장애물이 있는 트랙을 모형차가 스스로 완주하게 하기', en: 'Get a model car around a track with traffic lights and obstacles, unaided' },
     did: { ko: '1~3바퀴는 영상 처리로, 4~5바퀴는 직접 학습시킨 AI 모델(E2E)로 주행', en: 'Image processing for laps 1–3, an end-to-end model we trained for laps 4–5' },
-    result: { ko: '5바퀴를 146초에 완주, 2위(금상)', en: 'Five laps in 146 seconds, second place (Gold Award)' },
+    result: { ko: '감점 포함 146초에 5바퀴 완주, 2위(금상)', en: 'Five laps in 146 seconds with penalties, second place (Gold Award)' },
     image: '/home/shot-xycar.webp',
   },
 ]

@@ -42,13 +42,14 @@ export const JOURNEY: Entry[] = [
     line: { ko: '장애물을 보고도 부딪히던 원인을 찾아 고쳤습니다', en: 'Found and fixed the reason the car hit obstacles it could see' },
     prize: { name: GOLD, contest: { ko: 'METAmobility 자율주행 자동차 경진대회', en: 'METAmobility Autonomous Vehicle Competition' } },
     image: '/home/shot-xycar.webp',
+    video: '/videos/xycar.mp4',
     story: {
       stuck: { ko: '거리 센서가 장애물을 잡는데도 차가 부딪혔습니다.', en: 'The distance sensors picked up obstacles, yet the car still hit them.' },
       did: {
         ko: '기본 프로그램이 앞뒤 센서를 번갈아 기다리느라 멈추는 것이 원인이었습니다. 앞뒤를 따로 읽고, 멈추면 다시 연결되도록 바꿨습니다.',
         en: 'The stock program stalled while waiting on the front and rear sensors in turn. I made it read them separately and reconnect if one stops.',
       },
-      result: { ko: '5바퀴를 146초에 완주해 2위를 했습니다.', en: 'Five laps in 146 seconds, second place.' },
+      result: { ko: '감점을 포함해 146초에 5바퀴를 완주하고 2위를 했습니다.', en: 'Five laps in 146 seconds including penalties, second place.' },
     },
   },
   {

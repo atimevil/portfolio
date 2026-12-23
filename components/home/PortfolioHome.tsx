@@ -17,7 +17,7 @@ import r from './room.module.css'
 const UI = {
   ko: {
     intro: 'AI로 움직이는 서비스를 만들고, 직접 서버에 올려 운영합니다.',
-    touch: ['방 안에 만든 작품을 넣어 두었습니다.', '물건을 눌러 보세요.'],
+    touch: ['만든 작품을 방에 넣어 두었습니다.', '방 안의 물건을 눌러 보세요.'],
     skip: '프로젝트 목록 보기',
     room: '여우가 앉아 있는 방. 바닥 트랙을 모형차가 돌고, 책상에는 모니터 두 대가, 벽에는 화면판과 상장이 있습니다.',
     awards: '상장과 상패',
@@ -27,6 +27,7 @@ const UI = {
     mail: '메일 보내기',
     live: '직접 써 보기',
     running: '운영 중',
+    mains: '대표 프로젝트',
     others: '그 밖의 프로젝트',
     all: '모두 보기',
     allHint: '수상과 활동까지 연도별로 적어 두었습니다.',
@@ -42,7 +43,7 @@ const UI = {
   },
   en: {
     intro: 'I build services that run on AI and host them on my own server.',
-    touch: ['My projects are in this room.', 'Click on things to open them.'],
+    touch: ['My projects are in this room.', 'Pick anything in the room to open it.'],
     skip: 'See all projects',
     room: 'A room with a fox on a chair. A model car laps a track on the floor, two monitors sit on the desk, and a picture board and certificates hang on the wall.',
     awards: 'Awards',
@@ -52,6 +53,7 @@ const UI = {
     mail: 'Email me',
     live: 'Try it (Korean)',
     running: 'live',
+    mains: 'Main projects',
     others: 'More projects',
     all: 'Show everything',
     allHint: 'Every project, award and activity, year by year.',
@@ -128,9 +130,7 @@ export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
         <h1>foxibu</h1>
         <p>{ui.intro}</p>
         <p className={r.touch}>
-          {ui.touch[0]}
-          <br />
-          {ui.touch[1]}
+          <span>{ui.touch[0]}</span> {ui.touch[1]}
         </p>
         <div className={r.links} data-solid>
           <Link className={s.solid} href={`${base}/resume`}>
@@ -206,6 +206,22 @@ export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
 
       <div id="projects" data-list data-solid className={r.list}>
         <div className={`${s.page} ${locale === 'en' ? s.en : ''}`}>
+          {/* 방을 건너뛰고 바로 온 사람도 대표 작품을 볼 수 있게 이름만 다시 모은다 */}
+          <h2 className={s.title}>{ui.mains}</h2>
+          <ul className={s.mains}>
+            {scenes.map(({ slot, entry, title }) => (
+              <li key={slot}>
+                <Link href={`${base}/work/${entry.slug}`}>{entry.name[locale]}</Link>
+                <p>{title[locale]}</p>
+                {entry.prize && (
+                  <span className={s.prize}>
+                    <b>{entry.prize.name[locale]}</b>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+
           <h2 className={s.title}>{ui.others}</h2>
           <ul className={s.cards}>
             {more.map((e) => {

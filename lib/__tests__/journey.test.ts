@@ -1,6 +1,8 @@
-import { existsSync, readFileSync } from 'fs'
+import { existsSync, readdirSync, readFileSync } from 'fs'
 import path from 'path'
+import { createHash } from 'crypto'
 import { gunzipSync } from 'zlib'
+import { ROOM_VERSION } from '@/components/home/Room'
 import { describe, expect, it } from 'vitest'
 import nextConfig from '@/next.config.mjs'
 import { appCard } from '@/lib/apps'
@@ -66,9 +68,25 @@ describe('홈의 3D 방', () => {
 
   it('작품마다 연표의 기록과 걸어 둘 그림이 있고, 카드로 또 나오지 않는다', () => {
     for (const x of SCENES) expect(x.entry?.image && x.entry.team && x.title.en && x.result.en, x.slot).toBeTruthy()
-    const known = [...JOURNEY, ...SIDE].map((e) => e.slug)
-    for (const slug of MORE) expect(known, slug).toContain(slug)
-    expect(SCENES.map((x) => x.entry.slug).filter((x) => x && MORE.includes(x))).toEqual([])
+    for (const x of SCENES) if (x.image) expect(inPublic(x.image), x.image).toBe(true)
+    for (const name of MORE) {
+      const e = JOURNEY.find((x) => x.name.ko === name)
+      expect(e ?? SIDE.find((x) => x.name.ko === name), name).toBeTruthy()
+      if (e) expect(e.slug ?? e.live, name).toBeTruthy()
+    }
+    expect(SCENES.filter((x) => MORE.includes(x.entry.name.ko))).toEqual([])
+  })
+
+  it('3D 파일을 바꾸면 주소의 판 번호도 바꾼다', () => {
+    const dir = path.join(process.cwd(), 'public/room')
+    const hash = createHash('sha256')
+    for (const f of readdirSync(dir).filter((x) => !x.startsWith('.')).sort()) hash.update(f).update(readFileSync(path.join(dir, f)))
+    expect(ROOM_VERSION).toBe(hash.digest('hex').slice(0, 8))
+  })
+
+  it('영상은 휴대폰용 작은 판도 있다', () => {
+    const video = SCENES.find((x) => x.slot === 'left')?.entry.video
+    if (video) expect(inPublic(video.replace('.mp4', '-s.mp4')), video).toBe(true)
   })
 
   it('3D 파일이 모두 있고 모형 파일이 온전하다', () => {

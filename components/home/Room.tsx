@@ -13,7 +13,9 @@ export interface Spot {
 }
 
 // 번들러가 따라가지 않게 주소를 변수로 둔다. 3D 코드는 public/room에 따로 두고 홈에서만 받는다.
-const SCRIPT = '/room/room.js'
+// 뒤의 번호는 public/room 파일들의 지문이다. 파일을 바꾸면 lib/__tests__/journey.test.ts가 새 번호를 알려 준다.
+export const ROOM_VERSION = 'f6f1ce1a'
+const SCRIPT = `/room/room.js?v=${ROOM_VERSION}`
 const THREE = '/room/three.module.min.js'
 
 /** 홈 뒤에 깔리는 3D 방. 글과 링크는 모두 서버가 그린 HTML이고, 이 부품은 장면과 카메라만 맡는다. */
@@ -39,7 +41,9 @@ export default function Room({ spots, label }: { spots: Record<string, Spot>; la
       })
       // 3D를 못 쓰는 브라우저에서는 글만 이어지는 페이지로 접는다
       .catch(() => {
-        if (!gone) root.dataset.room = 'off'
+        if (gone) return
+        stop?.()
+        root.dataset.room = 'off'
       })
     return () => {
       gone = true

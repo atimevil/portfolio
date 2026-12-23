@@ -63,11 +63,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href={SANS_CSS} />
+        <noscript>
+          <link rel="stylesheet" href={SANS_CSS} />
+        </noscript>
         <script
           nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: `
+              // <link>를 HTML에 바로 적으면 구글 글꼴이 늦을 때 화면 전체가 그만큼 안 뜬다. 스크립트로 붙이면 기다리지 않는다
+              const font = document.createElement('link')
+              font.rel = 'stylesheet'
+              font.href = '${SANS_CSS}'
+              document.head.append(font)
               try {
                 const theme = localStorage.getItem('theme')
                 // 홈이 밝은 창이라 처음엔 밝게 보여 준다. 스위치로 어둡게 고른 사람만 어둡게

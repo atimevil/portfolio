@@ -13,6 +13,10 @@ export type Slot = 'floor' | 'left' | 'right' | 'wall'
 export interface Scene {
   slot: Slot
   entry: Entry
+  /** 걸어 둘 그림이 연표의 것과 다를 때만. 벽은 4:3, 모니터는 17:10이다 */
+  image?: string
+  /** 지금 누구나 쓸 수 있게 운영하는 서비스 */
+  running?: boolean
   title: Text
   stuck: Text
   did: Text
@@ -47,8 +51,9 @@ export const SCENES: Scene[] = [
   {
     slot: 'right',
     entry: of('계약똑똑'),
+    running: true,
     title: { ko: '계약서에서 위험한 조항을 찾습니다', en: 'Finds the risky clauses in a lease' },
-    stuck: { ko: '학습 자료의 85%가 한 가지 등급으로 쏠려 정확도가 33%에 그쳤습니다.', en: '85% of the training data fell into one risk level, and accuracy was only 33%.' },
+    stuck: { ko: '학습 자료의 85%가 한 가지 등급으로 쏠려 정확도가 33%\u2060에 그쳤습니다.', en: '85% of the training data fell into one risk level, and accuracy was only 33%.' },
     did: {
       ko: '7,471건의 등급을 다시 붙여 학습시키고, 시험용 계약서 19종으로 답을 확인했습니다.',
       en: 'I had 7,471 examples relabeled, retrained the model, and checked it against 19 test contracts I wrote.',
@@ -57,16 +62,20 @@ export const SCENES: Scene[] = [
   },
   {
     slot: 'wall',
-    entry: of('청년주택 지도'),
-    title: { ko: '흩어진 청년주택을 지도 하나에 모읍니다', en: 'Scattered youth housing, on one map' },
-    stuck: { ko: '공고가 기관마다 엑셀, PDF, 게시판으로 따로 올라옵니다.', en: 'Each agency posts notices its own way: spreadsheets, PDFs or web boards.' },
-    did: { ko: '형식이 다른 공고를 읽어 한 지도에 모으고, 매일 자동으로 갱신되게 했습니다.', en: 'I read all those formats into one map and made it update itself every day.' },
-    result: { ko: '지금도 운영하고 있습니다.', en: 'It is still running.' },
+    entry: of('ChosunInsight'),
+    image: '/home/wall-insight.webp',
+    title: { ko: '학교 규정을 물으면 답해 줍니다', en: 'Ask it about university rules' },
+    stuck: { ko: '졸업 요건을 물으면 옛 규정이 먼저 검색돼 틀린 답이 나왔습니다.', en: 'Questions about graduation pulled up old rules first, so the answers were wrong.' },
+    did: {
+      ko: '규정마다 적용 학번과 시행 연도를 붙이고, 고친 것이 맞는지 볼 시험 질문 35개를 만들었습니다.',
+      en: 'I tagged each rule with the years it applies to, and wrote 35 test questions to check the fix.',
+    },
+    result: { ko: '시험 질문 통과가 35개 중 6개에서 31개로 늘었습니다.', en: 'It went from passing 6 of the 35 questions to 31.' },
   },
 ]
 
-/** 방 다음에 카드로 먼저 보여 줄 작품. 나머지는 '모두 보기' 안의 연표에 있다. */
-export const MORE = ['gachi-haebom', 'chosun-insight', 'ansmartfarm', 'vocab-curator', 'finbert-vs-llm', 'wallflow']
+/** 방 다음에 카드로 먼저 보여 줄 작품(한국어 이름). 나머지는 '모두 보기' 안의 연표에 있다. */
+export const MORE = ['가치해봄', '청년주택 지도', '안스마트팜', 'VOCAB CURATOR', 'FinBERT와 LLM 비교 연구', 'Wallflow']
 
 /** 장면은 아니지만 누르면 작업 페이지로 가는 물건 */
 const side = (slug: string) => SIDE.find((p) => p.slug === slug)!

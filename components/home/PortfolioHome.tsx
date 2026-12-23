@@ -19,7 +19,7 @@ const UI = {
     intro: 'AI로 움직이는 서비스를 만들고, 직접 서버에 올려 운영합니다.',
     touch: ['방 안에 만든 작품을 넣어 두었습니다.', '물건을 눌러 보세요.'],
     skip: '프로젝트 목록 보기',
-    room: '여우가 앉아 있는 방. 바닥 트랙을 모형차가 돌고, 책상에는 모니터 두 대가, 벽에는 지도판과 상장이 있습니다.',
+    room: '여우가 앉아 있는 방. 바닥 트랙을 모형차가 돌고, 책상에는 모니터 두 대가, 벽에는 화면판과 상장이 있습니다.',
     awards: '상장과 상패',
     me: '소개와 이력서',
     about: ['컴퓨터공학과 4학년입니다', '이론보다 실제로 해보며 이해하는 것을 좋아합니다.'],
@@ -44,7 +44,7 @@ const UI = {
     intro: 'I build services that run on AI and host them on my own server.',
     touch: ['My projects are in this room.', 'Click on things to open them.'],
     skip: 'See all projects',
-    room: 'A room with a fox on a chair. A model car laps a track on the floor, two monitors sit on the desk, and a map board and certificates hang on the wall.',
+    room: 'A room with a fox on a chair. A model car laps a track on the floor, two monitors sit on the desk, and a picture board and certificates hang on the wall.',
     awards: 'Awards',
     me: 'About me and resume',
     about: ['I’m a fourth-year computer engineering student', 'I learn by doing, more than by reading theory.'],
@@ -104,12 +104,12 @@ export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
   ]
   // 관리자 화면에서 숨긴 작업은 방에서도 장면과 이름표가 함께 빠진다
   const scenes = SCENES.filter((x) => shown(x.entry))
-  const more = MORE.flatMap((slug) => {
-    const e: Pick<Entry, 'name' | 'what' | 'line' | 'team' | 'prize' | 'image'> | undefined = [...JOURNEY, ...SIDE].find((x) => x.slug === slug)
-    return e && shown({ slug }) && !scenes.some((x) => x.entry.slug === slug) ? [{ slug, e }] : []
+  const more = MORE.flatMap((name) => {
+    const e: Pick<Entry, 'slug' | 'name' | 'what' | 'line' | 'team' | 'prize' | 'image' | 'live'> | undefined = [...JOURNEY, ...SIDE].find((x) => x.name.ko === name)
+    return e && shown(e) && !scenes.some((x) => x.entry === e) ? [e] : []
   })
   const spots: Record<string, Spot> = {
-    ...Object.fromEntries(scenes.map((x) => [x.slot, { name: x.entry.name[locale], image: x.entry.image, video: x.entry.video }])),
+    ...Object.fromEntries(scenes.map((x) => [x.slot, { name: x.entry.name[locale], image: x.image ?? x.entry.image, video: x.entry.video }])),
     ...Object.fromEntries(
       PROPS.filter(shown).map((p) => {
         const scene = scenes.find((x) => x.entry.slug === p.slug)?.slot
@@ -142,12 +142,12 @@ export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
         </div>
       </section>
 
-      {scenes.map(({ slot, entry, ...text }) => (
+      {scenes.map(({ slot, entry, running, ...text }) => (
         <section key={slot} data-scene={slot} className={r.stop}>
           <article className={r.card} data-solid>
             <h2>{text.title[locale]}</h2>
             <p className={r.who}>
-              <b>{entry.name[locale]}</b> {[entry.team?.[locale], entry.live && ui.running].filter(Boolean).join(', ')}
+              <b>{entry.name[locale]}</b> {[entry.team?.[locale], running && ui.running].filter(Boolean).join(', ')}
               {entry.prize && (
                 <span className={s.prize}>
                   <b>{entry.prize.name[locale]}</b>
@@ -208,10 +208,10 @@ export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
         <div className={`${s.page} ${locale === 'en' ? s.en : ''}`}>
           <h2 className={s.title}>{ui.others}</h2>
           <ul className={s.cards}>
-            {more.map(({ e, slug }) => (
-              <li key={slug}>
-                <Link href={`${base}/work/${slug}`}>
-                  <ProjectThumb app={appCard(slug)} thumbnail={e.image} name={e.name[locale]} locale={locale} />
+            {more.map((e) => {
+              const card = (
+                <>
+                  <ProjectThumb app={e.slug ? appCard(e.slug) : undefined} thumbnail={e.image} name={e.name[locale]} locale={locale} />
                   <h3>{e.name[locale]}</h3>
                   <p>{(e.line ?? e.what)?.[locale]}</p>
                   {(e.team || e.prize) && (
@@ -224,9 +224,15 @@ export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
                       )}
                     </small>
                   )}
-                </Link>
-              </li>
-            ))}
+                </>
+              )
+              return (
+                <li key={e.name.en}>
+                  {/* 상세 페이지가 없는 작업은 실제 화면으로 보낸다 */}
+                  {e.slug ? <Link href={`${base}/work/${e.slug}`}>{card}</Link> : <a href={e.live}>{card}</a>}
+                </li>
+              )
+            })}
           </ul>
 
           <details data-all className={s.all}>

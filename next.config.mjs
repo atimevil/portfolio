@@ -42,7 +42,7 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'" },
         ],
       },
-      // 홈 바탕화면의 창 안에 띄우는 정적 페이지. 이 사이트 안에서만 iframe을 허용한다(다른 사이트는 여전히 막힌다).
+      // 홈 연표의 줄 안이나 다른 페이지에서 띄우는 정적 페이지. 이 사이트 안에서만 iframe을 허용한다(다른 사이트는 여전히 막힌다).
       // 같은 헤더는 뒤에 적은 값이 이긴다.
       {
         source: '/:app(house|campus|farm|vocab|insight|ipod)/:path*',

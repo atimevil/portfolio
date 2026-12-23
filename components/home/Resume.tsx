@@ -21,7 +21,7 @@ const MAIN: { slug: string; name: Text; when: Text; problem: Text; did: Text; re
     name: same('Check-Six'),
     when: { ko: '2026.09, 2인 팀 팀장', en: '2026.09, lead of a team of two' },
     problem: { ko: '1:1 공중전에서 스스로 싸우는 AI 조종사 만들기', en: 'Build an AI pilot that dogfights on its own' },
-    did: { ko: '행동 트리와 강화학습 에이전트를 설계하고 학습', en: 'Designed and trained its behavior tree and reinforcement learning agents' },
+    did: { ko: 'AI는 어디로 날지만 정하고 조종은 제어기가 맡게 구조를 바꿈', en: 'Restructured it so the AI picks where to fly and a controller handles the flying' },
     result: { ko: '290팀 중 8강, 장려상(KAI 사장상)', en: 'Top 8 of 290 teams, Honorable Mention (KAI President’s Award)' },
     image: '/home/shot-six.webp',
   },
@@ -48,11 +48,12 @@ const MAIN: { slug: string; name: Text; when: Text; problem: Text; did: Text; re
 type Row = { when: string; name: Text; note: Text; href?: string; slug?: string }
 
 const OTHER: Row[] = [
+  { when: '2026.04~11', name: { ko: '계약똑똑', en: 'Contalk' }, note: { ko: '임대차 계약서 위험 분석, 5인 팀 팀장', en: 'Lease risk analysis, lead of a team of five' }, slug: 'contalk' },
   { when: '2026.10~', name: { ko: '청년주택 지도', en: 'Youth Housing Map' }, note: { ko: '전국 공고를 매일 자동 수집, 운영 중', en: 'Collects listings daily, still running' }, href: '/house' },
   { when: '2026.09', name: same('VOCAB CURATOR'), note: { ko: 'MABC 2026 결선', en: 'MABC 2026 finalist' }, slug: 'vocab-curator' },
   { when: '2026.09', name: same('Wallflow'), note: { ko: '움직이는 맥 배경화면 앱, 공개 배포', en: 'Live wallpaper app for macOS, released' }, slug: 'wallflow' },
   { when: '2026.03~06', name: same('ChosunInsight'), note: { ko: '학사 정보 RAG 챗봇', en: 'RAG chatbot for university rules' }, slug: 'chosun-insight' },
-  { when: '2025.09~11', name: same('CTF-Solver'), note: { ko: '보안 도구 MCP 서버, GitHub 스타 73개', en: 'MCP server for security tools, 73 GitHub stars' }, slug: 'ctf-solver' },
+  { when: '2025.09~11', name: same('CTF-Solver'), note: { ko: '보안 도구 MCP 서버, GitHub 스타 80개 이상', en: 'MCP server for security tools, 80+ GitHub stars' }, slug: 'ctf-solver' },
 ]
 
 const GOLD: Text = { ko: '금상', en: 'Gold Award' }

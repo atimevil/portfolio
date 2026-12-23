@@ -1,9 +1,9 @@
-import type { DesktopApp } from '@/lib/desktop'
+import type { AppCard } from '@/lib/apps'
 import type { Locale } from '@/lib/i18n'
 
 interface Props {
-  /** 홈에 있는 작업이면 홈 창의 그림과 아이콘을 쓴다 */
-  app?: DesktopApp
+  /** lib/apps.ts에 적어 둔 그림과 아이콘 */
+  app?: AppCard
   thumbnail?: string
   name: string
   locale: Locale

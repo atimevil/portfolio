@@ -8,7 +8,7 @@ import { readFigure } from '@/lib/figure'
 import { parseVideo, formatClock } from '@/lib/projectVideo'
 import YouTubeClip from '@/components/work/YouTubeClip'
 import LoopVideo from '@/components/work/LoopVideo'
-import { desktopApp } from '@/lib/desktop'
+import { appCard } from '@/lib/apps'
 import { splitTitle, outcome } from '@/lib/projectCard'
 import { t, localized, type Locale } from '@/lib/i18n'
 
@@ -25,7 +25,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
   const links = projectLinks(project, locale)
   const metrics = parseMetrics(applyGithubStats(localized(project, 'metrics', locale), project.github))
   const figure = readFigure(project.thumbnail, locale)
-  const app = desktopApp(projectSlug(project))
+  const app = appCard(projectSlug(project))
   const video = parseVideo(project.video)
   const loop = parseVideo(project.loop)
   const loopSrc = loop?.kind === 'file' ? loop.src : null
@@ -58,7 +58,7 @@ export default function ProjectDetail({ project, locale = 'ko' }: { project: Por
   return (
     <main id="main" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
       {/* 홈에서 왔든 소개에서 왔든 돌아갈 곳을 둘 다 보여준다(← 소개 하나로는 홈에서 온 방문자가 막혔다) */}
-      <nav aria-label={t(locale, 'projects')} className="win-bar !justify-start !gap-2">
+      <nav aria-label={t(locale, 'projects')} className="page-bar !justify-start !gap-2">
         <Link href={homeHref} className="min-h-[24px] inline-flex items-center transition-colors hover:text-accent">
           {t(locale, 'home')}
         </Link>

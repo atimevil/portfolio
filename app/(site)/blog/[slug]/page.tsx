@@ -62,7 +62,7 @@ export default async function BlogPostPage(props: Props) {
   return (
     <main id="main" tabIndex={-1} className="flex-1 max-w-[52rem] mx-auto w-full px-4 md:px-8 py-8 outline-none">
       <nav aria-label="글 목록" className="page-bar">
-        <Link href="/blog" className="hover:text-text-primary hover:underline">
+        <Link href="/blog" className="inline-flex min-h-11 items-center hover:text-text-primary hover:underline md:min-h-0">
           ← 글 목록
         </Link>
       </nav>

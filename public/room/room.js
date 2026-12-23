@@ -133,7 +133,7 @@ export function mount({ root, canvas, tip, spots }) {
   }
 
   // 가장 큰 그림은 모형을 푸는 동안 함께 받는다. 차례로 받으면 방이 그만큼 늦게 뜬다
-  const walls = picture(`${DIR}room${canvas.clientWidth <= 800 ? '-s' : ''}.webp${V}`)
+  const walls = picture(`${DIR}room${narrow.matches ? '-s' : ''}.webp${V}`)
 
   function measure() {
     w = canvas.clientWidth

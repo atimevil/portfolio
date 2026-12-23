@@ -72,7 +72,7 @@ describe('홈의 3D 방', () => {
     for (const name of MORE) {
       const e = JOURNEY.find((x) => x.name.ko === name)
       expect(e ?? SIDE.find((x) => x.name.ko === name), name).toBeTruthy()
-      if (e) expect(e.slug ?? e.live, name).toBeTruthy()
+      if (e) expect(e.slug ?? e.live ?? e.href, name).toBeTruthy()
     }
     expect(SCENES.filter((x) => MORE.includes(x.entry.name.ko))).toEqual([])
   })

@@ -71,7 +71,7 @@ export function PageSizeSelect({ perPage, extraParams, locale = 'ko' }: PageSize
       {PAGE_SIZE_OPTIONS.map((n) => (
         <Link
           key={n}
-          href={buildHref({ perPage: n === 10 ? undefined : String(n), page: undefined }, extraParams, base)}
+          href={buildHref({ perPage: n === 20 ? undefined : String(n), page: undefined }, extraParams, base)}
           className={`inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md px-2 py-1 transition-colors md:min-h-0 md:min-w-0 ${
             perPage === n ? 'bg-accent-soft font-medium text-accent' : 'hover:text-text-primary'
           }`}

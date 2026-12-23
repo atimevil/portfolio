@@ -7,7 +7,7 @@ export function generateMetadata() {
   return buildPageMetadata({
     path: '/blog',
     title: '글',
-    description: '알고리즘·자료구조·보안을 공부하며 쓴 기술 글',
+    description: '프로젝트와 대회에서 막힌 것을 푼 기록과 공부 노트',
   })
 }
 

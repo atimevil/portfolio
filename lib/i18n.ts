@@ -49,8 +49,8 @@ const UI = {
   projects: { ko: '프로젝트', en: 'Projects' },
   awards: { ko: '수상 · 활동', en: 'Awards & Activity' },
   noPosts: { ko: '글이 없습니다.', en: 'No posts yet.' },
-  noMatch: { ko: '해당 분류의 글이 없습니다.', en: 'No posts match this filter.' },
-  allPosts: { ko: '← 전체 글', en: '← All posts' },
+  noMatch: { ko: '찾는 글이 없습니다.', en: 'No posts match this filter.' },
+  allPosts: { ko: '← 글 목록', en: '← All posts' },
   searchResult: { ko: '검색 결과', en: 'search results' },
   postsInKorean: { ko: '', en: 'Posts are in Korean.' },
   // 홈 타일

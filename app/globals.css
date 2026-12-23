@@ -824,7 +824,17 @@ pre {
   html { scroll-behavior: smooth; }
 }
 
-/* 딥링크로 도착한 항목을 잠깐 강조한다 (홈 → /about#r-<id>) */
+/* 상 이름표 (소개의 수상 목록, 홈 연표의 .prize와 같은 모양) */
+.prize-tag {
+  padding: 1px 9px;
+  border-radius: 6px;
+  background: var(--color-prize-bg);
+  color: var(--color-prize);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* 딥링크로 도착한 항목을 잠깐 강조한다 (/about#r-<id>) */
 .target-flash:target,
 .target-flash.is-target {
   animation: target-flash 2.4s ease-out;

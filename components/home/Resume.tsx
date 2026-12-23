@@ -10,9 +10,9 @@ const same = (v: string): Text => ({ ko: v, en: v })
 
 const UI = {
   ko: { name: '김지환 (foxibu)',
-    back: '홈으로', pdf: 'PDF로 저장', role: 'AI 에이전트·LLM 서비스 개발, 컴퓨터공학과 4학년', intro: 'LLM과 AI 에이전트를 활용한 서비스를 만들고, 직접 서버에 올려 운영합니다.', blog: '블로그', main: '대표 프로젝트', other: '다른 프로젝트', awards: '수상', research: '연구', problem: '과제', did: '한 일', result: '결과', all: '수상과 활동 전체 보기' },
+    back: '홈으로', pdf: 'PDF로 저장', role: 'AI 에이전트·LLM 서비스 개발, 컴퓨터공학과 4학년', intro: 'LLM과 AI 에이전트를 활용한 서비스를 만들고, 직접 서버에 올려 운영합니다.', blog: '블로그', main: '대표 프로젝트', other: '다른 프로젝트', awards: '수상', research: '연구', problem: '과제', did: '한 일', result: '결과', all: '수상 전체 보기' },
   en: { name: 'Jihwan Kim (foxibu)',
-    back: 'Home', pdf: 'Save as PDF', role: 'AI agents and LLM services, fourth-year computer engineering student', intro: 'I build services with LLMs and AI agents, and host them on my own server.', blog: 'Blog (Korean)', main: 'Selected projects', other: 'More projects', awards: 'Awards', research: 'Research', problem: 'Goal', did: 'Work', result: 'Result', all: 'All awards and activities' },
+    back: 'Home', pdf: 'Save as PDF', role: 'AI agents and LLM services, fourth-year computer engineering student', intro: 'I build services with LLMs and AI agents, and host them on my own server.', blog: 'Blog (Korean)', main: 'Selected projects', other: 'More projects', awards: 'Awards', research: 'Research', problem: 'Goal', did: 'Work', result: 'Result', all: 'All awards' },
 }
 
 const MAIN: { slug: string; name: Text; when: Text; problem: Text; did: Text; result: Text; image: string }[] = [

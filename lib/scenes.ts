@@ -75,7 +75,7 @@ export const SCENES: Scene[] = [
 ]
 
 /** 방 다음에 카드로 먼저 보여 줄 작품(한국어 이름). 나머지는 '모두 보기' 안의 연표에 있다. */
-export const MORE = ['가치해봄', '청년주택 지도', '안스마트팜', 'VOCAB CURATOR', 'FinBERT와 LLM 비교 연구', 'Wallflow']
+export const MORE = ['가치해봄', '청년주택 지도', '한국어 LLM 만들기', '안스마트팜', 'VOCAB CURATOR', 'FinBERT와 LLM 비교 연구']
 
 /** 장면은 아니지만 누르면 작업 페이지로 가는 물건 */
 const side = (slug: string) => SIDE.find((p) => p.slug === slug)!

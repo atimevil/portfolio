@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { SiteSettings } from '@/types'
 import { cleanEmail } from '@/lib/email'
 import { githubHandle } from '@/lib/github'
@@ -43,6 +44,14 @@ export default function ProfileHeader({ profile, locale = 'ko' }: Props) {
             ))}
           </div>
         )}
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
+          <Link href={locale === 'en' ? '/en/resume' : '/resume'} className="inline-flex min-h-11 items-center rounded-lg bg-accent px-4 font-medium text-bg transition-colors hover:bg-accent-hover">
+            {locale === 'en' ? 'View resume' : '이력서 보기'}
+          </Link>
+          <Link href={locale === 'en' ? '/en#projects' : '/#projects'} className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4">
+            {locale === 'en' ? 'See projects' : '프로젝트 보기'}
+          </Link>
+        </div>
         <div className="flex flex-wrap items-center gap-4 mt-3 text-sm text-text-secondary [&>a]:inline-flex [&>a]:min-h-[24px] [&>a]:items-center">
           {profile.github && (
             <a href={profile.github} target="_blank" rel="noopener noreferrer"

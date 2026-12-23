@@ -16,7 +16,7 @@ const nextConfig = {
       { source: '/boostcamp-insight', destination: '/boostcamp-insight/index.html' },
     ]
   },
-  // 프로젝트 상세는 /work/<slug>만 있다. 주소 끝을 지워 /work로 오면 404 대신 프로젝트 목록이 있는 소개로 보낸다.
+  // 프로젝트 상세는 /work/<slug>만 있다. 주소 끝을 지워 /work로 오면 404 대신 홈의 프로젝트 목록으로 보낸다.
   async redirects() {
     return [
       // 홈 창에 띄우는 정적 페이지. 안에서 상대 주소를 쓰므로 rewrite가 아니라 파일 주소로 보낸다.
@@ -25,8 +25,8 @@ const nextConfig = {
       { source: '/vocab', destination: '/vocab/index.html', permanent: false },
       { source: '/insight', destination: '/insight/index.html', permanent: false },
       { source: '/ipod', destination: '/ipod/index.html', permanent: false },
-      { source: '/work', destination: '/about', permanent: false },
-      { source: '/en/work', destination: '/en/about', permanent: false },
+      { source: '/work', destination: '/#projects', permanent: false },
+      { source: '/en/work', destination: '/en#projects', permanent: false },
     ]
   },
   async headers() {

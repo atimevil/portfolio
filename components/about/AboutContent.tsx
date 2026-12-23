@@ -1,80 +1,70 @@
-import Link from 'next/link'
 import { getSettings } from '@/lib/settings'
-import { getOrderedProjects, getTimeline, projectSlug } from '@/lib/items'
-import { splitTitle, outcome } from '@/lib/projectCard'
+import { getTimeline } from '@/lib/items'
 import ProfileHeader from '@/components/layout/ProfileHeader'
-import AwardsGantt from '@/components/about/AwardsGantt'
+import RecordList from '@/components/about/RecordList'
 import OpenTargetDetails from '@/components/about/OpenTargetDetails'
-import ProjectThumb from '@/components/about/ProjectThumb'
-import { appCard } from '@/lib/apps'
-import { t, localized, type Locale } from '@/lib/i18n'
+import type { Locale } from '@/lib/i18n'
+
+/** 연구와 교육에 따로 모으는 활동(items.json의 id), 보여 줄 순서대로. 나머지 활동은 참가 기록으로 간다. */
+export const STUDY = ['a3', 'a4', 'a5', 'a11']
+
+const UI = {
+  ko: { study: '학력, 연구, 교육', awards: '수상', records: '그 밖의 대회', open: '대회 참가 기록 보기', count: '건' },
+  en: { study: 'Education and research', awards: 'Awards', records: 'Other competitions', open: 'Show all', count: '' },
+}
+
+const DEGREE = {
+  ko: { when: '2027.02', title: '컴퓨터공학 학사 졸업 예정' },
+  en: { when: '2027.02', title: 'BSc in Computer Engineering (expected)' },
+}
+
+const H2 = 'mb-2 text-xl font-bold tracking-tight text-text-primary'
 
 /**
- * 소개(/about · /en/about).
- *
- * 케이스 스터디·지표·그림 같은 깊은 내용은 /work/<slug>가 맡는다. 여기서는
- * "누구이고 무엇을 만들었나"만 목록으로 보여주고 상세로 보낸다.
+ * 소개(/about · /en/about). 만든 것은 홈이 보여 주고, 여기는 사람(학력·연구·교육·수상)을 보여 준다.
  * 이력서에 적힌 주소라 URL은 바꾸지 않는다.
  */
 export default function AboutContent({ locale = 'ko' }: { locale?: Locale }) {
   const { profile } = getSettings()
-  const workBase = locale === 'en' ? '/en/work' : '/work'
-
-  // 상세의 이전/다음도 같은 함수를 쓴다 — 목록 순서와 어긋나면 안 된다.
-  const projects = getOrderedProjects()
+  const ui = UI[locale]
   const events = getTimeline().filter((i) => i.type !== 'project')
+  const study = STUDY.flatMap((id) => events.filter((i) => i.id === id))
+  const awards = events.filter((i) => i.type === 'award')
+  const records = events.filter((i) => i.type !== 'award' && !STUDY.includes(i.id))
 
   return (
     <main id="main" tabIndex={-1} className="flex-1 max-w-6xl mx-auto w-full px-4 md:px-8 py-8 outline-none">
       <ProfileHeader profile={profile} locale={locale} />
 
-      {projects.length > 0 && (
-        <section id="projects" className="scroll-mt-24">
-          <h2 className="text-xl font-bold tracking-tight text-text-primary">
-            {t(locale, 'projects')}
-          </h2>
-          <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, i) => {
-              const { name, line } = splitTitle(project, locale)
-              const { highlight, role } = outcome(project, locale)
-              const skills = project.skills ?? []
-              // 결과와 역할은 등록한 값을 쓰고, 쉬운 소개와 그림은 lib/apps.ts의 것을 쓴다(거기 없는 새 작업은 등록한 내용)
-              const app = appCard(projectSlug(project))
-              const summary = highlight || app?.headline[locale] || line
-              return (
-                <li key={project.id}>
-                  <Link
-                    href={`${workBase}/${projectSlug(project)}`}
-                    className="group flex h-full flex-col overflow-hidden tile transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    <ProjectThumb app={app} thumbnail={project.thumbnail} name={name} locale={locale} eager={i < 3} />
-                    <div className="flex flex-1 flex-col p-5">
-                      <div className="flex items-baseline justify-between gap-3">
-                        <h3 className="font-semibold leading-snug tracking-tight text-text-primary transition-colors group-hover:text-accent-hover">
-                          {name}
-                        </h3>
-                        {project.year && (
-                          <span className="shrink-0 font-mono text-xs text-text-secondary">{project.year}</span>
-                        )}
-                      </div>
-                      {summary && <p className="mt-1 text-sm font-medium text-text-primary">{summary}</p>}
-                      <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                        {app ? app.say[locale] : localized(project, 'result', locale).trim() || localized(project, 'description', locale)}
-                      </p>
-                      {/* 맨 아래 줄은 역할, 적지 않은 작업은 기술 스택 */}
-                      {(role || skills.length > 0) && (
-                        <p className="mt-auto pt-4 text-xs text-text-muted">{role || skills.slice(0, 4).join(' · ')}</p>
-                      )}
-                    </div>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
+      <section>
+        <h2 className={H2}>{ui.study}</h2>
+        <RecordList items={study} first={DEGREE[locale]} locale={locale} />
+      </section>
+
+      {awards.length > 0 && (
+        <section id="awards" className="mt-14 scroll-mt-24">
+          <h2 className={H2}>{ui.awards}</h2>
+          <RecordList items={awards} locale={locale} />
         </section>
       )}
 
-      {events.length > 0 && <AwardsGantt items={events} locale={locale} />}
+      {records.length > 0 && (
+        <section className="mt-14">
+          <h2 className={H2}>{ui.records}</h2>
+          <details className="group">
+            <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg border border-text-muted px-4 font-medium text-text-primary transition-colors hover:bg-surface [&::-webkit-details-marker]:hidden">
+              {ui.open} {records.length}
+              {ui.count}
+              <svg className="transition-transform group-open:rotate-180" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                <path d="M3 6l5 5 5-5" />
+              </svg>
+            </summary>
+            <div className="mt-3">
+              <RecordList items={records} locale={locale} />
+            </div>
+          </details>
+        </section>
+      )}
       <OpenTargetDetails />
     </main>
   )

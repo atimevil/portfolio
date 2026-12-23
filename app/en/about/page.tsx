@@ -7,7 +7,7 @@ export function generateMetadata() {
   return buildPageMetadata({
     path: '/en/about',
     title: 'About',
-    description: 'Projects, awards and activity',
+    description: 'Education, research and awards',
     languages: { ko: '/about', en: '/en/about' },
   })
 }

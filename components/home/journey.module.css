@@ -1,6 +1,11 @@
 .page { width: min(1120px, 100% - 48px); margin: 0 auto; padding: 88px 0 64px; --prize: 4.6rem; }
 .en { --prize: 9.4rem; }
 .title { margin-bottom: 26px; font-size: 2.3rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.03em; }
+.mains { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 24px; margin-bottom: 72px; }
+.mains li { position: relative; padding: 16px 0 4px; border-top: 2px solid var(--color-text-primary); }
+.mains a { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; }
+.mains li:hover a { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.mains p { margin: 2px 0 8px; line-height: 1.55; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 24px; }
 .cards a { display: block; }
 .cards a > div:first-child { border: 1px solid var(--color-border); border-radius: 14px; }
@@ -67,9 +72,9 @@ details[open] .thumb { display: none; }
 .side li { position: relative; padding: 12px 0; }
 .side a { display: block; font-weight: 500; }
 /* 이름만이 아니라 줄 전체를 누를 수 있게 */
-.side a::after { position: absolute; inset: 0 -8px; content: ''; }
-.side a:focus-visible { outline: none; }
-.side a:focus-visible::after { outline: 3px solid var(--color-accent); outline-offset: -1px; border-radius: 4px; }
+:is(.side, .mains) a::after { position: absolute; inset: 0 -8px; content: ''; }
+:is(.side, .mains) a:focus-visible { outline: none; }
+:is(.side, .mains) a:focus-visible::after { outline: 3px solid var(--color-accent); outline-offset: -1px; border-radius: 4px; }
 .side a:hover { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 .side span { color: var(--color-text-secondary); font-size: 0.88rem; }
 
@@ -77,6 +82,9 @@ details[open] .thumb { display: none; }
   .page { width: calc(100% - 40px); padding-top: 80px; }
   .title { font-size: 1.75rem; margin-bottom: 18px; }
   .cards { grid-template-columns: 1fr; gap: 28px; }
+  .mains { grid-template-columns: 1fr; margin-bottom: 56px; }
+  .mains li { display: grid; grid-template-columns: 1fr auto; padding: 12px 0; border-top: 1px solid var(--color-border); }
+  .mains p { grid-row: 2; grid-column: 1 / -1; margin: 0; }
   .year { display: block; margin-bottom: 40px; }
   .year > h3 { position: static; margin-bottom: 4px; }
   .line, .main .line, .main:not([open]):has(.thumb) .line { grid-template-columns: 1fr auto 16px; gap: 4px 12px; }

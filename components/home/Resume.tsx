@@ -95,7 +95,7 @@ const AWARDS: Row[] = [
   { when: '2026.09', name: { ko: 'AI Pilot Top Gun Challenge (KAI 사장상)', en: 'AI Pilot Top Gun Challenge (KAI President’s Award)' }, note: HONORABLE },
   { when: '2026.08', name: { ko: '호남권 SW중심대학 LLM 해커톤', en: 'Honam SW Universities LLM Hackathon' }, note: EXCELLENCE },
   { when: '2025.10~11', name: { ko: 'SW중심대학 AI 챌린지', en: 'SW University AI Challenge' }, note: TOP },
-  { when: '2025.04', name: { ko: '제5회 미래와 소프트웨어 정보보안 공모전', en: '5th Future & Software Security Contest' }, note: EXCELLENCE },
+  { when: '2025.04', name: { ko: '제5회 미래와 소프트웨어 정보보안 공모전', en: '5th Future & Software Information Security Contest' }, note: EXCELLENCE },
 ]
 
 const RESEARCH: Row[] = [

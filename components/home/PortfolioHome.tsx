@@ -44,7 +44,7 @@ const UI = {
     tab: '새 탭에서 열기',
   },
   en: {
-    student: 'Computer engineering student',
+    student: 'Senior in computer engineering',
     intro: 'I build services that run on AI and host them on my own server.',
     touch: ['My projects are in this room.', 'Pick anything in the room to open it.'],
     skip: 'See all projects',

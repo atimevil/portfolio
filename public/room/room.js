@@ -20,7 +20,8 @@ const SPOTS = [
   ['floor', [-2.2, -2.9, 0, 2.9, 0.55, 0.45]],
   ['left', [-0.35, 2.2, 1.25, 1.15, 2.75, 2.5]],
   ['jet', [1.0, 2.5, 2.95, 1.85, 2.9, 3.6]],
-  ['right', [1.2, 1.8, 1.25, 2.75, 2.75, 2.5]],
+  ['right', [1.2, 2.42, 1.25, 2.75, 2.75, 2.5]],
+  ['right', [1.2, 1.8, 1.25, 2.75, 2.42, 1.45]],
   ['wall', [-3, -1.4, 1.3, -2.8, 0.7, 2.95]],
   ['fox', [-0.45, 0.5, 0, 0.95, 1.5, 2.0]],
   ['go', [-2.6, 1.8, 0, -1.8, 2.6, 0.45]],
@@ -101,6 +102,7 @@ export function mount({ root, canvas, tip, spots }) {
   const list = root.querySelector('[data-list]')
   let [w, h, small, stops, listTop] = [1, 1, false, [], 0]
   let [car, under, head, video, raf] = []
+  let fox = []
   let [slow, rough] = [0, false] // 계속 느린 기기면 그림을 덜 촘촘하게 그린다
   let failed = false
   let begun = 0
@@ -195,7 +197,10 @@ export function mount({ root, canvas, tip, spots }) {
     const r = canvas.getBoundingClientRect()
     mouse.set(((e.clientX - r.left) / w) * 2 - 1, 1 - ((e.clientY - r.top) / h) * 2)
     ray.setFromCamera(mouse, cam)
-    return ray.intersectObjects(boxes)[0]?.object.name
+    const [first, next] = ray.intersectObjects(boxes)
+    // 여우는 상자가 몸보다 넓다. 상자 뒤에 다른 물건이 보이면 실제 모형에 닿았을 때만 여우로 본다
+    const behind = first?.object.name === 'fox' && next && !ray.intersectObjects(fox).length
+    return (behind ? next : first)?.object.name
   }
   on(root, 'pointermove', (e) => {
     if (e.pointerType !== 'mouse') return
@@ -287,6 +292,7 @@ export function mount({ root, canvas, tip, spots }) {
     }
     scene.add(group)
     ;[car, head, monitor] = ['car', 'head', 'screen_six'].map((n) => group.getObjectByName(n))
+    fox = [head, group.getObjectByName('body')]
     turn = head.rotation.y
     scene.add((under = shadow()))
     // 그림이 다 오기 전에는 검게 보이므로 가장 큰 방 그림을 받은 뒤 드러낸다

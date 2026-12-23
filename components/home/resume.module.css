@@ -29,7 +29,7 @@
   .page { padding-top: 20px; }
   .head, .project { grid-template-columns: 1fr; gap: 16px; }
   .links { flex-flow: row wrap; align-items: center; gap: 4px 16px; }
-  .links a, .row a { display: inline-flex; align-items: center; min-height: 44px; }
+  .links a, .row a, .more a, .project h3 a { display: inline-flex; align-items: center; min-height: 44px; }
   .project img { width: 100%; }
   .row { grid-template-columns: 1fr; gap: 0; }
   .row em { text-align: left; }

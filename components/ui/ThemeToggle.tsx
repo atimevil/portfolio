@@ -54,7 +54,7 @@ export default function ThemeToggle({ locale = 'ko' }: { locale?: Locale }) {
       aria-label={t(locale, 'darkMode')}
       onClick={toggle}
       // 모양은 html의 dark 클래스(<head> 스크립트가 첫 화면 전에 정함)를 따른다 — 마운트 전 기본값으로 그렸다가 튀지 않게
-      className="relative inline-flex w-11 h-6 rounded-full bg-border transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg dark:border dark:border-border dark:bg-surface"
+      className="relative inline-flex w-11 h-6 rounded-full bg-border transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg dark:border dark:border-border dark:bg-surface after:absolute after:inset-x-0 after:-inset-y-2.5 after:content-['']"
     >
       <span className="absolute top-0.5 flex h-5 w-5 translate-x-0.5 items-center justify-center rounded-full bg-text-primary text-bg shadow-sm transition-transform duration-200 dark:translate-x-5">
         <svg className="dark:hidden" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">

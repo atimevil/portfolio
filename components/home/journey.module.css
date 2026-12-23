@@ -20,7 +20,7 @@
 .button:hover { background: var(--color-surface); }
 .link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 
-.year { display: grid; grid-template-columns: 116px 1fr; gap: 24px; margin-bottom: 56px; padding-top: 18px; border-top: 2px solid var(--color-text-primary); }
+.year { display: grid; grid-template-columns: 140px 1fr; gap: 24px; margin-bottom: 56px; padding-top: 18px; border-top: 2px solid var(--color-text-primary); }
 .year > h3 { position: sticky; top: 68px; align-self: start; font-size: 1.5rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; }
 .year li { border-bottom: 1px solid var(--color-border); }
 
@@ -38,7 +38,6 @@ summary.line:focus-visible { outline: 3px solid var(--color-accent); outline-off
 .arrow { align-self: center; transition: transform 0.2s; }
 details[open] > summary .arrow { transform: rotate(180deg); }
 .text a { text-decoration: underline; text-decoration-color: var(--color-border-strong, var(--color-text-muted)); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
-.text strong a { display: inline-block; margin-block: -10px; padding-block: 10px; }
 .text a:hover { text-decoration-color: currentColor; }
 summary.line:hover strong { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 
@@ -68,7 +67,9 @@ details[open] .thumb { display: none; }
 .side li { position: relative; padding: 12px 0; }
 .side a { display: block; font-weight: 500; }
 /* 이름만이 아니라 줄 전체를 누를 수 있게 */
-.side a::after { position: absolute; inset: 0; content: ''; }
+.side a::after { position: absolute; inset: 0 -8px; content: ''; }
+.side a:focus-visible { outline: none; }
+.side a:focus-visible::after { outline: 3px solid var(--color-accent); outline-offset: -1px; border-radius: 4px; }
 .side a:hover { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
 .side span { color: var(--color-text-secondary); font-size: 0.88rem; }
 

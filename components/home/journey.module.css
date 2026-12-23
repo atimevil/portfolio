@@ -1,7 +1,7 @@
 .page { width: min(1120px, 100% - 48px); margin: 0 auto; padding: 88px 0 64px; --prize: 4.6rem; }
 .en { --prize: 9.4rem; }
 .title { margin-bottom: 26px; font-size: 2.3rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.03em; }
-.mains { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 24px; margin-bottom: 72px; }
+.mains { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 0 24px; margin-bottom: 72px; }
 .mains li { position: relative; padding: 16px 0 4px; border-top: 2px solid var(--color-text-primary); }
 .mains a { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.015em; }
 .mains li:hover a { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
@@ -82,7 +82,7 @@ details[open] .thumb { display: none; }
   .page { width: calc(100% - 40px); padding-top: 80px; }
   .title { font-size: 1.75rem; margin-bottom: 18px; }
   .cards { grid-template-columns: 1fr; gap: 28px; }
-  .mains { grid-template-columns: 1fr; margin-bottom: 56px; }
+  .mains { grid-auto-flow: row; margin-bottom: 56px; }
   .mains li { display: grid; grid-template-columns: 1fr auto; padding: 12px 0; border-top: 1px solid var(--color-border); }
   .mains p { grid-row: 2; grid-column: 1 / -1; margin: 0; }
   .year { display: block; margin-bottom: 40px; }

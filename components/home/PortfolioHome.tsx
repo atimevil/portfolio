@@ -207,20 +207,24 @@ export default function PortfolioHome({ locale = 'ko' }: { locale?: Locale }) {
       <div id="projects" data-list data-solid className={r.list}>
         <div className={`${s.page} ${locale === 'en' ? s.en : ''}`}>
           {/* 방을 건너뛰고 바로 온 사람도 대표 작품을 볼 수 있게 이름만 다시 모은다 */}
-          <h2 className={s.title}>{ui.mains}</h2>
-          <ul className={s.mains}>
-            {scenes.map(({ slot, entry, title }) => (
-              <li key={slot}>
-                <Link href={`${base}/work/${entry.slug}`}>{entry.name[locale]}</Link>
-                <p>{title[locale]}</p>
-                {entry.prize && (
-                  <span className={s.prize}>
-                    <b>{entry.prize.name[locale]}</b>
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
+          {scenes.length > 0 && (
+            <>
+              <h2 className={s.title}>{ui.mains}</h2>
+              <ul className={s.mains}>
+                {scenes.map(({ slot, entry, title }) => (
+                  <li key={slot}>
+                    <Link href={`${base}/work/${entry.slug}`}>{entry.name[locale]}</Link>
+                    <p>{title[locale]}</p>
+                    {entry.prize && (
+                      <span className={s.prize}>
+                        <b>{entry.prize.name[locale]}</b>
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
 
           <h2 className={s.title}>{ui.others}</h2>
           <ul className={s.cards}>

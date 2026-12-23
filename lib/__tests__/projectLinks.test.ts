@@ -5,6 +5,11 @@ import type { PortfolioItem } from '@/types'
 const base = { id: 'p1', type: 'project', year: '2026', title: 't' } as PortfolioItem
 
 describe('projectLinks', () => {
+  it('예시판은 사이트가 아니라 예시 화면이라고 부른다', () => {
+    expect(projectLinks({ ...base, link: '/vocab' }, 'ko')[0].label).toBe('예시 화면')
+    expect(projectLinks({ ...base, link: '/farm' }, 'ko')[0].label).toBe('사이트')
+  })
+
   it('회고 글 슬러그가 있으면 사이트 안 링크를 맨 앞에 둔다', () => {
     const links = projectLinks({ ...base, post: 'ai-pilot-top-gun-retrospective', github: 'https://github.com/x/y' }, 'ko')
     expect(links[0]).toEqual({ label: '회고 글', href: '/blog/ai-pilot-top-gun-retrospective', internal: true })

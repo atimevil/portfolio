@@ -8,6 +8,9 @@ export interface ProjectLink {
   internal?: boolean
 }
 
+/** 저장해 둔 결과만 보여 주는 예시판. 운영 중인 사이트로 읽히지 않게 이름을 달리한다. */
+const DEMO = '/vocab'
+
 /**
  * 프로젝트의 바깥 목적지를 라벨과 함께 모은다.
  *
@@ -20,6 +23,6 @@ export function projectLinks(item: PortfolioItem, locale: Locale): ProjectLink[]
     ...(post ? [{ label: t(locale, 'linkPost'), href: `/blog/${encodeURIComponent(post)}`, internal: true }] : []),
     { label: t(locale, 'linkPaper'), href: item.paper },
     { label: 'GitHub', href: item.github },
-    { label: t(locale, 'linkSite'), href: item.link },
+    { label: t(locale, item.link === DEMO ? 'linkDemo' : 'linkSite'), href: item.link },
   ].filter((l): l is ProjectLink => Boolean(l.href?.trim()))
 }

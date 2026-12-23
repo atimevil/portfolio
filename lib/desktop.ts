@@ -27,6 +27,8 @@ export interface DesktopApp {
   video?: { src: string; poster: string }
   /** 창 안에 바로 띄우는 실제 사이트 */
   live?: string
+  /** 여는 버튼에 쓰는 말(없으면 '사이트 열기') */
+  liveLabel?: Text
   /** 내려받기처럼 창 안에 띄울 수 없는 것 */
   action?: { label: Text; href: string }
   icon?: DesktopIcon
@@ -92,6 +94,8 @@ export const DESKTOP_WINDOWS: DesktopApp[] = [
       en: 'Give it an English text and your situation, and it builds a word list of the phrases you need.',
     },
     image: { src: '/home/shot-vocab.webp', alt: { ko: 'VOCAB CURATOR가 고른 표현 목록', en: 'Phrases picked by VOCAB CURATOR' } },
+    live: '/vocab/index.html',
+    liveLabel: { ko: '예시 열기', en: 'Open demo (Korean)' },
   },
 ]
 

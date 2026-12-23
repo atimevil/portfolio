@@ -202,7 +202,7 @@ export default function DesktopHome({ locale, name, mail, github, links, windows
   const hidden = (id: string) => big && id !== front
 
   const actions = (app: DesktopApp) => {
-    const main = app.live ? { label: ui.open, href: app.live } : app.action && { label: app.action.label[locale], href: app.action.href }
+    const main = app.live ? { label: app.liveLabel?.[locale] ?? ui.open, href: app.live } : app.action && { label: app.action.label[locale], href: app.action.href }
     return (
       <div className={s.act}>
         {main && (

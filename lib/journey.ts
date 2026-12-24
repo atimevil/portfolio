@@ -79,7 +79,7 @@ export const JOURNEY: Entry[] = [
         ko: '학습 데이터 7,471건의 등급을 다시 붙여 학습시키고, 테스트용 계약서 19종을 따로 만들어 답을 확인했습니다.',
         en: 'I had 7,471 training examples relabeled, retrained the model, and wrote 19 test contracts to check its answers.',
       },
-      result: { ko: '테스트용 계약서 19종의 종류와 위험 등급을 모두 맞혔고, 지금 누구나 접속해 볼 수 있습니다.', en: 'It got the type and risk level right on all 19 test contracts, and the site is open to anyone.' },
+      result: { ko: '테스트용 계약서 19종의 유형과 위험 등급을 모두 맞혔고, 지금 누구나 접속해 볼 수 있습니다.', en: 'It got the type and risk level right on all 19 test contracts, and the site is open to anyone.' },
     },
   },
   {
@@ -184,7 +184,7 @@ export const JOURNEY: Entry[] = [
     name: { ko: '팀 궁합 분석기', en: 'Team Chemistry' },
     what: { ko: '설문으로 팀원 성향과 궁합을 알려 주는 서비스', en: 'Shows how a team fits together from a survey' },
     team: { ko: '팀에서 통합과 배포 담당', en: 'Team project: integration and deployment' },
-    line: { ko: '백엔드와 프론트엔드를 합치고 배포했습니다', en: 'Joined the server and the interface, then deployed it' },
+    line: { ko: '백엔드와 프론트엔드를 연결하고 배포했습니다', en: 'Connected the backend and frontend, then deployed it' },
     prize: { name: EXCELLENCE, contest: { ko: '호남권 SW중심대학 LLM 해커톤', en: 'Honam SW Universities LLM Hackathon' } },
   },
   {
@@ -215,7 +215,7 @@ export const JOURNEY: Entry[] = [
     to: '2026.06',
     name: same('ChosunInsight'),
     what: { ko: '학교 규정과 일정을 답해 주는 챗봇', en: 'A chatbot for university rules and dates' },
-    team: { ko: '5인 팀, 검색·답변(RAG) 담당', en: 'Answer engine, team of 5' },
+    team: { ko: '5인 팀, RAG 담당', en: 'RAG, team of 5' },
     line: { ko: '옛날 졸업 규정으로 답하던 챗봇을 바로잡았습니다', en: 'Corrected a chatbot that answered from outdated graduation rules' },
     image: '/home/shot-insight.webp',
     live: '/insight/index.html',
@@ -268,7 +268,7 @@ export const JOURNEY: Entry[] = [
   {
     from: '2025.10',
     to: '2025.11',
-    name: { ko: '균열 탐지 모델', en: 'Crack detection model' },
+    name: { ko: '균열 분할 모델', en: 'Crack segmentation model' },
     what: { ko: '사진에서 균열을 찾는 AI', en: 'Finds cracks in photos' },
     team: { ko: '팀에서 모델 담당', en: 'Team project: model' },
     line: { ko: '연산량 제한 500M 안에 모델을 499.5M으로 맞췄습니다', en: 'Fit the model into a 500M compute limit at 499.5M' },
@@ -294,7 +294,7 @@ export const JOURNEY: Entry[] = [
     from: '2025.04',
     name: { ko: '딥보이스 탐지', en: 'Deepvoice Detector' },
     what: { ko: '통화 녹음에서 합성 음성을 찾는 서비스', en: 'Finds synthetic voices in call recordings' },
-    team: { ko: '팀에서 백엔드 담당', en: 'Team project: server' },
+    team: { ko: '팀에서 백엔드 담당', en: 'Team project: backend' },
     line: { ko: '음성을 올리면 판정 결과가 화면에 나오도록 서버를 만들었습니다', en: 'Built the server that returns a verdict on an uploaded recording' },
     prize: { name: EXCELLENCE, contest: { ko: '미래와 소프트웨어 정보보안 공모전', en: 'Future & Software Security Contest' } },
   },
@@ -317,7 +317,7 @@ export const SIDE: { slug?: string; href?: string; name: Text; what: Text }[] = 
   { slug: 'ithmb-converter', name: { ko: 'iPod 사진 변환기', en: 'iPod Photo Converter' }, what: { ko: '옛 iPod에 남은 사진 꺼내기', en: 'Rescues photos left on an old iPod' } },
   { slug: 'dari', name: { ko: '다리(DARI)', en: 'DARI' }, what: { ko: '일본 유학 준비 도우미', en: 'Helps students get ready for Japan' } },
   { slug: 'dreamhack-mcp', name: same('Dreamhack MCP'), what: { ko: '해킹 문제 준비 자동화', en: 'Automated setup for hacking challenges' } },
-  { slug: 'portfolio-site', name: { ko: '이 사이트', en: 'This site' }, what: { ko: '글과 갤러리까지 직접 만들어 운영', en: 'Built and hosted by me, blog included' } },
+  { slug: 'portfolio-site', name: { ko: '이 사이트', en: 'This site' }, what: { ko: '블로그와 갤러리까지 직접 만들어 운영', en: 'Built and hosted by me, blog included' } },
 ]
 
 const end = (e: Entry) => (e.to === 'now' ? e.from : (e.to ?? e.from))

@@ -13,9 +13,9 @@
     "problem_en": "85.1% of the rule-based training labels fell into a single class, caution, and classification accuracy was only 33%.",
     "contribution": "GPT로 라벨을 다시 붙여 학습 7,471건·검증 1,355건을 만들고 클래스 가중치를 넣어 KLUE-RoBERTa를 재학습했다. 계약서 글자는 GPT Vision으로 읽고, 근거 법령은 ChromaDB에서 찾는다. 공개된 사례를 토대로 테스트용 계약서 19종을 만들어 답이 맞는지 확인했다.",
     "contribution_en": "I relabeled the data with GPT (7,471 training and 1,355 validation examples), added class weights and retrained KLUE-RoBERTa. GPT Vision reads the contract and ChromaDB finds the supporting law. I wrote 19 test contracts based on published cases to check the answers.",
-    "result": "테스트용 계약서 19종의 유형과 위험 등급을 모두 맞혔다(자체 테스트). 실제 상담·조정 사례 31건에서는 20건의 관련 법령 조문을 맞게 찾았다. 지금 누구나 접속해 볼 수 있다.",
+    "result": "직접 만든 테스트 계약서 19종의 유형과 위험 등급을 모두 맞혔다. 실제 상담·조정 사례 31건에서는 20건의 관련 법령 조문을 맞게 찾았다. 지금 누구나 접속해 볼 수 있다.",
     "result_en": "It got the type and risk level right on all 19 test contracts (our own test set). On 31 real mediation and counseling cases, it found the applicable article of law in 20. The site is open to anyone.",
-    "metrics": "19 / 19 | 테스트용 계약서 유형·등급 일치(자체 테스트)\n20 / 31 | 실제 사례에서 맞게 찾은 법령 조문",
+    "metrics": "19 / 19 | 직접 만든 테스트 계약서 유형·등급 일치\n20 / 31 | 실제 사례에서 맞게 찾은 법령 조문",
     "metrics_en": "19 / 19 | Test contracts, type and risk level (own test set)\n20 / 31 | Real cases with the right article of law",
     "skills": [
       "FastAPI",
@@ -513,7 +513,7 @@
     "id": "a10",
     "type": "award",
     "year": "2025.04",
-    "title": "제5회 미래와 소프트웨어 공모전 우수상",
+    "title": "제5회 미래와 소프트웨어 정보보안 공모전 우수상",
     "description": "전국 98개 대학 204팀이 나온 정보보안 공모전. 통화 녹음에서 합성 음성을 찾는 [딥보이스 탐지 서비스](/work/deepvoice-detector)의 서버를 만들었다.",
     "title_en": "5th Future & Software Contest: Excellence Award",
     "description_en": "An information security contest with 204 teams from 98 universities. I built the server for a [service that finds synthetic voices in calls](/en/work/deepvoice-detector)."
@@ -701,9 +701,9 @@
   {
     "type": "activity",
     "year": "2026.10.31",
-    "title": "AITOP100 본선 진출",
+    "title": "AI TOP 100 본선 진출",
     "description": "예선을 거쳐 본선 100명에 뽑혔다. [대회 페이지](https://aitop100.org/)",
-    "title_en": "AITOP100: Advanced to the Finals",
+    "title_en": "AI TOP 100: Advanced to the Finals",
     "description_en": "Selected as one of 100 finalists after the qualifying round. [Contest page](https://aitop100.org/)",
     "id": "1793938410097",
     "onHome": true

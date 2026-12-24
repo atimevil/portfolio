@@ -58,7 +58,7 @@ export const SCENES: Scene[] = [
       ko: '7,471건의 등급을 다시 붙여 학습시키고, 테스트용 계약서 19종으로 답을 확인했습니다.',
       en: 'I had 7,471 examples relabeled, retrained the model, and checked it against 19 test contracts I wrote.',
     },
-    result: { ko: '테스트용 계약서 19종의 종류와 위험 등급을 모두 맞혔습니다.', en: 'It got the type and risk level right on all 19 test contracts.' },
+    result: { ko: '테스트용 계약서 19종의 유형과 위험 등급을 모두 맞혔습니다.', en: 'It got the type and risk level right on all 19 test contracts.' },
   },
   {
     slot: 'wall',

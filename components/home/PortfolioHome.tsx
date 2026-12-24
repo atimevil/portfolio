@@ -65,7 +65,7 @@ const UI = {
     did: 'What I did',
     result: 'Result',
     detail: 'Read more',
-    side: 'Toy projects',
+    side: 'Side projects',
     open: 'Try it here (Korean)',
     close: 'Close',
     tab: 'Open in a new tab',

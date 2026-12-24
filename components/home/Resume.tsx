@@ -12,7 +12,7 @@ const same = (v: string): Text => ({ ko: v, en: v })
 const bare = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
 const UI = {
-  ko: { back: '홈으로', pdf: 'PDF로 저장', role: 'AI 에이전트·LLM 서비스 개발', intro: 'LLM과 AI 에이전트를 활용한 서비스를 만들고, 직접 서버에 올려 운영합니다.', blog: '블로그', edu: '학력', skills: '기술', main: '대표 프로젝트', other: '다른 프로젝트', awards: '수상', research: '연구와 교육', problem: '과제', did: '한 일', result: '결과', tech: '기술', all: '수상 전체 보기' },
+  ko: { back: '홈으로', pdf: 'PDF로 저장', role: 'AI 에이전트·LLM 서비스 개발', intro: 'LLM과 AI 에이전트를 활용한 서비스를 만들고, 직접 서버에 올려 운영합니다.', blog: '블로그', edu: '학력', skills: '기술', main: '대표 프로젝트', other: '그 외 프로젝트', awards: '수상', research: '연구와 교육', problem: '목표', did: '한 일', result: '결과', tech: '기술', all: '수상 전체 보기' },
   en: { back: 'Home', pdf: 'Save as PDF', role: 'AI agents and LLM services', intro: 'I build services with LLMs and AI agents, and host them on my own server.', blog: 'Blog (Korean)', edu: 'Education', skills: 'Skills', main: 'Selected projects', other: 'More projects', awards: 'Awards', research: 'Research and training', problem: 'Goal', did: 'Work', result: 'Result', tech: 'Tech', all: 'All awards' },
 }
 
@@ -32,8 +32,8 @@ export const MAIN: Project[] = [
     name: { ko: '계약똑똑', en: 'Contalk' },
     when: { ko: '2026.04~11, 5인 팀 팀장', en: '2026.04–11, lead of a team of five' },
     problem: { ko: '임대차 계약서에서 불리한 조항을 찾아 근거 법령과 함께 알려 주기', en: 'Find unfavorable clauses in a lease and show the law behind them' },
-    did: { ko: '계약서 읽기, 위험 등급 분류(KLUE-RoBERTa 재학습), 법령 검색(RAG)과 웹 화면을 Claude Code로 개발하고 배포', en: 'Built OCR, risk grading (retrained KLUE-RoBERTa), statute search (RAG) and the web app with Claude Code' },
-    result: { ko: '시험용 계약서 19종 등급 모두 일치(자체 시험), 실제 사례 31건 중 20건에서 법령 조문 적중', en: 'Right grade on all 19 of our own test contracts, right statute in 20 of 31 real cases' },
+    did: { ko: '계약서 글자 추출(OCR), 위험 등급 분류(KLUE-RoBERTa 재학습), 법령 검색(RAG)과 웹 화면을 Claude Code로 개발하고 배포', en: 'Built OCR, risk grading (retrained KLUE-RoBERTa), statute search (RAG) and the web app with Claude Code' },
+    result: { ko: '테스트용 계약서 19종 등급 모두 일치(자체 테스트), 실제 사례 31건 중 20건에서 법령 조문 적중', en: 'Right grade on all 19 of our own test contracts, right statute in 20 of 31 real cases' },
     tech: 'FastAPI, Celery, PostgreSQL, ChromaDB, React, Docker',
     image: '/home/shot-contalk.webp',
     live: 'https://contalk.co.kr',
@@ -140,7 +140,7 @@ export default function Resume({ locale }: { locale: Locale }) {
             <p>{ui.intro}</p>
           </div>
           <div className={s.links}>
-            <PrintButton label={ui.pdf} className={s.pdf} />
+            <PrintButton label={ui.pdf} fileName={en ? `${OWNER.en} Resume` : `${OWNER.ko} 이력서`} className={s.pdf} />
             {mail && <a href={`mailto:${mail}`}>{mail}</a>}
             {profile.github && <a href={profile.github}>{bare(profile.github)}</a>}
             {/* 인쇄한 종이에서도 사이트를 찾아올 수 있게 주소를 적는다 */}

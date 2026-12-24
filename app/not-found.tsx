@@ -36,7 +36,7 @@ export default async function NotFound() {
           {[
             { href: home, label: en ? 'Home' : '홈' },
             { href: about, label: en ? 'About' : '소개' },
-            { href: '/blog', label: en ? 'Writing (Korean)' : '글' },
+            { href: '/blog', label: en ? 'Blog (Korean)' : '블로그' },
           ].map((l) => (
             <li key={l.href}>
               <Link

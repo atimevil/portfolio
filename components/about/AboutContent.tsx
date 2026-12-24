@@ -9,7 +9,7 @@ import type { Locale } from '@/lib/i18n'
 export const STUDY = ['a3', 'a4', 'a5', 'a11']
 
 const UI = {
-  ko: { study: '학력, 연구, 교육', awards: '수상', records: '그 밖의 대회', open: '대회 참가 기록 보기', count: '건' },
+  ko: { study: '학력, 연구, 교육', awards: '수상', records: '그 외 대회', open: '대회 참가 기록 보기', count: '건' },
   en: { study: 'Education and research', awards: 'Awards', records: 'Other competitions', open: 'Show all', count: '' },
 }
 

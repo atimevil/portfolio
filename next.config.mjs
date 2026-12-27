@@ -14,6 +14,7 @@ const nextConfig = {
     return [
       { source: '/house', destination: '/house/index.html' },
       { source: '/boostcamp-insight', destination: '/boostcamp-insight/index.html' },
+      { source: '/joseonjam/privacy', destination: '/joseonjam/privacy.html' },
     ]
   },
   // 프로젝트 상세는 /work/<slug>만 있다. 주소 끝을 지워 /work로 오면 404 대신 홈의 프로젝트 목록으로 보낸다.
